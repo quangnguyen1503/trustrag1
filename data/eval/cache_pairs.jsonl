@@ -1,0 +1,16 @@
+{"a": "Tôi được nghỉ phép năm bao nhiêu ngày?", "b": "Mỗi năm nhân viên có mấy ngày phép?", "same": 1}
+{"a": "Nghỉ ốm cần nộp giấy tờ gì?", "b": "Khi nghỉ ốm thì phải nộp giấy gì?", "same": 1}
+{"a": "Mức khoán tiền ăn khi đi công tác là bao nhiêu?", "b": "Đi công tác thì được khoán ăn bao nhiêu một ngày?", "same": 1}
+{"a": "Bao lâu phải nộp hồ sơ quyết toán công tác phí?", "b": "Thời hạn nộp quyết toán chuyến công tác là bao lâu?", "same": 1}
+{"a": "Mua sắm dưới 20 triệu cần mấy báo giá?", "b": "Khoản mua nhỏ hơn 20 triệu cần bao nhiêu báo giá?", "same": 1}
+{"a": "Mật khẩu cần tối thiểu bao nhiêu ký tự?", "b": "Độ dài mật khẩu tối thiểu là bao nhiêu?", "same": 1}
+{"a": "Phát hiện sự cố bảo mật thì phải báo cáo trong bao lâu?", "b": "Sau khi phát hiện sự cố bảo mật có bao lâu để báo cáo?", "same": 1}
+{"a": "Có được gửi dữ liệu khách hàng cho dịch vụ AI bên ngoài không?", "b": "Dữ liệu khách hàng có được đưa lên công cụ AI bên ngoài không?", "same": 1}
+{"a": "Tôi được nghỉ phép năm bao nhiêu ngày?", "b": "Nghỉ ốm cần nộp giấy tờ gì?", "same": 0}
+{"a": "Mức khoán tiền ăn khi đi công tác là bao nhiêu?", "b": "Mật khẩu cần tối thiểu bao nhiêu ký tự?", "same": 0}
+{"a": "Mua sắm dưới 20 triệu cần mấy báo giá?", "b": "Mua sắm trên 100 triệu phải qua bước nào?", "same": 0}
+{"a": "Mua sắm dưới 20 triệu cần mấy báo giá?", "b": "Mua sắm từ 20 triệu đến 100 triệu cần mấy báo giá?", "same": 0}
+{"a": "Nghỉ ốm cần nộp giấy tờ gì?", "b": "Nghỉ kết hôn được mấy ngày?", "same": 0}
+{"a": "Bao lâu phải nộp hồ sơ quyết toán công tác phí?", "b": "Bao lâu thì kế toán thanh toán cho nhà cung cấp?", "same": 0}
+{"a": "Phải xin nghỉ phép trước bao lâu?", "b": "Trưởng phòng duyệt đơn nghỉ phép trong bao lâu?", "same": 0}
+{"a": "Phát hiện sự cố bảo mật thì phải báo cáo trong bao lâu?", "b": "Mật khẩu phải đổi sau bao lâu?", "same": 0}

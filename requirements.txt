@@ -1,0 +1,7 @@
+numpy
+scikit-learn
+sentence-transformers   # embedding đa ngữ (hỗ trợ tiếng Việt); lần đầu chạy sẽ tải mô hình
+pytest
+# Tùy chọn:
+# anthropic             # nếu muốn sinh câu trả lời bằng LLM (đặt biến môi trường ANTHROPIC_API_KEY)
+# fastapi uvicorn       # nếu muốn chạy dịch vụ HTTP (trustrag/api.py)

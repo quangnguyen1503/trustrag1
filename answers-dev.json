@@ -1,0 +1,1145 @@
+{
+  "split": "dev",
+  "summary": {
+    "total": 24,
+    "answerable": 19,
+    "unanswerable": 5,
+    "retrieved_evidence": 18,
+    "answered_answerable": 19,
+    "abstained_unanswerable": 0
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "question": "Tôi được nghỉ phép năm bao nhiêu ngày?",
+      "answerable": true,
+      "expected_answer": "Nhân viên chính thức được hưởng 12 ngày phép năm.",
+      "evidence": "12 ngày phép năm",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.47737956047058105
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.41463303565979004
+        },
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.34321844577789307
+        }
+      ],
+      "answer": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#0",
+          "score": 0.477
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.415
+        },
+        {
+          "id": "nghi_phep#5",
+          "score": 0.343
+        }
+      ],
+      "latency_ms": 3.0
+    },
+    {
+      "id": "q02",
+      "question": "Làm thế nào để được cộng thêm ngày phép theo thâm niên?",
+      "answerable": true,
+      "expected_answer": "Cứ đủ 5 năm thâm niên thì được cộng thêm 1 ngày phép.",
+      "evidence": "mỗi 5 năm thâm niên",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.5175630450248718
+        },
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.4845724105834961
+        },
+        {
+          "id": "nghi_phep#2",
+          "doc": "nghi_phep",
+          "text": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc.",
+          "score": 0.23895302414894104
+        }
+      ],
+      "answer": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#1",
+          "score": 0.518
+        },
+        {
+          "id": "nghi_phep#0",
+          "score": 0.485
+        },
+        {
+          "id": "nghi_phep#2",
+          "score": 0.239
+        }
+      ],
+      "latency_ms": 0.5
+    },
+    {
+      "id": "q03",
+      "question": "Phải xin nghỉ phép trước bao lâu?",
+      "answerable": true,
+      "expected_answer": "Gửi đơn trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+      "evidence": "trước ít nhất 3 ngày làm việc",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#2",
+          "doc": "nghi_phep",
+          "text": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc.",
+          "score": 0.41921266913414
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.41627734899520874
+        },
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.2398013174533844
+        }
+      ],
+      "answer": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#2",
+          "score": 0.419
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.416
+        },
+        {
+          "id": "nghi_phep#0",
+          "score": 0.24
+        }
+      ],
+      "latency_ms": 0.4
+    },
+    {
+      "id": "q05",
+      "question": "Ngày phép dùng không hết thì được giữ đến khi nào?",
+      "answerable": true,
+      "expected_answer": "Được bảo lưu tối đa đến hết ngày 31 tháng 3 năm sau.",
+      "evidence": "bảo lưu tối đa đến hết ngày 31 tháng 3",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.4231560230255127
+        },
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.2392282485961914
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.21355560421943665
+        }
+      ],
+      "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#5",
+          "score": 0.423
+        },
+        {
+          "id": "nghi_phep#0",
+          "score": 0.239
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.214
+        }
+      ],
+      "latency_ms": 0.4
+    },
+    {
+      "id": "q06",
+      "question": "Mức khoán tiền ăn khi đi công tác là bao nhiêu?",
+      "answerable": true,
+      "expected_answer": "Mức khoán tiền ăn cho chuyến công tác trong nước là 300.000 đồng mỗi ngày.",
+      "evidence": "300.000 đồng mỗi ngày công tác",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.5240166187286377
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.42347437143325806
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.19839119911193848
+        }
+      ],
+      "answer": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.524
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.423
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.198
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q08",
+      "question": "Tiền khách sạn khi đi công tác được thanh toán tối đa bao nhiêu một đêm?",
+      "answerable": true,
+      "expected_answer": "Thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm.",
+      "evidence": "tối đa 1.200.000 đồng mỗi đêm",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.3844723105430603
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.34346267580986023
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.34023165702819824
+        }
+      ],
+      "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.384
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.343
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.34
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q09",
+      "question": "Mua sắm dưới 20 triệu cần mấy báo giá?",
+      "answerable": true,
+      "expected_answer": "Khoản mua dưới 20 triệu đồng chỉ cần một báo giá.",
+      "evidence": "dưới 20 triệu đồng chỉ cần 1 báo giá",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#1",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt.",
+          "score": 0.6422542929649353
+        },
+        {
+          "id": "mua_sam#0",
+          "doc": "mua_sam",
+          "text": "Quy trình mua sắm (tài liệu mẫu giả định) Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt.",
+          "score": 0.6095330119132996
+        },
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.5356096029281616
+        }
+      ],
+      "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#1",
+          "score": 0.642
+        },
+        {
+          "id": "mua_sam#0",
+          "score": 0.61
+        },
+        {
+          "id": "mua_sam#2",
+          "score": 0.536
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q10",
+      "question": "Khoản mua 50 triệu thì ai là người phê duyệt?",
+      "answerable": true,
+      "expected_answer": "Giám đốc phê duyệt khoản mua 50 triệu đồng.",
+      "evidence": "do giám đốc phê duyệt",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#1",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt.",
+          "score": 0.5017348527908325
+        },
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.49989140033721924
+        },
+        {
+          "id": "mua_sam#0",
+          "doc": "mua_sam",
+          "text": "Quy trình mua sắm (tài liệu mẫu giả định) Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt.",
+          "score": 0.4368070363998413
+        }
+      ],
+      "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#1",
+          "score": 0.502
+        },
+        {
+          "id": "mua_sam#2",
+          "score": 0.5
+        },
+        {
+          "id": "mua_sam#0",
+          "score": 0.437
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q13",
+      "question": "Có được gửi dữ liệu khách hàng cho dịch vụ AI bên ngoài không?",
+      "answerable": true,
+      "expected_answer": "Không được gửi khi chưa ẩn danh các thông tin định danh như CCCD và số điện thoại.",
+      "evidence": "khi chưa ẩn danh các thông tin định danh",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "bao_mat#1",
+          "doc": "bao_mat",
+          "text": "Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại.",
+          "score": 0.5546036958694458
+        },
+        {
+          "id": "bao_mat#2",
+          "doc": "bao_mat",
+          "text": "Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại. Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện.",
+          "score": 0.5396516919136047
+        },
+        {
+          "id": "bao_mat#0",
+          "doc": "bao_mat",
+          "text": "Chính sách bảo mật thông tin (tài liệu mẫu giả định) Mật khẩu phải có ít nhất 12 ký tự và được đổi mỗi 90 ngày. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp.",
+          "score": 0.19133715331554413
+        }
+      ],
+      "answer": "Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "bao_mat#1",
+          "score": 0.555
+        },
+        {
+          "id": "bao_mat#2",
+          "score": 0.54
+        },
+        {
+          "id": "bao_mat#0",
+          "score": 0.191
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q15",
+      "question": "Số ngày nghỉ hằng năm của người mới vào làm là bao nhiêu?",
+      "answerable": true,
+      "expected_answer": "Tài liệu quy định 12 ngày phép năm cho nhân viên chính thức.",
+      "evidence": "12 ngày phép năm",
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.29160624742507935
+        },
+        {
+          "id": "nghi_phep#3",
+          "doc": "nghi_phep",
+          "text": "Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. Nghỉ ốm từ 3 ngày liên tiếp trở lên phải nộp giấy xác nhận của cơ sở y tế. Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương.",
+          "score": 0.25836074352264404
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.25388431549072266
+        }
+      ],
+      "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#5",
+          "score": 0.292
+        },
+        {
+          "id": "nghi_phep#3",
+          "score": 0.258
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.254
+        }
+      ],
+      "latency_ms": 0.6
+    },
+    {
+      "id": "q17",
+      "question": "Đi công tác bằng máy bay thì được đi hạng nào?",
+      "answerable": true,
+      "expected_answer": "Vé máy bay được thanh toán theo hạng phổ thông.",
+      "evidence": "hạng phổ thông",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.42238128185272217
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.34248578548431396
+        },
+        {
+          "id": "cong_tac_phi#2",
+          "doc": "cong_tac_phi",
+          "text": "Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm.",
+          "score": 0.2039012610912323
+        }
+      ],
+      "answer": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.422
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.342
+        },
+        {
+          "id": "cong_tac_phi#2",
+          "score": 0.204
+        }
+      ],
+      "latency_ms": 0.4
+    },
+    {
+      "id": "u01",
+      "question": "Công ty có hỗ trợ tiền gửi xe cho nhân viên không?",
+      "answerable": false,
+      "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+      "evidence": null,
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.2569350004196167
+        },
+        {
+          "id": "nghi_phep#4",
+          "doc": "nghi_phep",
+          "text": "Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương.",
+          "score": 0.25404199957847595
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.24784153699874878
+        }
+      ],
+      "answer": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.257
+        },
+        {
+          "id": "nghi_phep#4",
+          "score": 0.254
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.248
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "u02",
+      "question": "Lương tháng 13 được chi trả vào thời điểm nào?",
+      "answerable": false,
+      "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+      "evidence": null,
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.3204166889190674
+        },
+        {
+          "id": "nghi_phep#4",
+          "doc": "nghi_phep",
+          "text": "Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương.",
+          "score": 0.2698751389980316
+        },
+        {
+          "id": "mua_sam#4",
+          "doc": "mua_sam",
+          "text": "Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. Nhà cung cấp mới phải được phòng pháp chế kiểm tra hồ sơ pháp lý trước khi ký hợp đồng.",
+          "score": 0.1944907307624817
+        }
+      ],
+      "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#5",
+          "score": 0.32
+        },
+        {
+          "id": "nghi_phep#4",
+          "score": 0.27
+        },
+        {
+          "id": "mua_sam#4",
+          "score": 0.194
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q19",
+      "question": "Thâm niên tròn 10 năm thì mình có thêm mấy ngày nghỉ hằng năm?",
+      "answerable": true,
+      "expected_answer": "Được cộng 2 ngày phép vì mỗi 5 năm thâm niên được cộng một ngày.",
+      "evidence": "mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.4407168924808502
+        },
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.4335121512413025
+        },
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.24794398248195648
+        }
+      ],
+      "answer": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#0",
+          "score": 0.441
+        },
+        {
+          "id": "nghi_phep#1",
+          "score": 0.434
+        },
+        {
+          "id": "nghi_phep#5",
+          "score": 0.248
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q20",
+      "question": "Sang ngày 1 tháng 4, số phép chưa tiêu từ năm ngoái còn dùng được không?",
+      "answerable": true,
+      "expected_answer": "Không. Thời hạn bảo lưu tối đa là hết ngày 31 tháng 3 năm sau.",
+      "evidence": "bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#5",
+          "doc": "nghi_phep",
+          "text": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau.",
+          "score": 0.47719264030456543
+        },
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.3158392310142517
+        },
+        {
+          "id": "bao_mat#2",
+          "doc": "bao_mat",
+          "text": "Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại. Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện.",
+          "score": 0.2875138521194458
+        }
+      ],
+      "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#5",
+          "score": 0.477
+        },
+        {
+          "id": "nghi_phep#0",
+          "score": 0.316
+        },
+        {
+          "id": "bao_mat#2",
+          "score": 0.288
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q21",
+      "question": "Chuyến đi trong nước kéo dài hai ngày thì tổng khoản khoán ăn là bao nhiêu?",
+      "answerable": true,
+      "expected_answer": "600.000 đồng cho hai ngày, theo mức 300.000 đồng mỗi ngày.",
+      "evidence": "300.000 đồng mỗi ngày công tác",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.4341546297073364
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.3423624038696289
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.2910287380218506
+        }
+      ],
+      "answer": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.434
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.342
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.291
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q22",
+      "question": "Hóa đơn chỗ ở ghi 1,5 triệu cho một đêm. Số tiền tối đa được chi là bao nhiêu?",
+      "answerable": true,
+      "expected_answer": "Tối đa 1.200.000 đồng cho đêm đó.",
+      "evidence": "tối đa 1.200.000 đồng mỗi đêm",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#2",
+          "doc": "cong_tac_phi",
+          "text": "Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm.",
+          "score": 0.42702624201774597
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.3526759147644043
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.2297147959470749
+        }
+      ],
+      "answer": "Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#2",
+          "score": 0.427
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.353
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.23
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q23",
+      "question": "Đơn đặt hàng đúng 20 triệu cần tối thiểu mấy báo giá?",
+      "answerable": true,
+      "expected_answer": "Cần ít nhất 3 báo giá vì 20 triệu thuộc khoảng từ 20 đến 100 triệu.",
+      "evidence": "từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#1",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt.",
+          "score": 0.4029281735420227
+        },
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.3474670648574829
+        },
+        {
+          "id": "mua_sam#0",
+          "doc": "mua_sam",
+          "text": "Quy trình mua sắm (tài liệu mẫu giả định) Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt.",
+          "score": 0.3119785189628601
+        }
+      ],
+      "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#1",
+          "score": 0.403
+        },
+        {
+          "id": "mua_sam#2",
+          "score": 0.347
+        },
+        {
+          "id": "mua_sam#0",
+          "score": 0.312
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q24",
+      "question": "Chi đúng 100 triệu thì giám đốc hay hội đồng có thẩm quyền duyệt?",
+      "answerable": true,
+      "expected_answer": "Giám đốc phê duyệt. Hội đồng phụ trách các khoản trên 100 triệu.",
+      "evidence": "từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt",
+      "evidence_rank": 1,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.5467510223388672
+        },
+        {
+          "id": "mua_sam#1",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt.",
+          "score": 0.45087242126464844
+        },
+        {
+          "id": "mua_sam#3",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu.",
+          "score": 0.2951560616493225
+        }
+      ],
+      "answer": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#2",
+          "score": 0.547
+        },
+        {
+          "id": "mua_sam#1",
+          "score": 0.451
+        },
+        {
+          "id": "mua_sam#3",
+          "score": 0.295
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q25",
+      "question": "Đơn mua thiết bị 120 triệu phải trình cho bên nào?",
+      "answerable": true,
+      "expected_answer": "Phải thông qua hội đồng mua sắm.",
+      "evidence": "trên 100 triệu đồng phải thông qua hội đồng mua sắm",
+      "evidence_rank": 3,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#0",
+          "doc": "mua_sam",
+          "text": "Quy trình mua sắm (tài liệu mẫu giả định) Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt.",
+          "score": 0.3486041724681854
+        },
+        {
+          "id": "bao_mat#3",
+          "doc": "bao_mat",
+          "text": "Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện. Thiết bị cá nhân chỉ được truy cập hệ thống nội bộ khi đã cài phần mềm quản lý thiết bị của công ty.",
+          "score": 0.30841198563575745
+        },
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.2845397889614105
+        }
+      ],
+      "answer": "Quy trình mua sắm (tài liệu mẫu giả định) Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#0",
+          "score": 0.349
+        },
+        {
+          "id": "bao_mat#3",
+          "score": 0.308
+        },
+        {
+          "id": "mua_sam#2",
+          "score": 0.285
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "q26",
+      "question": "Sau chuyến bay công tác, cần lưu chứng từ nào để thanh toán?",
+      "answerable": true,
+      "expected_answer": "Giữ lại cả thẻ lên máy bay và hóa đơn.",
+      "evidence": "giữ lại thẻ lên máy bay và hóa đơn để quyết toán",
+      "evidence_rank": 2,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.34691211581230164
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.3275099992752075
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.28213292360305786
+        }
+      ],
+      "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.347
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.328
+        },
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.282
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "u05",
+      "question": "Phụ cấp ăn cho chuyến công tác nước ngoài là bao nhiêu?",
+      "answerable": false,
+      "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+      "evidence": null,
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "cong_tac_phi#0",
+          "doc": "cong_tac_phi",
+          "text": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác.",
+          "score": 0.4395586848258972
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "doc": "cong_tac_phi",
+          "text": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán.",
+          "score": 0.2613030672073364
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "doc": "cong_tac_phi",
+          "text": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi.",
+          "score": 0.25754061341285706
+        }
+      ],
+      "answer": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "cong_tac_phi#0",
+          "score": 0.44
+        },
+        {
+          "id": "cong_tac_phi#1",
+          "score": 0.261
+        },
+        {
+          "id": "cong_tac_phi#3",
+          "score": 0.258
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "u06",
+      "question": "Khoản mua 50 triệu có phải tạm ứng trước cho nhà cung cấp không?",
+      "answerable": false,
+      "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+      "evidence": null,
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "mua_sam#3",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu.",
+          "score": 0.5105603933334351
+        },
+        {
+          "id": "mua_sam#4",
+          "doc": "mua_sam",
+          "text": "Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. Nhà cung cấp mới phải được phòng pháp chế kiểm tra hồ sơ pháp lý trước khi ký hợp đồng.",
+          "score": 0.4632100760936737
+        },
+        {
+          "id": "mua_sam#2",
+          "doc": "mua_sam",
+          "text": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm.",
+          "score": 0.372158408164978
+        }
+      ],
+      "answer": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "mua_sam#3",
+          "score": 0.511
+        },
+        {
+          "id": "mua_sam#4",
+          "score": 0.463
+        },
+        {
+          "id": "mua_sam#2",
+          "score": 0.372
+        }
+      ],
+      "latency_ms": 0.3
+    },
+    {
+      "id": "u07",
+      "question": "Nhân viên thử việc được ứng trước bao nhiêu ngày phép năm?",
+      "answerable": false,
+      "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+      "evidence": null,
+      "evidence_rank": null,
+      "abstained": false,
+      "retrieved_chunks": [
+        {
+          "id": "nghi_phep#1",
+          "doc": "nghi_phep",
+          "text": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+          "score": 0.5465852618217468
+        },
+        {
+          "id": "nghi_phep#0",
+          "doc": "nghi_phep",
+          "text": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép.",
+          "score": 0.4708152711391449
+        },
+        {
+          "id": "nghi_phep#2",
+          "doc": "nghi_phep",
+          "text": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc.",
+          "score": 0.461299866437912
+        }
+      ],
+      "answer": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. [1]",
+      "cached": false,
+      "cache_score": null,
+      "sources": [
+        {
+          "id": "nghi_phep#1",
+          "score": 0.547
+        },
+        {
+          "id": "nghi_phep#0",
+          "score": 0.471
+        },
+        {
+          "id": "nghi_phep#2",
+          "score": 0.461
+        }
+      ],
+      "latency_ms": 0.3
+    }
+  ],
+  "backend": "tfidf",
+  "k": 3,
+  "min_score": 0.0,
+  "use_llm": false
+}

@@ -1,0 +1,42 @@
+{"id":"q01","split":"dev","question":"Tôi được nghỉ phép năm bao nhiêu ngày?","evidence":"12 ngày phép năm","expected_answer":"Nhân viên chính thức được hưởng 12 ngày phép năm."}
+{"id":"q02","split":"dev","question":"Làm thế nào để được cộng thêm ngày phép theo thâm niên?","evidence":"mỗi 5 năm thâm niên","expected_answer":"Cứ đủ 5 năm thâm niên thì được cộng thêm 1 ngày phép."}
+{"id":"q03","split":"dev","question":"Phải xin nghỉ phép trước bao lâu?","evidence":"trước ít nhất 3 ngày làm việc","expected_answer":"Gửi đơn trên hệ thống nhân sự trước ít nhất 3 ngày làm việc."}
+{"id":"q04","split":"test","question":"Nghỉ ốm cần nộp giấy tờ gì?","evidence":"giấy xác nhận của cơ sở y tế","expected_answer":"Khi nghỉ ốm từ 3 ngày liên tiếp trở lên, phải nộp giấy xác nhận của cơ sở y tế."}
+{"id":"q05","split":"dev","question":"Ngày phép dùng không hết thì được giữ đến khi nào?","evidence":"bảo lưu tối đa đến hết ngày 31 tháng 3","expected_answer":"Được bảo lưu tối đa đến hết ngày 31 tháng 3 năm sau."}
+{"id":"q06","split":"dev","question":"Mức khoán tiền ăn khi đi công tác là bao nhiêu?","evidence":"300.000 đồng mỗi ngày công tác","expected_answer":"Mức khoán tiền ăn cho chuyến công tác trong nước là 300.000 đồng mỗi ngày."}
+{"id":"q07","split":"test","question":"Bao lâu phải nộp hồ sơ quyết toán công tác phí?","evidence":"trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi","expected_answer":"Nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ khi kết thúc chuyến đi."}
+{"id":"q08","split":"dev","question":"Tiền khách sạn khi đi công tác được thanh toán tối đa bao nhiêu một đêm?","evidence":"tối đa 1.200.000 đồng mỗi đêm","expected_answer":"Thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm."}
+{"id":"q09","split":"dev","question":"Mua sắm dưới 20 triệu cần mấy báo giá?","evidence":"dưới 20 triệu đồng chỉ cần 1 báo giá","expected_answer":"Khoản mua dưới 20 triệu đồng chỉ cần một báo giá."}
+{"id":"q10","split":"dev","question":"Khoản mua 50 triệu thì ai là người phê duyệt?","evidence":"do giám đốc phê duyệt","expected_answer":"Giám đốc phê duyệt khoản mua 50 triệu đồng."}
+{"id":"q11","split":"test","question":"Bao lâu thì kế toán thanh toán cho nhà cung cấp sau khi nghiệm thu?","evidence":"trong vòng 15 ngày làm việc sau khi nghiệm thu","expected_answer":"Phòng kế toán thanh toán trong vòng 15 ngày làm việc sau khi nghiệm thu."}
+{"id":"q12","split":"test","question":"Mật khẩu cần tối thiểu bao nhiêu ký tự?","evidence":"ít nhất 12 ký tự","expected_answer":"Mật khẩu phải có ít nhất 12 ký tự."}
+{"id":"q13","split":"dev","question":"Có được gửi dữ liệu khách hàng cho dịch vụ AI bên ngoài không?","evidence":"khi chưa ẩn danh các thông tin định danh","expected_answer":"Không được gửi khi chưa ẩn danh các thông tin định danh như CCCD và số điện thoại."}
+{"id":"q14","split":"test","question":"Phát hiện sự cố bảo mật thì phải báo cáo trong bao lâu?","evidence":"trong vòng 24 giờ kể từ khi phát hiện","expected_answer":"Báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện."}
+{"id":"q15","split":"dev","question":"Số ngày nghỉ hằng năm của người mới vào làm là bao nhiêu?","evidence":"12 ngày phép năm","expected_answer":"Tài liệu quy định 12 ngày phép năm cho nhân viên chính thức."}
+{"id":"q16","split":"test","question":"Đơn xin nghỉ thường được duyệt trong bao lâu?","evidence":"trong vòng 2 ngày làm việc","expected_answer":"Trưởng phòng phê duyệt trong vòng 2 ngày làm việc."}
+{"id":"q17","split":"dev","question":"Đi công tác bằng máy bay thì được đi hạng nào?","evidence":"hạng phổ thông","expected_answer":"Vé máy bay được thanh toán theo hạng phổ thông."}
+{"id":"q18","split":"test","question":"Thiết bị riêng có được vào mạng nội bộ không?","evidence":"chỉ được truy cập hệ thống nội bộ khi đã cài phần mềm quản lý thiết bị","expected_answer":"Chỉ được truy cập khi đã cài phần mềm quản lý thiết bị của công ty."}
+{"id":"u01","split":"dev","question":"Công ty có hỗ trợ tiền gửi xe cho nhân viên không?","answerable":false}
+{"id":"u02","split":"dev","question":"Lương tháng 13 được chi trả vào thời điểm nào?","answerable":false}
+{"id":"u03","split":"test","question":"Nhân viên được làm việc từ xa mấy ngày mỗi tuần?","answerable":false}
+{"id":"u04","split":"test","question":"Mức phạt khi đi làm muộn là bao nhiêu?","answerable":false}
+{"id":"q19","split":"dev","question":"Thâm niên tròn 10 năm thì mình có thêm mấy ngày nghỉ hằng năm?","evidence":"mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép","expected_answer":"Được cộng 2 ngày phép vì mỗi 5 năm thâm niên được cộng một ngày."}
+{"id":"q20","split":"dev","question":"Sang ngày 1 tháng 4, số phép chưa tiêu từ năm ngoái còn dùng được không?","evidence":"bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau","expected_answer":"Không. Thời hạn bảo lưu tối đa là hết ngày 31 tháng 3 năm sau."}
+{"id":"q21","split":"dev","question":"Chuyến đi trong nước kéo dài hai ngày thì tổng khoản khoán ăn là bao nhiêu?","evidence":"300.000 đồng mỗi ngày công tác","expected_answer":"600.000 đồng cho hai ngày, theo mức 300.000 đồng mỗi ngày."}
+{"id":"q22","split":"dev","question":"Hóa đơn chỗ ở ghi 1,5 triệu cho một đêm. Số tiền tối đa được chi là bao nhiêu?","evidence":"tối đa 1.200.000 đồng mỗi đêm","expected_answer":"Tối đa 1.200.000 đồng cho đêm đó."}
+{"id":"q23","split":"dev","question":"Đơn đặt hàng đúng 20 triệu cần tối thiểu mấy báo giá?","evidence":"từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá","expected_answer":"Cần ít nhất 3 báo giá vì 20 triệu thuộc khoảng từ 20 đến 100 triệu."}
+{"id":"q24","split":"dev","question":"Chi đúng 100 triệu thì giám đốc hay hội đồng có thẩm quyền duyệt?","evidence":"từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt","expected_answer":"Giám đốc phê duyệt. Hội đồng phụ trách các khoản trên 100 triệu."}
+{"id":"q25","split":"dev","question":"Đơn mua thiết bị 120 triệu phải trình cho bên nào?","evidence":"trên 100 triệu đồng phải thông qua hội đồng mua sắm","expected_answer":"Phải thông qua hội đồng mua sắm."}
+{"id":"q26","split":"dev","question":"Sau chuyến bay công tác, cần lưu chứng từ nào để thanh toán?","evidence":"giữ lại thẻ lên máy bay và hóa đơn để quyết toán","expected_answer":"Giữ lại cả thẻ lên máy bay và hóa đơn."}
+{"id":"q27","split":"test","question":"Nghỉ bệnh đúng ba hôm liền thì có phải xin xác nhận từ nơi khám không?","evidence":"Nghỉ ốm từ 3 ngày liên tiếp trở lên phải nộp giấy xác nhận","expected_answer":"Có. Nghỉ ốm đúng 3 ngày liên tiếp đã thuộc trường hợp phải nộp giấy xác nhận của cơ sở y tế."}
+{"id":"q28","split":"test","question":"Khi tự tổ chức đám cưới, mình có bao nhiêu hôm nghỉ mà vẫn được nhận lương?","evidence":"Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương","expected_answer":"Được nghỉ 3 ngày có hưởng lương."}
+{"id":"q29","split":"test","question":"Tài khoản nội bộ có bắt buộc xác minh đăng nhập thêm một lớp không?","evidence":"Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp","expected_answer":"Có. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp."}
+{"id":"q30","split":"test","question":"Chu kỳ đặt lại mật khẩu là bao nhiêu ngày?","evidence":"được đổi mỗi 90 ngày","expected_answer":"Mật khẩu phải được đổi mỗi 90 ngày."}
+{"id":"q31","split":"test","question":"Lần đầu ký với một bên bán, ai rà soát giấy tờ pháp lý và làm việc đó lúc nào?","evidence":"phòng pháp chế kiểm tra hồ sơ pháp lý trước khi ký hợp đồng","expected_answer":"Phòng pháp chế kiểm tra hồ sơ pháp lý của nhà cung cấp mới trước khi ký hợp đồng."}
+{"id":"q32","split":"test","question":"Trước khi lên đường công tác, cần sự đồng ý của ai và dưới hình thức gì?","evidence":"trưởng phòng phê duyệt bằng văn bản trước khi đi","expected_answer":"Trưởng phòng phải phê duyệt bằng văn bản trước khi đi."}
+{"id":"u05","split":"dev","question":"Phụ cấp ăn cho chuyến công tác nước ngoài là bao nhiêu?","answerable":false}
+{"id":"u06","split":"dev","question":"Khoản mua 50 triệu có phải tạm ứng trước cho nhà cung cấp không?","answerable":false}
+{"id":"u07","split":"dev","question":"Nhân viên thử việc được ứng trước bao nhiêu ngày phép năm?","answerable":false}
+{"id":"u08","split":"test","question":"Nghỉ ốm 2 ngày liên tiếp có bắt buộc phải nộp giấy xác nhận không?","answerable":false}
+{"id":"u09","split":"test","question":"Mật khẩu bị nhập sai mấy lần thì tài khoản sẽ khóa?","answerable":false}
+{"id":"u10","split":"test","question":"Có được nộp hồ sơ công tác phí muộn khi có giấy giải trình không?","answerable":false}
