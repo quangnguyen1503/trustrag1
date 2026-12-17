@@ -40,3 +40,8 @@
 {"id":"u08","split":"test","question":"Nghỉ ốm 2 ngày liên tiếp có bắt buộc phải nộp giấy xác nhận không?","answerable":false}
 {"id":"u09","split":"test","question":"Mật khẩu bị nhập sai mấy lần thì tài khoản sẽ khóa?","answerable":false}
 {"id":"u10","split":"test","question":"Có được nộp hồ sơ công tác phí muộn khi có giấy giải trình không?","answerable":false}
+{"id":"q33","split":"dev","question":"Mua thiết bị giá 99,5 triệu thì ai duyệt?","evidence":"từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt","expected_answer":"Giám đốc phê duyệt vì 99,5 triệu thuộc khoảng từ 20 đến 100 triệu đồng."}
+{"id":"q34","split":"dev","question":"Chi đúng 100,0 triệu để mua thiết bị, ai duyệt?","evidence":"từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt","expected_answer":"Giám đốc phê duyệt vì đúng 100 triệu đồng vẫn thuộc khoảng từ 20 đến 100 triệu đồng."}
+{"id":"q35","split":"dev","question":"Đơn mua 100,1 triệu phải trình cho bên nào?","evidence":"trên 100 triệu đồng phải thông qua hội đồng mua sắm","expected_answer":"Phải thông qua hội đồng mua sắm vì 100,1 triệu đồng vượt 100 triệu đồng."}
+{"id":"q36","split":"dev","question":"Mua thiết bị 150 triệu thì trình cho bên nào?","evidence":"trên 100 triệu đồng phải thông qua hội đồng mua sắm","expected_answer":"Phải thông qua hội đồng mua sắm vì 150 triệu đồng vượt 100 triệu đồng."}
+{"id":"u11","split":"dev","question":"Mua thiết bị 150 triệu có phải tạm ứng không?","answerable":false}

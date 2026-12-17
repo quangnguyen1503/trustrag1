@@ -1,5 +1,31 @@
-store/
-__pycache__/
-*.pyc
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Python environments and caches
 .venv/
+venv/
+__pycache__/
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# TrustRAG indexes, databases and evaluation reports
+/store/
+/answers-*.json
+*.sqlite3
+*.sqlite3-*

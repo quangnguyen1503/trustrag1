@@ -163,7 +163,7 @@ Client -> Spring Boot gateway -> (Redis: cache + rate limit) -> Python TrustRAG 
 
 ## 12. Chạy bộ đánh giá hiện tại
 
-Bộ `golden.jsonl` có 42 câu, gồm 24 câu `dev` và 18 câu `test`, mỗi tập có 5 câu thiếu bằng chứng để trả lời. Các câu có đáp án chứa `expected_answer` để chấm tay và `evidence` để kiểm tra truy xuất.
+Bộ `golden.jsonl` có 47 câu, gồm 29 câu `dev` (6 câu thiếu bằng chứng) và 18 câu `test` (5 câu thiếu bằng chứng). Các câu có đáp án chứa `expected_answer` để chấm tay và `evidence` để kiểm tra truy xuất.
 
 ```powershell
 python -m trustrag.cli --backend tfidf --store store/tfidf build
@@ -179,6 +179,8 @@ python -m trustrag.cli --backend tfidf --store store/tfidf eval-answers --split 
 - `eval-answers` mặc định trích đoạn đầu tiên. Thêm `--use-llm` khi đã cài `anthropic` và đặt `ANTHROPIC_API_KEY` để đánh giá câu trả lời sinh ra. Có thể thêm `-k` và `--min-score` để ghi lại cấu hình dùng cho thí nghiệm.
 
 ### Kết quả trên dữ liệu mẫu
+
+Bảng dưới ghi kết quả trên bộ mẫu 42 câu trước khi bổ sung năm ca đánh giá mua sắm.
 
 | Backend | Tập | Số câu có đáp án | Recall@1 | Recall@3 | MRR@5 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -198,3 +200,64 @@ Hai backend dùng cùng 19 chunk, với cấu hình lập chỉ mục mặc đ�
 | `q26` Giữ chứng từ nào sau chuyến bay | 2 | Đoạn về chỗ ở và thời hạn nộp hồ sơ công tác phí. |
 
 Trên `dev`, TF-IDF ở `min_score=0` trả lời cả 19 câu có đáp án và từ chối 0/5 câu thiếu bằng chứng. Với `min_score=0.334`, hệ thống trả lời 18/19 câu có đáp án và từ chối 2/5 câu thiếu bằng chứng. Đây là một điểm thử để thấy sự đánh đổi khi nâng ngưỡng.
+
+## 13. Trợ lý đổi trả đơn hàng với SQLite
+
+Mô-đun thực hành dựa trên retail của τ-bench. Luồng CLI gồm tra đơn theo email mẫu, xem trước yêu cầu, xác nhận rõ ràng và kiểm tra trạng thái cuối. Dùng lệnh `retail policy` để hỏi đáp về chính sách đã được lập chỉ mục riêng.
+
+Trên Windows, chạy trong thư mục `trustrag` sau khi tạo `.venv` và cài thư viện theo mục 4. Gọi Python qua đường dẫn của môi trường ảo để chạy được ngay trong một terminal PowerShell mới. `-X utf8` giúp Python ghi kết quả có dấu tiếng Việt khi chuyển qua pipe.
+
+```powershell
+$trustragPython = '.\.venv\Scripts\python.exe'
+$db = "store/retail-lab-$([guid]::NewGuid().ToString('N')).sqlite3"
+& $trustragPython -X utf8 -m trustrag.cli retail --db $db init
+& $trustragPython -X utf8 -m trustrag.cli retail --db $db order --email an@example.test '#1042'
+$draft = & $trustragPython -X utf8 -m trustrag.cli retail --db $db preview --email an@example.test '#1042' --action return --item TEE-S --payment CARD-AN | ConvertFrom-Json
+$draft | ConvertTo-Json -Depth 8
+& $trustragPython -X utf8 -m trustrag.cli retail --db $db confirm --email an@example.test $draft.request_id --yes
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf retail policy 'Phương thức thanh toán gốc nhận tiền hoàn khi trả hàng?'
+```
+
+Mỗi `--item` đại diện cho một đơn vị. Khi đổi hàng, dùng `--action exchange --item 'TEE-S=TEE-M'`. Các mã tiền tính theo cent USD. Yêu cầu xác nhận cập nhật trạng thái mô phỏng trong SQLite. Xem cách tính tiền, bảng tình huống và thứ tự đọc mã trong [bài thực hành đổi trả](../document/thuc-hanh-doi-tra-trustrag.md).
+
+## 14. Xếp hạng lại top 5 và đo Recall@1
+
+`eval-rerank` lấy tối đa 5 đoạn bằng backend đã chọn rồi chấm lại **cùng 5 đoạn**. Cross-encoder nhận từng cặp *(câu hỏi, nội dung chunk)* và cho điểm dùng để sắp xếp. Recall@1 là tỷ lệ câu có đáp án mà đoạn hạng 1 chứa bằng chứng. Lệnh chạy trên CPU bằng thư viện `sentence-transformers` có sẵn trong `requirements.txt`. Lần đầu cần tải khoảng 471 MB trọng số cùng các tệp của bộ tách token. [Mô hình reranker đa ngữ](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main)
+
+Chạy trong thư mục `trustrag` với chỉ mục TF-IDF hiện có ở `store/`. Nếu đã lưu chỉ mục TF-IDF riêng, thêm `--store store/tfidf` trước tên lệnh.
+
+```powershell
+$trustragPython = '.\.venv\Scripts\python.exe'
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf eval-rerank --split dev --show q15 q25
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf eval-answers --split dev --rerank -k 3 --output answers-rerank.json
+
+$report = Get-Content -Raw -Encoding utf8 .\answers-rerank.json | ConvertFrom-Json
+$report.cases | Where-Object { $_.id -in 'q15','q25' } |
+    Format-List id, question, evidence_rank, answer, expected_answer
+```
+
+- `eval-rerank --show q15 q25` in thứ tự các mã chunk và hạng bằng chứng trước/sau. Điểm Recall@1 vẫn tính trên toàn bộ câu có đáp án của tập đã chọn.
+- `eval-answers --rerank -k 3` xếp lại top 5, giữ 3 đoạn và trích đoạn hạng 1. Có thể thêm `--rerank` cho lệnh `ask` khi muốn thử một câu cụ thể. Với `--rerank`, `-k` nhận giá trị từ 1 đến 5.
+- `score` trong báo cáo hỏi đáp là cosine gốc. `--min-score` kiểm tra cosine cao nhất của lượt tìm đầu tiên. Thứ tự các đoạn khi đủ ngưỡng phản ánh kết quả xếp lại.
+
+Trong lần đo trên bộ mẫu 42 câu, chỉ mục TF-IDF có 19 câu `dev` có đáp án. Recall@1 tăng từ **16/19 (84,21%)** lên **17/19 (89,47%)**.
+
+| Câu | Hạng bằng chứng trước | Hạng bằng chứng sau |
+| --- | ---: | ---: |
+| `q15` — Số ngày phép năm của người mới | 5 | 1 |
+| `q25` — Ai duyệt khoản mua 120 triệu? | 3 | 2 |
+
+Với `q25`, đoạn đúng đã ở vị trí 2 sau khi xếp lại. Chế độ trích đoạn vẫn lấy hạng 1, nên cần đọc `answer` cùng `evidence_rank` để xem câu trả lời thực sự có đúng không.
+
+### Kiểm tra khoảng tiền mua sắm sau khi xếp hạng
+
+`--match-amount` bật thêm bước đối chiếu khoảng tiền. Sau CrossEncoder, chương trình đọc số tiền cụ thể từ câu hỏi, rồi so với từng quy định mua sắm trong top 5. Điều khoản phải khớp cả khoảng tiền lẫn thông tin người dùng hỏi, như bên phê duyệt hoặc số báo giá. Các đoạn khớp được ưu tiên theo thứ tự CrossEncoder. Xem [purchase_rules.py](trustrag/purchase_rules.py).
+
+```powershell
+$trustragPython = '.\.venv\Scripts\python.exe'
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf eval-rerank --split dev --show q23 q24 q25
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf eval-rerank --split dev --match-amount --show q23 q24 q25
+& $trustragPython -X utf8 -m trustrag.cli --backend tfidf ask 'Đơn mua thiết bị 120 triệu phải trình cho bên nào?' --rerank --match-amount -k 1
+```
+
+Trong lần đo trên bộ mẫu 42 câu, `--match-amount` đạt Recall@1 **18/19 (94,74%)**, so với **17/19 (89,47%)** của CrossEncoder. Hạng bằng chứng `q25` lên 1. Hai mốc đúng 20 triệu và đúng 100 triệu vẫn thuộc khoảng từ 20 đến 100 triệu. Cơ chế này xử lý mẫu câu có một số tiền cụ thể tính theo triệu trong quy trình mua sắm mẫu và chỉ xếp lại các đoạn đã truy xuất.

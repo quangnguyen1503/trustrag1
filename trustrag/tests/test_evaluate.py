@@ -10,12 +10,14 @@ from trustrag.prompt import NO_INFO
 
 @pytest.fixture
 def evaluation_workspace():
-    # Use a unique directory so stale permissions on pytest's shared temp root cannot block setup.
+    # Fixture là phần chuẩn bị dữ liệu pytest tự truyền cho test. Dùng thư mục tạm riêng cho lần chạy.
     with TemporaryDirectory(prefix="trustrag-eval-") as directory:
+        # yield đưa đường dẫn cho test dùng. Khối with dọn thư mục khi test chạy xong.
         yield Path(directory)
 
 
 def test_evaluation_commands_filter_split_and_report_retrieved_evidence(evaluation_workspace, monkeypatch, capsys):
+    # Dựng kho nhỏ rồi kiểm tra CLI lọc đúng tập và vẫn báo đoạn truy xuất khi RAG từ chối.
     docs = evaluation_workspace / "docs"
     docs.mkdir()
     evidence = "Nghỉ ốm từ 3 ngày liên tiếp phải nộp giấy xác nhận."
@@ -29,6 +31,7 @@ def test_evaluation_commands_filter_split_and_report_retrieved_evidence(evaluati
     ]
     golden = evaluation_workspace / "golden.jsonl"
     golden.write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+    # monkeypatch đổi đường dẫn chỉ trong ca này. capsys thu nội dung lệnh in ra để kiểm tra.
     monkeypatch.setattr(cli, "DOCS", docs)
     monkeypatch.setattr(cli, "GOLDEN", golden)
     base = ["--backend", "tfidf", "--store", str(evaluation_workspace / "index")]
@@ -40,8 +43,7 @@ def test_evaluation_commands_filter_split_and_report_retrieved_evidence(evaluati
     assert "[test] n=1" in output
     assert "[dev]" not in output
 
-    # Score 1 is intentionally strict, so the retrieved passage is rejected.
-    # An ambient API key must not enable LLM generation in the evaluation command.
+    # Dùng ngưỡng 1 để buộc từ chối dữ liệu thử. Khóa API giả giúp kiểm tra CLI mặc định vẫn trích đoạn.
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     path = evaluation_workspace / "answers.json"
     cli.main([*base, "eval-answers", "--split", "dev", "--min-score", "1", "--output", str(path)])
@@ -60,6 +62,7 @@ def test_evaluation_commands_filter_split_and_report_retrieved_evidence(evaluati
     assert second["evidence_rank"] is None
 
     cli.main([*base, "eval-answers", "--split", "test", "--output", str(path)])
+    # Dấu phẩy yêu cầu danh sách kết quả có đúng một mục khi gán vào biến case.
     case, = json.loads(path.read_text(encoding="utf-8"))["cases"]
     assert case["answer"] == f"{evidence} [1]"
     assert case["expected_answer"] is None
