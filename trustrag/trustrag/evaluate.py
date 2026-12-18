@@ -58,12 +58,13 @@ def eval_retrieval(rag, golden_path, ks=(1, 3, 5), show_misses: bool = False, *,
     return results
 
 
-def eval_answers(rag, golden_path, split: str = "dev") -> dict:
+def eval_answers(rag, golden_path, split: str = "dev", *, ids=None) -> dict:
     """Thu đầu ra để chấm tay và đếm hành vi từ chối theo nhãn dữ liệu."""
     # Chạy hỏi đáp thật trên split đã chọn. Kèm đáp án mẫu và đoạn truy xuất cho người đọc chấm nội dung.
     cases = []
     for row in load_jsonl(golden_path):
-        if row["split"] != split:
+        # Lọc trước khi gọi RAG để tiết kiệm thời gian sinh câu trên CPU.
+        if row["split"] != split or (ids is not None and row["id"] not in ids):
             continue
         answerable = row.get("answerable", True)
         result = rag.ask(row["question"], include_context=True)

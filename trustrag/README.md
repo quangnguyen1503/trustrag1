@@ -1,5 +1,113 @@
 # TrustRAG: dự án khởi động trước chương trình AI
 
+## Buổi 13 — ReAct với Qwen local
+
+Thêm `--react --trace` vào `retail agent` để xem từng lần Qwen chọn công cụ
+và nhận kết quả. [Bài thực hành](../document/buoi-13-react.md) có ví dụ so sánh
+với buổi 12, kiểm tra nguồn hoàn tiền và thử giới hạn số bước.
+
+## Buổi 12 — Agent đổi trả trong SQLite
+
+Xem [hướng dẫn tạo phiên, xem trước và xác nhận](../document/buoi-12-retail-agent.md).
+Lệnh `retail agent` dùng Qwen local, Memory và RAG chính sách. Mỗi bản xem trước
+xử lý một mã hàng, dùng phương thức thanh toán gốc. Chỉ `/confirm <mã>` trong
+phiên mới chuyển trạng thái đơn qua Agent. Demo không chuyển tiền thật.
+
+## Buổi 11 — Qwen tra đơn trong SQLite
+
+Mở [hướng dẫn và bài tập](../document/buoi-11-tool-calling.md). Lệnh `retail ask-order`
+dùng model local buổi 6. Thêm `--trace` để xem đề xuất gọi hàm, dữ liệu trả về
+và cách Qwen chọn mẫu trả lời. Công cụ chỉ đọc một đơn trong tài khoản mẫu.
+
+## Buổi 7 — So sánh prompt trên cùng bằng chứng
+
+Mở [prompt.py](trustrag/prompt.py). A là `BASE_SYSTEM` của buổi 6.
+B là `GROUNDED_SYSTEM`, bổ sung điều kiện áp dụng, đơn vị tính và cách chọn nguồn.
+Đọc [bài thực hành](buoi_7_prompt.py) từ hàm `compare` để xem cách giữ cố định đầu vào.
+
+Chạy từ thư mục có README này. Bài dùng báo cáo `store/buoi4-sau.json` đã lưu.
+Khi dựng lại dự án, hãy tạo chỉ mục TF-IDF và chuẩn bị reranker, NLI trước khi tạo báo cáo.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+if (!(Test-Path .\store\buoi4-sau.json)) {
+    & $py -X utf8 -m trustrag.cli --backend tfidf eval-answers --split dev -k 5 --rerank --match-amount --verify-meals --output store/buoi4-sau.json
+}
+& $py -X utf8 buoi_7_prompt.py --preview --ids q15
+& $py -X utf8 buoi_7_prompt.py --ids q15 q21 u07 q22 --output store/my-ab.json
+```
+
+Bài A/B gọi thẳng Qwen trên các đoạn đã lưu, kể cả với câu từng bị luật chặn.
+Để chạy lại cả luồng RAG với câu mới, dùng lệnh dưới đây.
+
+```powershell
+& $py -X utf8 -m trustrag.cli --backend tfidf ask "Nhân viên chính thức có bao nhiêu ngày phép năm?" -k 5 --local-llm --prompt-style grounded
+```
+
+Mở báo cáo và đọc `user_prompt`, sau đó so sánh `runs.base` với `runs.grounded`.
+`raw` là văn bản model trả về. `answer` là câu sau khi kiểm tra định dạng.
+`model_refusal` nghĩa là model từ chối theo mẫu, `invalid_citation` là thiếu nguồn hoặc sai số nguồn,
+`length` là sinh chạm giới hạn. Với `format_ok`, vẫn cần đọc lại nguồn.
+
+| Ca | Cần kiểm tra |
+|---|---|
+| q15 | Có giữ điều kiện nhân viên chính thức hay tự gán trạng thái cho người mới? |
+| q21 | Phép tính có dùng đúng định mức trong nước, số ngày và đơn vị? |
+| u07 | Có từ chối khi không có quy định ứng phép cho người thử việc? |
+| q22 | Phân biệt mức trần của một đêm với số tiền chắc chắn được thanh toán. |
+
+Thử tự chỉnh một câu trong `GROUNDED_SYSTEM`, đổi tên file đầu ra rồi chạy lại.
+Giữ nguyên nguồn và câu hỏi. Ghi lại cả những trường hợp prompt mới làm câu trả lời kém đi.
+
+## Buổi 6 — Sinh câu trả lời bằng Qwen trên CPU
+
+Chạy PowerShell từ thư mục chứa README này. Trên máy đã có model, bắt đầu ở phần thử q21.
+
+### Chuẩn bị một lần cho môi trường Windows x64 Python 3.12 mới
+
+Sau khi cài requirements và tạo chỉ mục TF-IDF, cài thêm thư viện CPU trong môi trường ảo.
+Tải [bản GGUF do Unsloth cung cấp](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)
+khoảng 2,5 GB vào store. File này không được đưa lên Git.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu llama-cpp-python==0.3.18
+& $py -X utf8 -c "from huggingface_hub import hf_hub_download; print(hf_hub_download('unsloth/Qwen3-4B-Instruct-2507-GGUF','Qwen3-4B-Instruct-2507-Q4_K_M.gguf',local_dir='store/local-llm'))"
+```
+
+### Thử q21 với cùng 5 đoạn
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+$q = 'Chuyến đi trong nước kéo dài hai ngày thì tổng khoản khoán ăn là bao nhiêu?'
+& $py -X utf8 -m trustrag.cli --backend tfidf ask $q -k 5 --extract
+& $py -X utf8 -m trustrag.cli --backend tfidf ask $q -k 5 --local-llm
+```
+
+1. Mở [rag.py](trustrag/rag.py) và tìm `self.local_llm.generate`. Các luật từ chối và nhánh tiền ăn chạy trước khi sinh.
+2. Xem [prompt.py](trustrag/prompt.py) để biết câu hỏi và nguồn được ghép thế nào.
+3. Xem [local_llm.py](trustrag/local_llm.py) để theo dõi lúc nạp model, sinh văn bản và kiểm tra số nguồn.
+4. Đối chiếu 300.000 đồng/ngày với kết quả 600.000 đồng cho hai ngày. Kiểm tra cả phép tính và phạm vi trong nước.
+
+### So sánh một nhóm câu
+
+Trong một tiến trình, model được nạp một lần khi cần. Chạy lệnh thứ hai có thể mất vài phút trên CPU.
+Nếu đã có sẵn reranker và NLI, thêm `--rerank --match-amount --verify-meals` vào cả hai lệnh để tái hiện bài có đủ luật.
+
+```powershell
+$common = @('--backend','tfidf','eval-answers','--split','dev','--ids','q21','q25','u07','u05','u01','-k','5','--min-score','0.26')
+& $py -X utf8 -m trustrag.cli @common --output store/demo-extract.json
+& $py -X utf8 -m trustrag.cli @common --local-llm --output store/demo-local.json
+$report = Get-Content -Raw -Encoding utf8 store/demo-local.json | ConvertFrom-Json
+$report.cases | Format-List id,question,answer,expected_answer,local_llm_called,latency_ms
+```
+
+`local_llm_called` cho biết Qwen có thực sự sinh văn bản hay luồng trước đã quyết định.
+Khi Qwen trả lời, [1] ứng với phần tử đầu trong danh sách nguồn. Hãy đọc lại văn bản nguồn
+trong `retrieved_chunks`. Code chỉ kiểm tra có số nguồn và chỉ số nằm trong phạm vi.
+Thiếu trích dẫn, sai chỉ số hoặc chạm giới hạn sinh đều khiến chương trình từ chối.
+Không dùng báo cáo chỉ có vài ID để kết luận chất lượng toàn bộ tập dev.
+
 Một dự án nhỏ, chạy được ngay, để luyện đúng bốn thứ làm nên giá trị của một kỹ sư hệ thống AI:
 **đánh giá và kiểm chứng, dữ liệu, kỹ thuật hệ thống, hiểu một lĩnh vực**.
 

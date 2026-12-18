@@ -3,7 +3,7 @@
 import json
 import sqlite3
 from collections import Counter
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -27,12 +27,14 @@ class RetailError(ValueError):
         self.rule = rule
 
 
-def _connect(db: Path, *, create: bool = False) -> sqlite3.Connection:
+def _connect(db: Path, *, create: bool = False, read_only: bool = False) -> sqlite3.Connection:
     # Nhận đường dẫn tệp và trả kết nối SQLite. Row cho phép đọc theo tên cột, ví dụ row["status"].
     if not create and not db.is_file():
         raise RetailError("database_missing", "Chạy `retail init` để tạo dữ liệu mẫu trước.")
     # Chỉ `init` được tạo tệp. Các lệnh khác báo lỗi khi đường dẫn chưa có cơ sở dữ liệu.
     mode = "rwc" if create else "rw"
+    if read_only:
+        mode = "ro"  # SQLite tự chặn lệnh ghi của công cụ tra cứu.
     conn = sqlite3.connect(f"{db.resolve().as_uri()}?mode={mode}", uri=True)
     conn.row_factory = sqlite3.Row
     # SQLite cần bật kiểm tra khóa ngoại trên từng kết nối.
@@ -80,6 +82,18 @@ def _order_items(conn: sqlite3.Connection, order_id: str) -> dict:
     )
     # Dùng mã mặt hàng làm khóa để khi kiểm tra số lượng có thể tra ngay theo mã.
     return {row["item_id"]: dict(row) for row in rows}
+
+
+def get_order(db: Path, email: str, order_id: str) -> dict:
+    """Buổi 11 chỉ đọc dữ kiện cần cho trợ lý, bỏ thông tin thanh toán."""
+    with closing(_connect(db, read_only=True)) as conn, conn:
+        conn.execute("BEGIN")
+        # Phải kiểm tra chủ đơn trước khi lấy các món theo mã đơn.
+        order = _order(conn, _customer(conn, email), order_id)
+        items = _order_items(conn, order_id)
+        return {"order_id": order["id"], "status": order["status"],
+                "items": [{"label": row["label"], "quantity": row["quantity"]}
+                          for row in items.values()]}
 
 
 def order_details(db: Path, email: str, order_id: str) -> dict:
@@ -177,11 +191,28 @@ def _quote(conn: sqlite3.Connection, customer: str, order_id: str, action: str,
     }
 
 
-def preview(db: Path, email: str, order_id: str, action: str, selections: list[str], payment_id: str) -> dict:
-    # Lưu cả lựa chọn đầu vào và kết quả tính để `confirm` có thể tính lại rồi đối chiếu.
+@contextmanager
+def transaction(db, connection=None):
+    """Agent có thể gộp thay đổi đơn và lưu hội thoại vào một giao dịch."""
+    if connection is not None:
+        yield connection
+        return
     with closing(_connect(db)) as conn, conn:
-        # closing đóng kết nối. Khối with conn chốt giao dịch khi thành công hoặc hoàn tác nếu lỗi.
         conn.execute("BEGIN IMMEDIATE")
+        yield conn
+
+
+def estimate(db, email, order_id, action, selections, payment_id):
+    """Buổi 13 cho Qwen quan sát báo giá trước khi tạo nháp. Không ghi SQLite."""
+    with closing(_connect(db, read_only=True)) as conn, conn:
+        conn.execute("BEGIN")
+        return _quote(conn, _customer(conn, email), order_id, action, selections, payment_id)
+
+
+def preview(db: Path, email: str, order_id: str, action: str, selections: list[str], payment_id: str,
+            *, connection=None) -> dict:
+    # Lưu cả lựa chọn đầu vào và kết quả tính để `confirm` có thể tính lại rồi đối chiếu.
+    with transaction(db, connection) as conn:
         customer = _customer(conn, email)
         quote = _quote(conn, customer, order_id, action, selections, payment_id)
         request_id = uuid4().hex
@@ -191,14 +222,13 @@ def preview(db: Path, email: str, order_id: str, action: str, selections: list[s
     return {"request_id": request_id, "request_status": "awaiting_confirmation", **quote}
 
 
-def confirm(db: Path, email: str, request_id: str, *, yes: bool = False) -> dict:
+def confirm(db: Path, email: str, request_id: str, *, yes: bool = False, connection=None) -> dict:
     # Nhận mã bản xem trước, kiểm tra lời đồng ý và trả kết quả đã ghi cho đúng khách.
     if yes is not True:
         raise RetailError("confirmation_required", "Kiểm tra bản xem trước rồi xác nhận rõ ràng bằng --yes.", "xac_nhan")
 
     # Giữ quyền ghi từ lúc đọc đến lúc đổi trạng thái để hai lệnh xác nhận không cùng duyệt một đơn.
-    with closing(_connect(db)) as conn, conn:
-        conn.execute("BEGIN IMMEDIATE")
+    with transaction(db, connection) as conn:
         customer = _customer(conn, email)
         request = conn.execute(
             "SELECT order_id, details, confirmed_at FROM retail_requests WHERE id = ? AND customer_id = ?",

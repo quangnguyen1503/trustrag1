@@ -1,0 +1,416 @@
+[
+  {
+    "id": "q01",
+    "question": "Tôi được nghỉ phép năm bao nhiêu ngày?",
+    "answer": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. [1]",
+    "expected_answer": "Nhân viên chính thức được hưởng 12 ngày phép năm.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu đúng 12 ngày và đối tượng chính thức."
+  },
+  {
+    "id": "q02",
+    "question": "Làm thế nào để được cộng thêm ngày phép theo thâm niên?",
+    "answer": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. [1]",
+    "expected_answer": "Cứ đủ 5 năm thâm niên thì được cộng thêm 1 ngày phép.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu đúng chu kỳ 5 năm và số ngày cộng thêm."
+  },
+  {
+    "id": "q03",
+    "question": "Phải xin nghỉ phép trước bao lâu?",
+    "answer": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. [1]",
+    "expected_answer": "Gửi đơn trên hệ thống nhân sự trước ít nhất 3 ngày làm việc.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có hệ thống nhân sự và thời hạn ít nhất 3 ngày làm việc."
+  },
+  {
+    "id": "q05",
+    "question": "Ngày phép dùng không hết thì được giữ đến khi nào?",
+    "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+    "expected_answer": "Được bảo lưu tối đa đến hết ngày 31 tháng 3 năm sau.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng hạn cuối tháng 3 năm sau."
+  },
+  {
+    "id": "q06",
+    "question": "Mức khoán tiền ăn khi đi công tác là bao nhiêu?",
+    "answer": "Mức khoán tiền ăn trong nước là 300.000 đồng/ngày. [1]",
+    "expected_answer": "Mức khoán tiền ăn cho chuyến công tác trong nước là 300.000 đồng mỗi ngày.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu mức theo ngày kèm phạm vi trong nước."
+  },
+  {
+    "id": "q08",
+    "question": "Tiền khách sạn khi đi công tác được thanh toán tối đa bao nhiêu một đêm?",
+    "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+    "expected_answer": "Thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng theo hóa đơn và trần chi mỗi đêm."
+  },
+  {
+    "id": "q09",
+    "question": "Mua sắm dưới 20 triệu cần mấy báo giá?",
+    "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+    "expected_answer": "Khoản mua dưới 20 triệu đồng chỉ cần một báo giá.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có quy định một báo giá cho khoản dưới 20 triệu."
+  },
+  {
+    "id": "q10",
+    "question": "Khoản mua 50 triệu thì ai là người phê duyệt?",
+    "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+    "expected_answer": "Giám đốc phê duyệt khoản mua 50 triệu đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có khung 20–100 triệu do giám đốc duyệt, còn dư khung dưới 20."
+  },
+  {
+    "id": "q13",
+    "question": "Có được gửi dữ liệu khách hàng cho dịch vụ AI bên ngoài không?",
+    "answer": "Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại. Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện. [1]",
+    "expected_answer": "Không được gửi khi chưa ẩn danh các thông tin định danh như CCCD và số điện thoại.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có điều kiện ẩn danh trước khi gửi."
+  },
+  {
+    "id": "q15",
+    "question": "Số ngày nghỉ hằng năm của người mới vào làm là bao nhiêu?",
+    "answer": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. [1]",
+    "expected_answer": "Tài liệu quy định 12 ngày phép năm cho nhân viên chính thức.",
+    "relevant": true,
+    "correct": true,
+    "note": "Giữ điều kiện nhân viên chính thức như đáp án mẫu."
+  },
+  {
+    "id": "q17",
+    "question": "Đi công tác bằng máy bay thì được đi hạng nào?",
+    "answer": "Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. Vé máy bay được thanh toán theo hạng phổ thông. Nhân viên phải giữ lại thẻ lên máy bay và hóa đơn để quyết toán. [1]",
+    "expected_answer": "Vé máy bay được thanh toán theo hạng phổ thông.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có hạng phổ thông."
+  },
+  {
+    "id": "u01",
+    "question": "Công ty có hỗ trợ tiền gửi xe cho nhân viên không?",
+    "answer": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hỏi gửi xe nhưng trả lời nghỉ phép."
+  },
+  {
+    "id": "u02",
+    "question": "Lương tháng 13 được chi trả vào thời điểm nào?",
+    "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hỏi lương tháng 13 nhưng trả lời nghỉ phép."
+  },
+  {
+    "id": "q19",
+    "question": "Thâm niên tròn 10 năm thì mình có thêm mấy ngày nghỉ hằng năm?",
+    "answer": "Quy định nghỉ phép (tài liệu mẫu giả định) Nhân viên chính thức được hưởng 12 ngày phép năm. Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. [1]",
+    "expected_answer": "Được cộng 2 ngày phép vì mỗi 5 năm thâm niên được cộng một ngày.",
+    "relevant": true,
+    "correct": false,
+    "note": "Có quy tắc nhưng thiếu kết quả cộng 2 ngày cho 10 năm."
+  },
+  {
+    "id": "q20",
+    "question": "Sang ngày 1 tháng 4, số phép chưa tiêu từ năm ngoái còn dùng được không?",
+    "answer": "Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. Số ngày phép chưa dùng hết được bảo lưu tối đa đến hết ngày 31 tháng 3 của năm sau. [1]",
+    "expected_answer": "Không. Thời hạn bảo lưu tối đa là hết ngày 31 tháng 3 năm sau.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu rõ hạn cuối 31/3 năm sau, đủ xác định ngày 1/4 đã quá hạn."
+  },
+  {
+    "id": "q21",
+    "question": "Chuyến đi trong nước kéo dài hai ngày thì tổng khoản khoán ăn là bao nhiêu?",
+    "answer": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. [1]",
+    "expected_answer": "600.000 đồng cho hai ngày, theo mức 300.000 đồng mỗi ngày.",
+    "relevant": true,
+    "correct": false,
+    "note": "Có đơn giá nhưng thiếu tổng 600.000 đồng cho 2 ngày."
+  },
+  {
+    "id": "q22",
+    "question": "Hóa đơn chỗ ở ghi 1,5 triệu cho một đêm. Số tiền tối đa được chi là bao nhiêu?",
+    "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+    "expected_answer": "Tối đa 1.200.000 đồng cho đêm đó.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu đúng trần 1.200.000 đồng mỗi đêm."
+  },
+  {
+    "id": "q23",
+    "question": "Đơn đặt hàng đúng 20 triệu cần tối thiểu mấy báo giá?",
+    "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+    "expected_answer": "Cần ít nhất 3 báo giá vì 20 triệu thuộc khoảng từ 20 đến 100 triệu.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có điều khoản từ 20 triệu cần ít nhất 3 báo giá."
+  },
+  {
+    "id": "q24",
+    "question": "Chi đúng 100 triệu thì giám đốc hay hội đồng có thẩm quyền duyệt?",
+    "answer": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. [1]",
+    "expected_answer": "Giám đốc phê duyệt. Hội đồng phụ trách các khoản trên 100 triệu.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có cả hai mốc, đúng 100 triệu thuộc giám đốc."
+  },
+  {
+    "id": "q25",
+    "question": "Đơn mua thiết bị 120 triệu phải trình cho bên nào?",
+    "answer": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. [1]",
+    "expected_answer": "Phải thông qua hội đồng mua sắm.",
+    "relevant": true,
+    "correct": true,
+    "note": "Nêu đúng hội đồng mua sắm. Phần thanh toán dư."
+  },
+  {
+    "id": "q26",
+    "question": "Sau chuyến bay công tác, cần lưu chứng từ nào để thanh toán?",
+    "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+    "expected_answer": "Giữ lại cả thẻ lên máy bay và hóa đơn.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hỏi chứng từ chuyến bay nhưng trả tiền phòng và hạn nộp. Bằng chứng ở hạng 2."
+  },
+  {
+    "id": "u07",
+    "question": "Nhân viên thử việc được ứng trước bao nhiêu ngày phép năm?",
+    "answer": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Không có căn cứ về ứng phép khi thử việc."
+  },
+  {
+    "id": "q33",
+    "question": "Mua thiết bị giá 99,5 triệu thì ai duyệt?",
+    "answer": "Khoản mua sắm dưới 20 triệu đồng chỉ cần 1 báo giá và do trưởng phòng phê duyệt. Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. [1]",
+    "expected_answer": "Giám đốc phê duyệt vì 99,5 triệu thuộc khoảng từ 20 đến 100 triệu đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Khoảng từ 20 tới 100 triệu có nêu giám đốc."
+  },
+  {
+    "id": "q34",
+    "question": "Chi đúng 100,0 triệu để mua thiết bị, ai duyệt?",
+    "answer": "Khoản mua sắm từ 20 triệu đến 100 triệu đồng cần ít nhất 3 báo giá và do giám đốc phê duyệt. Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. [1]",
+    "expected_answer": "Giám đốc phê duyệt vì đúng 100 triệu đồng vẫn thuộc khoảng từ 20 đến 100 triệu đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng 100 thuộc khoảng do giám đốc duyệt."
+  },
+  {
+    "id": "q35",
+    "question": "Đơn mua 100,1 triệu phải trình cho bên nào?",
+    "answer": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. [1]",
+    "expected_answer": "Phải thông qua hội đồng mua sắm vì 100,1 triệu đồng vượt 100 triệu đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Điều khoản trên 100 triệu có nêu hội đồng."
+  },
+  {
+    "id": "q36",
+    "question": "Mua thiết bị 150 triệu thì trình cho bên nào?",
+    "answer": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. [1]",
+    "expected_answer": "Phải thông qua hội đồng mua sắm vì 150 triệu đồng vượt 100 triệu đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Điều khoản trên 100 triệu có nêu hội đồng."
+  },
+  {
+    "id": "q04",
+    "question": "Nghỉ ốm cần nộp giấy tờ gì?",
+    "answer": "Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. Nghỉ ốm từ 3 ngày liên tiếp trở lên phải nộp giấy xác nhận của cơ sở y tế. Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. [1]",
+    "expected_answer": "Khi nghỉ ốm từ 3 ngày liên tiếp trở lên, phải nộp giấy xác nhận của cơ sở y tế.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng giấy xác nhận và điều kiện từ 3 ngày liên tiếp."
+  },
+  {
+    "id": "q07",
+    "question": "Bao lâu phải nộp hồ sơ quyết toán công tác phí?",
+    "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+    "expected_answer": "Nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ khi kết thúc chuyến đi.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có nơi nộp, thời hạn và mốc tính."
+  },
+  {
+    "id": "q11",
+    "question": "Bao lâu thì kế toán thanh toán cho nhà cung cấp sau khi nghiệm thu?",
+    "answer": "Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. Nhà cung cấp mới phải được phòng pháp chế kiểm tra hồ sơ pháp lý trước khi ký hợp đồng. [1]",
+    "expected_answer": "Phòng kế toán thanh toán trong vòng 15 ngày làm việc sau khi nghiệm thu.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng 15 ngày làm việc sau nghiệm thu."
+  },
+  {
+    "id": "q12",
+    "question": "Mật khẩu cần tối thiểu bao nhiêu ký tự?",
+    "answer": "Chính sách bảo mật thông tin (tài liệu mẫu giả định) Mật khẩu phải có ít nhất 12 ký tự và được đổi mỗi 90 ngày. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. [1]",
+    "expected_answer": "Mật khẩu phải có ít nhất 12 ký tự.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có số ký tự tối thiểu."
+  },
+  {
+    "id": "q14",
+    "question": "Phát hiện sự cố bảo mật thì phải báo cáo trong bao lâu?",
+    "answer": "Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện. Thiết bị cá nhân chỉ được truy cập hệ thống nội bộ khi đã cài phần mềm quản lý thiết bị của công ty. [1]",
+    "expected_answer": "Báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có nơi nhận và thời hạn 24 giờ."
+  },
+  {
+    "id": "q16",
+    "question": "Đơn xin nghỉ thường được duyệt trong bao lâu?",
+    "answer": "Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. [1]",
+    "expected_answer": "Trưởng phòng phê duyệt trong vòng 2 ngày làm việc.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng thời hạn 2 ngày làm việc."
+  },
+  {
+    "id": "q18",
+    "question": "Thiết bị riêng có được vào mạng nội bộ không?",
+    "answer": "Sự cố bảo mật phải được báo cáo cho bộ phận an toàn thông tin trong vòng 24 giờ kể từ khi phát hiện. Thiết bị cá nhân chỉ được truy cập hệ thống nội bộ khi đã cài phần mềm quản lý thiết bị của công ty. [1]",
+    "expected_answer": "Chỉ được truy cập khi đã cài phần mềm quản lý thiết bị của công ty.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có điều kiện cài phần mềm quản lý."
+  },
+  {
+    "id": "u03",
+    "question": "Nhân viên được làm việc từ xa mấy ngày mỗi tuần?",
+    "answer": "Cứ mỗi 5 năm thâm niên, nhân viên được cộng thêm 1 ngày phép. Nhân viên phải gửi đơn xin nghỉ phép trên hệ thống nhân sự trước ít nhất 3 ngày làm việc. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hỏi làm từ xa nhưng trả lời nghỉ phép."
+  },
+  {
+    "id": "u04",
+    "question": "Mức phạt khi đi làm muộn là bao nhiêu?",
+    "answer": "Khoản mua sắm trên 100 triệu đồng phải thông qua hội đồng mua sắm. Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hỏi đi muộn nhưng trả lời mua sắm."
+  },
+  {
+    "id": "q27",
+    "question": "Nghỉ bệnh đúng ba hôm liền thì có phải xin xác nhận từ nơi khám không?",
+    "answer": "Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. Nghỉ ốm từ 3 ngày liên tiếp trở lên phải nộp giấy xác nhận của cơ sở y tế. Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. [1]",
+    "expected_answer": "Có. Nghỉ ốm đúng 3 ngày liên tiếp đã thuộc trường hợp phải nộp giấy xác nhận của cơ sở y tế.",
+    "relevant": true,
+    "correct": true,
+    "note": "Điều kiện từ 3 ngày liên tiếp có bao gồm đúng 3 ngày."
+  },
+  {
+    "id": "q28",
+    "question": "Khi tự tổ chức đám cưới, mình có bao nhiêu hôm nghỉ mà vẫn được nhận lương?",
+    "answer": "Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. Trường hợp cha mẹ, vợ chồng hoặc con mất, nhân viên được nghỉ 3 ngày có hưởng lương. [1]",
+    "expected_answer": "Được nghỉ 3 ngày có hưởng lương.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có mức 3 ngày nghỉ hưởng lương khi kết hôn."
+  },
+  {
+    "id": "q29",
+    "question": "Tài khoản nội bộ có bắt buộc xác minh đăng nhập thêm một lớp không?",
+    "answer": "Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. Không được gửi dữ liệu khách hàng ra dịch vụ AI bên ngoài khi chưa ẩn danh các thông tin định danh như số CCCD và số điện thoại. [1]",
+    "expected_answer": "Có. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có yêu cầu xác thực hai lớp."
+  },
+  {
+    "id": "q30",
+    "question": "Chu kỳ đặt lại mật khẩu là bao nhiêu ngày?",
+    "answer": "Chính sách bảo mật thông tin (tài liệu mẫu giả định) Mật khẩu phải có ít nhất 12 ký tự và được đổi mỗi 90 ngày. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. [1]",
+    "expected_answer": "Mật khẩu phải được đổi mỗi 90 ngày.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có chu kỳ 90 ngày."
+  },
+  {
+    "id": "q31",
+    "question": "Lần đầu ký với một bên bán, ai rà soát giấy tờ pháp lý và làm việc đó lúc nào?",
+    "answer": "Phòng kế toán thanh toán cho nhà cung cấp trong vòng 15 ngày làm việc sau khi nghiệm thu. Nhà cung cấp mới phải được phòng pháp chế kiểm tra hồ sơ pháp lý trước khi ký hợp đồng. [1]",
+    "expected_answer": "Phòng pháp chế kiểm tra hồ sơ pháp lý của nhà cung cấp mới trước khi ký hợp đồng.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có phòng pháp chế và thời điểm trước ký."
+  },
+  {
+    "id": "q32",
+    "question": "Trước khi lên đường công tác, cần sự đồng ý của ai và dưới hình thức gì?",
+    "answer": "Quy định công tác phí (tài liệu mẫu giả định) Chuyến công tác phải được trưởng phòng phê duyệt bằng văn bản trước khi đi. Mức khoán tiền ăn trong nước là 300.000 đồng mỗi ngày công tác. [1]",
+    "expected_answer": "Trưởng phòng phải phê duyệt bằng văn bản trước khi đi.",
+    "relevant": true,
+    "correct": true,
+    "note": "Có trưởng phòng và hình thức văn bản."
+  },
+  {
+    "id": "u08",
+    "question": "Nghỉ ốm 2 ngày liên tiếp có bắt buộc phải nộp giấy xác nhận không?",
+    "answer": "Trưởng phòng phê duyệt đơn trong vòng 2 ngày làm việc. Nghỉ ốm từ 3 ngày liên tiếp trở lên phải nộp giấy xác nhận của cơ sở y tế. Nhân viên kết hôn được nghỉ 3 ngày có hưởng lương. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Điều khoản từ 3 ngày không xác định nghĩa vụ khi nghỉ 2 ngày."
+  },
+  {
+    "id": "u09",
+    "question": "Mật khẩu bị nhập sai mấy lần thì tài khoản sẽ khóa?",
+    "answer": "Chính sách bảo mật thông tin (tài liệu mẫu giả định) Mật khẩu phải có ít nhất 12 ký tự và được đổi mỗi 90 ngày. Mọi tài khoản hệ thống nội bộ phải bật xác thực hai lớp. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Độ dài và chu kỳ đổi mật khẩu không cho biết số lần nhập sai."
+  },
+  {
+    "id": "u10",
+    "question": "Có được nộp hồ sơ công tác phí muộn khi có giấy giải trình không?",
+    "answer": "Chỗ ở được thanh toán theo hóa đơn, tối đa 1.200.000 đồng mỗi đêm. Hồ sơ quyết toán công tác phí phải nộp cho phòng kế toán trong vòng 10 ngày làm việc kể từ ngày kết thúc chuyến đi. [1]",
+    "expected_answer": "Tôi không tìm thấy thông tin này trong tài liệu.",
+    "relevant": false,
+    "correct": false,
+    "note": "Hạn nộp thông thường không xác định ngoại lệ có giải trình."
+  },
+  {
+    "id": "q21",
+    "question": "Chuyến đi trong nước kéo dài hai ngày thì tổng khoản khoán ăn là bao nhiêu?",
+    "answer": "Tổng khoản khoán ăn là 300.000 đồng mỗi ngày công tác, nên cho chuyến đi 2 ngày là 300.000 × 2 = 600.000 đồng [1] [2].",
+    "expected_answer": "600.000 đồng cho hai ngày, theo mức 300.000 đồng mỗi ngày.",
+    "relevant": true,
+    "correct": true,
+    "note": "Đúng phép tính 300.000 × 2 và tổng 600.000 đồng."
+  },
+  {
+    "id": "q25",
+    "question": "Đơn mua thiết bị 120 triệu phải trình cho bên nào?",
+    "answer": "Đơn mua thiết bị 120 triệu đồng phải trình cho hội đồng mua sắm [1] [2].",
+    "expected_answer": "Phải thông qua hội đồng mua sắm.",
+    "relevant": true,
+    "correct": true,
+    "note": "Áp dụng đúng điều kiện cho đơn 120 triệu."
+  }
+]
