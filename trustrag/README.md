@@ -1,5 +1,48 @@
 # TrustRAG: dự án khởi động trước chương trình AI
 
+## Buổi 18 — Chat UI và tiến độ LangGraph qua SSE
+
+[Hướng dẫn và bài tập](../document/buoi-18-streaming-chat.md). Dùng môi trường buổi 17,
+chạy từ thư mục trustrag rồi mở [Chat UI](http://127.0.0.1:8017/).
+
+```powershell
+$env:TRUSTRAG_RETAIL_DB = 'store/buoi18.sqlite3'
+& .\.venv\Scripts\python.exe -X utf8 -m uvicorn trustrag.agent_api:app --host 127.0.0.1 --port 8017 --workers 1
+```
+
+Để xem thời điểm nhận từng sự kiện, chạy `buoi_18_stream.py` bằng Python của .venv ở Terminal thứ hai.
+
+## Buổi 17 — FastAPI cho Retail Agent
+
+Xem [hướng dẫn Swagger, Postman và PowerShell](../document/buoi-17-fastapi.md).
+Chạy từ thư mục này trong môi trường Qwen đã có model buổi 6.
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+& .\.venv\Scripts\python.exe -X utf8 -m uvicorn trustrag.agent_api:app --host 127.0.0.1 --port 8017 --workers 1
+```
+
+Mở [Swagger](http://127.0.0.1:8017/docs). Đây là bản demo local, dùng tài khoản
+mẫu của An và tự khởi tạo store/buoi17.sqlite3. API RAG trước đây vẫn ở trustrag.api:app.
+
+## Buổi 16 — Công cụ Retail qua MCP
+
+[Hướng dẫn thực hành MCP](../document/buoi-16-mcp.md) đi từ khám phá schema đến
+gọi công cụ và chạy Qwen với LangGraph. Trong môi trường buổi 14, cài thêm
+`requirements-mcp.txt`. Host `buoi_16_mcp.py` tự mở server cục bộ qua stdio.
+
+## Buổi 15 — Đánh giá ba Agent
+
+[Hướng dẫn và kết quả](../document/buoi-15-agent-evaluation.md) giải thích cách chấm
+7 kịch bản trên SQLite tạm. Chạy `buoi_15_eval.py` để đo bằng Qwen local.
+Dùng `--report store/buoi15.json --show return` để đọc lại từng lượt mà không nạp model.
+
+## Buổi 14 — LangGraph và checkpoint SQLite
+
+[Bài thực hành](../document/buoi-14-langgraph.md) hướng dẫn dùng `retail agent --langgraph`,
+tạm dừng ở bản xem trước rồi tiếp tục trong tiến trình mới bằng `/status` và `/confirm`.
+Cài thêm `requirements-langgraph.txt` trong môi trường đã chạy được buổi 13.
+
 ## Buổi 13 — ReAct với Qwen local
 
 Thêm `--react --trace` vào `retail agent` để xem từng lần Qwen chọn công cụ

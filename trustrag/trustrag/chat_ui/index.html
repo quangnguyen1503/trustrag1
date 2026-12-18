@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustRAG · Trợ lý đổi trả</title>
+<link rel="stylesheet" href="/ui/style.css">
+<script defer src="/ui/chat.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" fill="none" stroke="#aff4d6" stroke-width="2.6" stroke-linejoin="round"><path d="m18 3 15 8-15 8-15-8z" fill="#aff4d6"/><path d="m3 18 15 8 15-8M3 25l15 8 15-8"/></svg>TrustRAG</div>
+  <button id="new" data-icon="plus">Cuộc trò chuyện mới</button>
+  <h2>Gần đây</h2>
+  <nav id="sessions" aria-label="Các cuộc trò chuyện"></nav>
+  <footer><span class="avatar">A</span><div><b>An</b><small>an@example.test</small></div><span class="badge">Demo</span></footer>
+</aside>
+<button id="shade" aria-label="Đóng menu"></button>
+<main>
+  <header>
+    <button id="toggle" aria-label="Ẩn hoặc hiện danh sách phiên" data-icon="panel"></button>
+    <strong>Trợ lý đổi trả</strong>
+    <span id="health">Đang kết nối</span>
+  </header>
+  <div id="scroll">
+    <section id="welcome">
+      <svg class="parcel" viewBox="0 0 240 156" aria-hidden="true">
+        <ellipse cx="120" cy="133" rx="81" ry="9" fill="#e3ede6"/>
+        <path d="M32 89C-2 28 166 8 200 58S71 158 32 89Z" stroke="#9eb9ab" stroke-width="1.6" fill="none" stroke-dasharray="4 6"/>
+        <g stroke="#354c40" stroke-width="2.4" stroke-linejoin="round">
+          <path fill="#ffd8a3" d="m67 57 54-22 54 21-53 25z"/>
+          <path fill="#f5bf7e" d="m67 57 55 24v56l-55-25z"/>
+          <path fill="#db945d" d="m122 81 53-25v56l-53 25z"/>
+          <path fill="#fff0ce" d="m86 49 15-6 54 22v22l-15 7V72z"/>
+          <path d="m77 94 19 8m-19-1 12 5" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <path d="M165 30c-16-18-52-20-73-7l4-14-29 17 28 14-4-10c24-10 45-9 63 7Z" fill="#56be91" stroke="#234d43" stroke-linejoin="round" stroke-width="2.3"/>
+        <circle cx="176" cy="104" r="23" fill="#d6f8df" stroke="#234d43" stroke-width="2.4"/>
+        <path d="m165 104 7 7 14-15" fill="none" stroke="#187957" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m200 28 3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM42 93l3 8 8 3-8 2-3 9-2-9-8-2 8-3Z" fill="#ffc254" stroke="#52442d" stroke-width="1.6"/>
+        <circle r="4" cx="41" cy="42" fill="#51b089"/><circle r="3" cx="210" cy="78" fill="#ea9867"/>
+      </svg>
+      <h1>Chào An, mình có thể giúp gì?</h1>
+      <p>Tra cứu đơn hàng, xem chính sách hoặc tính trước khoản đổi trả.</p>
+      <div class="cards">
+        <button data-icon="box" data-question="Xem đơn #1042"><b>Tra cứu đơn</b><span>Xem đơn #1042</span></button>
+        <button data-icon="back" data-question="Tôi muốn trả lại một chiếc áo trong đơn #1042. Được hoàn bao nhiêu tiền? Tra cả chính sách giúp tôi."><b>Trả hàng</b><span>Trả 1 áo của đơn #1042</span></button>
+        <button data-icon="swap" data-question="Đổi 1 TEE-S sang TEE-M của đơn #1044"><b>Đổi sản phẩm</b><span>Đổi áo S sang M · #1044</span></button>
+      </div>
+    </section>
+    <section id="messages" aria-live="polite"></section>
+  </div>
+  <section id="dock">
+    <form>
+      <textarea rows="1" maxlength="500" aria-label="Câu hỏi" placeholder="Nhập câu hỏi về đơn hàng của bạn…"></textarea>
+      <div class="bar"><span data-icon="cpu">Qwen 3 · 4B</span><button id="send" data-icon="send" title="Gửi câu hỏi" aria-label="Gửi câu hỏi" disabled></button></div>
+    </form>
+    <small>Dữ liệu thực hành · Không phát sinh giao dịch thật</small>
+  </section>
+</main>
+</body></html>

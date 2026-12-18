@@ -31,7 +31,9 @@ def add_retail_commands(parser) -> None:
     agent = commands.add_parser("agent", help="trợ lý đổi trả có lịch sử SQLite")
     agent.add_argument("--session", required=True)
     agent.add_argument("--trace", action="store_true")
-    agent.add_argument("--react", action="store_true", help="Qwen chọn từng bước sau khi đọc kết quả công cụ")
+    mode = agent.add_mutually_exclusive_group()
+    mode.add_argument("--react", action="store_true", help="Qwen chọn từng bước sau khi đọc kết quả công cụ")
+    mode.add_argument("--langgraph", action="store_true", help="ReAct với checkpoint và tạm dừng xác nhận")
     agent.add_argument("--max-steps", type=int, choices=range(1, 7), default=5,
                        help="giới hạn lượt chọn của Qwen trong ReAct, tính cả finish")
     agent.add_argument("question", nargs="?", help="bỏ trống để trò chuyện liên tục")
@@ -49,11 +51,16 @@ def add_retail_commands(parser) -> None:
     confirm.add_argument("--yes", action="store_true", help="đồng ý thực hiện đúng yêu cầu đã xem trước")
 
 
-def _ask_policy(question: str, backend: str) -> dict:
+def build_policy_rag(backend: str):
     # Lập chỉ mục từ chính sách đổi trả. RAG trích đoạn phù hợp nhất nếu đạt ngưỡng điểm.
     embedder = Embedder(backend=backend)
     index = Index.build(retail.RETAIL_DATA / "policy", embedder, max_chars=500, overlap_sents=0)
-    result = RAG(index, embedder, k=1, min_score=0.15, use_llm=False).ask(question, include_context=True)
+    return RAG(index, embedder, k=1, min_score=0.15, use_llm=False)
+
+
+def _ask_policy(question: str, backend: str, *, rag=None) -> dict:
+    # Server MCP có thể dùng lại chỉ mục đã tạo lúc khởi động.
+    result = (rag or build_policy_rag(backend)).ask(question, include_context=True)
     # Dùng context để tra tên tệp rồi bỏ nội dung thô khỏi JSON trả cho terminal.
     context = result.pop("context")
     if result["sources"]:
@@ -65,7 +72,14 @@ def _ask_policy(question: str, backend: str) -> dict:
 def _run_agent(args):
     """Giữ Qwen trong RAM khi chat. TF-IDF chạy cục bộ trên sáu tài liệu Retail."""
     search = lambda query: _ask_policy(query, args.backend)
-    if args.react:
+    if args.langgraph:
+        # Nạp tùy chọn để các buổi cũ vẫn chạy khi chưa cài LangGraph.
+        try:
+            from .graph_agent import GraphAgent
+        except ImportError as exc:
+            raise ImportError("Cần cài pip install -r requirements-langgraph.txt") from exc
+        agent = GraphAgent(args.db, args.email, args.session, LocalLLM(), search, max_steps=args.max_steps)
+    elif args.react:
         agent = ReactAgent(args.db, args.email, args.session, LocalLLM(), search, max_steps=args.max_steps)
     else:
         agent = RetailAgent(args.db, args.email, args.session, LocalLLM(), search)

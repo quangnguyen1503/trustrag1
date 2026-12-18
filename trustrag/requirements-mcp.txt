@@ -1,0 +1,2 @@
+# Cài bổ sung vào môi trường buổi 14.
+mcp==1.30.0

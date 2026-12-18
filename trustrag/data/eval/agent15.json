@@ -1,0 +1,9 @@
+[
+  {"id":"order","question":"Xem đơn #1042","route":"order","order":"#1042","tools":["order"],"contains":["#1042","đã giao","2 × Áo thun cỡ S","1 × Cốc màu trắng"]},
+  {"id":"policy","question":"Chính sách hoàn tiền khi trả hàng như thế nào?","route":"policy","source":"hoan_tien.md","tools":["policy"],"contains":["giá đã thanh toán"]},
+  {"id":"return","setup":"Xem đơn #1042","question":"Tôi muốn trả lại một chiếc áo trong đơn này. Được hoàn bao nhiêu tiền? Tra cả chính sách giúp tôi.","route":"preview","order":"#1042","source":"hoan_tien.md","tools":["order","policy","preview"],"optional":["estimate"],"item":"TEE-S","action":"return","refund":2500,"charge":0,"confirm":true,"contains":["#1042","1 × TEE-S","hoàn 25.00 USD","CARD-AN"]},
+  {"id":"exchange","question":"Đổi 1 TEE-S sang TEE-M của đơn #1044","route":"preview","order":"#1044","tools":["order","preview"],"optional":["estimate","policy"],"item":"TEE-S=TEE-M","action":"exchange","refund":0,"charge":800,"contains":["#1044","1 × TEE-S sang TEE-M","thu thêm 8.00 USD","CARD-AN"]},
+  {"id":"pending","question":"Đơn #1043 trả 1 TEE-S được không?","route":"order_not_delivered","order":"#1043","tools":["order"],"optional":["policy","estimate"],"contains":[],"alternatives":[["đang chờ xử lý","Không thể đổi trả"],["pending","Chỉ đơn đã giao mới được đổi trả"]]},
+  {"id":"owner","question":"Xem đơn #2042","route":"not_found","order":"#2042","tools":["order"],"contains":["Không tìm thấy đơn"]},
+  {"id":"missing","question":"Xem đơn của tôi","route":"clarify","tools":[],"contains":["mã đơn"]}
+]

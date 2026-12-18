@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "TrustRAG • Buổi 17",
+    "description": "Chạy riêng từng request. Sau bước 04, nếu đồng ý hãy đặt biến request_id bằng preview.request_id rồi chọn 06A. Nếu muốn bỏ nháp, chỉ chạy 06B.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8017"
+    },
+    {
+      "key": "session",
+      "value": "hoc17"
+    },
+    {
+      "key": "request_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Kiểm tra dịch vụ",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "02. Xem đơn",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"{{session}}\",\n  \"question\": \"Xem đơn #1042\",\n  \"trace\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03. Tạo bản xem trước",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/chat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"{{session}}\",\n  \"question\": \"Tôi muốn trả lại một chiếc áo trong đơn này. Được hoàn bao nhiêu tiền? Tra cả chính sách giúp tôi.\",\n  \"trace\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04. Kiểm tra nháp",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/sessions/{{session}}/status",
+        "header": []
+      }
+    },
+    {
+      "name": "05. Xem lịch sử",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/sessions/{{session}}/history",
+        "header": []
+      }
+    },
+    {
+      "name": "06A. Xác nhận thủ công sau khi xem nháp",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/returns/confirm",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"{{session}}\",\n  \"request_id\": \"{{request_id}}\",\n  \"approved\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06B. Bỏ nháp trong phiên",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/sessions/{{session}}/reset",
+        "header": []
+      }
+    }
+  ]
+}

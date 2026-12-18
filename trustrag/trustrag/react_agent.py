@@ -26,6 +26,15 @@ class ReactAgent(RetailAgent):
     def new_turn(self, question):
         return ReactTurn(self, question)
 
+    def lookup(self, order_id):
+        """Buổi 16 có thể thay lời gọi trực tiếp bằng MCP mà giữ nguyên vòng ReAct."""
+        return retail.order_details(self.db, self.email, order_id)
+
+    def price(self, order, kind, items):
+        """Trả cả báo giá và mã phương thức gốc cho bước lập nháp."""
+        payment = order["original_payment_id"]
+        return retail.estimate(self.db, self.email, order["id"], kind, items, payment), payment
+
 
 class ReactTurn(AgentTurn):
     def available(self):
@@ -41,50 +50,69 @@ class ReactTurn(AgentTurn):
             options.append("finish")
         return options + ["clarify", "unsupported"]
 
-    def choose(self):
-        """Vòng lặp ReAct. Lượt cuối cũng cần một quyết định dừng của Qwen."""
+    def start_loop(self):
+        """Khởi tạo dữ liệu của một lượt, dùng chung với graph buổi 14."""
         self.order = self.proposal = self.error = None
         self.observations = []
         self.steps["loop"] = []
-        for number in range(1, self.agent.max_steps + 1):
-            options = self.available()
-            schema = object_schema(action={"type": "string", "enum": options})
-            data = {"question": self.question, "order_id": self.state.get("order_id"),
-                    "waiting_for": self.state.get("waiting_for"),
-                    "observations": self.observations.copy(), "available": options}
-            decision = self.agent.llm.structured(PROMPT, data, schema)
-            action = decision.get("action") if isinstance(decision, dict) else None
-            step = {"step": number, "action": action, "available": options}
-            self.steps["loop"].append(step)
-            # Kiểm tra lại JSON, kể cả khi bộ sinh đã áp dụng schema.
-            if action not in options or decision != {"action": action}:
-                return self.reply("blocked", "Hành động không hợp lệ hoặc đã lặp. Đã dừng.")
-            if action == "finish":
-                return self.finish()
-            if action == "clarify":
-                return self.reply("clarify", "Hãy nêu mã đơn, món và số lượng cần xử lý.")
-            if action == "unsupported":
-                return self.reply("unsupported", "Chỉ hỗ trợ tra đơn, chính sách và xem trước đổi trả.")
-            # Chỉ chuyển dữ liệu công cụ tối thiểu cho Qwen ở bước tiếp theo.
-            try:
-                observation = self.observe(action)
-            except retail.RetailError as exc:
-                if exc.code in ("order_not_found", "customer_not_found"):
-                    self.state.clear()
-                    return self.reply("not_found", "Không tìm thấy đơn trong tài khoản này.")
-                if not exc.rule:
-                    raise
-                self.error = (exc.code, str(exc))
-                self.result["rule"] = retail.policy_source(exc.rule)
-                observation = {"error": exc.code, "message": str(exc)}
-            step["observation"] = observation
-            self.observations.append({"action": action, "result": observation})
-        return self.reply("step_limit", "Đã hết số bước cho lượt này. Chưa tạo bản nháp mới.")
+
+    def choose(self):
+        """Buổi 13 dùng for để nối hai bước quyết định và thực thi."""
+        self.start_loop()
+        for _ in range(self.agent.max_steps):
+            action = self.decide()
+            if not action:
+                return
+            self.run_tool(action)
+            if "route" in self.result:
+                return
+        self.reply("step_limit", "Đã hết số bước cho lượt này. Chưa tạo bản nháp mới.")
+
+    def decide(self):
+        """Chọn đúng một hành động. Trả None nếu lượt đã kết thúc."""
+        number = len(self.steps["loop"]) + 1
+        options = self.available()
+        schema = object_schema(action={"type": "string", "enum": options})
+        data = {"question": self.question, "order_id": self.state.get("order_id"),
+                "waiting_for": self.state.get("waiting_for"),
+                "observations": self.observations.copy(), "available": options}
+        decision = self.agent.llm.structured(PROMPT, data, schema)
+        action = decision.get("action") if isinstance(decision, dict) else None
+        step = {"step": number, "action": action, "available": options}
+        self.steps["loop"].append(step)
+        # Kiểm tra lại JSON, kể cả khi bộ sinh đã áp dụng schema.
+        if action not in options or decision != {"action": action}:
+            return self.reply("blocked", "Hành động không hợp lệ hoặc đã lặp. Đã dừng.")
+        if action == "finish":
+            return self.finish()
+        if action == "clarify":
+            return self.reply("clarify", "Hãy nêu mã đơn, món và số lượng cần xử lý.")
+        if action == "unsupported":
+            return self.reply("unsupported", "Chỉ hỗ trợ tra đơn, chính sách và xem trước đổi trả.")
+        return action
+
+    def run_tool(self, action):
+        """Thực thi một công cụ đã kiểm tra và ghi kết quả cho Qwen."""
+        step = self.steps["loop"][-1]
+        # Chỉ chuyển dữ liệu công cụ tối thiểu cho Qwen ở bước tiếp theo.
+        try:
+            observation = self.observe(action)
+        except retail.RetailError as exc:
+            if exc.code in ("order_not_found", "customer_not_found"):
+                self.state.clear()
+                return self.reply("not_found", "Không tìm thấy đơn trong tài khoản này.")
+            if not exc.rule:
+                raise
+            self.error = (exc.code, str(exc))
+            self.result["rule"] = retail.policy_source(exc.rule)
+            observation = {"error": exc.code, "message": str(exc)}
+        step["observation"] = observation
+        self.observations.append({"action": action, "result": observation})
 
     def observe(self, action):
         """Thực thi công cụ đọc. Model không được cung cấp SQL, email hay mã xác nhận."""
         if action == "get_order":
-            self.order = retail.order_details(self.agent.db, self.agent.email, self.state["order_id"])
+            self.order = self.agent.lookup(self.state["order_id"])
             return {"id": self.order["id"], "status": self.order["status"],
                     "items": [{k: row[k] for k in ("item_id", "quantity", "label")}
                               for row in self.order["items"]]}
@@ -101,10 +129,9 @@ class ReactTurn(AgentTurn):
             self.error = ("clarify", "Ghi rõ số lượng và mã món, ví dụ trả 1 TEE-S hoặc đổi 1 TEE-S sang TEE-M.")
             return {"error": "missing_item_or_quantity"}
         self.state.pop("waiting_for", None)
-        args = (self.order["id"], kind, items, self.order["original_payment_id"])
-        quote = retail.estimate(self.agent.db, self.agent.email, *args)
+        quote, payment = self.agent.price(self.order, kind, items)
         # Giữ riêng tham số. Chưa đưa vào draft_args vì Qwen có thể hết bước trước finish.
-        self.proposal = args
+        self.proposal = (self.order["id"], kind, items, payment)
         return {k: quote[k] for k in ("order_id", "action", "refund_cents", "charge_cents", "currency")}
 
     def policy_query(self):

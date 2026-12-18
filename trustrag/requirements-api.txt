@@ -1,0 +1,6 @@
+# Buổi 17 dùng môi trường Qwen local từ buổi 6.
+-r requirements-langgraph.txt
+-r requirements-mcp.txt
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0

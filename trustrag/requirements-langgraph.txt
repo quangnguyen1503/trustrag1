@@ -1,0 +1,3 @@
+# Buổi 14, cài thêm trong môi trường đã chạy được buổi 13.
+langgraph==1.3.4
+langgraph-checkpoint-sqlite==3.2.0
