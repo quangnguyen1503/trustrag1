@@ -16,6 +16,7 @@ from .local_llm import LocalLLM
 from .mcp_agent import make_agent
 from .mcp_client import open_client
 from .chat_stream import stream_chat
+from .observability import Observability, TraceMiddleware
 
 SessionId = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")]
 RequestId = Annotated[str, Field(pattern=r"^[0-9a-f]{32}$")]
@@ -137,17 +138,23 @@ Service = Annotated[AgentService, Depends(get_service)]
 def create_app(db=None, model=None):
     """Cho phép test dùng file tạm và Qwen giả lập, tách hẳn DB demo buổi học."""
     path = Path(db or os.getenv("TRUSTRAG_RETAIL_DB") or retail.ROOT / "store/buoi17.sqlite3")
+    # Nhật ký quan sát dùng file SQLite riêng, không trộn với dữ liệu đơn hàng.
+    observe_path = Path(os.getenv("TRUSTRAG_OBSERVABILITY_DB") or path.with_name(path.stem + ".observability.sqlite3"))
+    observability = Observability(observe_path)
 
     @asynccontextmanager
     async def lifespan(app):
         # Khởi tạo một lần. Qwen chỉ nạp trọng số khi có câu hỏi cần suy luận.
         retail.init_demo(path)
         with open_client(path, EMAIL) as client:
+            client.observability_path = observe_path
             app.state.service = AgentService(path, client, model or LocalLLM())
             yield  # Trong thời gian này FastAPI nhận request. Khi tắt, with đóng MCP.
 
     api = FastAPI(title="TrustRAG Retail", version="1.0", lifespan=lifespan,
                   description="Buổi 17. Demo local cho An, dùng SQLite và Qwen. Không thanh toán thật.")
+    api.state.observability = observability
+    api.add_middleware(TraceMiddleware, store=observability)
 
     ui = Path(__file__).with_name("chat_ui")
     api.mount("/ui", StaticFiles(directory=ui), name="ui")
@@ -168,6 +175,21 @@ def create_app(db=None, model=None):
     async def health(service: Service):
         """Kiểm tra ứng dụng và danh mục MCP. Không kích hoạt suy luận."""
         return {"status": "ok", "tools": sorted(service.client.tools)}
+
+    @api.get("/observability/summary")
+    async def observability_summary():
+        """Xem số request, lỗi, thời gian phản hồi trung bình và tổng số lần gọi tool."""
+        return observability.summary()
+
+    @api.get("/observability/traces/{trace_id}")
+    async def observability_trace(trace_id: str):
+        """Xem timeline của request bằng trace_id trong header X-Trace-Id."""
+        if len(trace_id) != 32 or any(ch not in "0123456789abcdef" for ch in trace_id):
+            raise HTTPException(422, "trace_id phải gồm 32 ký tự hex.")
+        events = observability.trace(trace_id)
+        if not events:
+            raise HTTPException(404, "Không tìm thấy trace_id.")
+        return {"trace_id": trace_id, "events": events}
 
     @api.post("/api/chat", response_model_exclude_none=True)
     def chat(body: ChatInput, service: Service) -> Answer:

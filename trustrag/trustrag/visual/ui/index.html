@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TrustRAG · Visual Retrieval</title>
+  <link rel="stylesheet" href="/visual-ui/style.css"><script defer src="/visual-ui/app.js"></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="http://127.0.0.1:8017/">TrustRAG</a><span>Visual Retrieval</span><a href="http://127.0.0.1:8017/">Trợ lý đơn hàng ↗</a></header>
+  <main>
+    <section class="intro"><div class="eyebrow">TÌM KIẾM ĐA PHƯƠNG THỨC</div><h1>Tìm ảnh bằng ngôn ngữ tự nhiên</h1><p>Tải ảnh của bạn lên, thêm metadata, rồi mô tả ảnh muốn tìm bằng tiếng Việt.</p></section>
+    <section class="panel upload-panel">
+      <div class="section-title"><div><h2>Thư viện ảnh</h2><p>Chọn nhiều ảnh cùng lúc. Mỗi ảnh sẽ được encode và index ngay.</p></div><span class="pill">CLIP · 512 chiều</span></div>
+      <label id="drop" class="drop"><input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple><span class="upload-icon">↑</span><b>Kéo ảnh vào đây hoặc chọn từ máy</b><small>PNG, JPG, WEBP · tối đa 12 MB mỗi ảnh</small></label>
+      <div class="metadata">
+        <label>Camera ID<input id="camera" placeholder="street-cam-01"></label>
+        <label>Tags, cách nhau bằng dấu phẩy<input id="tags" placeholder="street, outdoor"></label>
+        <label>Thời điểm chụp<input id="captured" type="datetime-local"></label>
+      </div>
+      <div class="upload-actions"><span id="upload-status">Chưa chọn ảnh</span><button id="upload" disabled>Index ảnh</button></div>
+      <div id="uploaded" class="uploaded"></div>
+    </section>
+    <section class="panel search-panel">
+      <div class="section-title"><div><h2>Tìm kiếm</h2><p>Query được so sánh với vector ảnh trong Qdrant.</p></div></div>
+      <form id="search-form"><label class="query-label">Bạn muốn tìm hình ảnh nào?<textarea id="query" rows="2" required placeholder="Ví dụ: người mặc áo đỏ đang đi bộ trên đường"></textarea></label>
+        <div class="search-options"><label>Số kết quả<select id="top-k"><option>5</option><option>10</option><option>20</option></select></label><label>Lọc theo Camera ID<input id="filter-camera" placeholder="Không bắt buộc"></label><label>Lọc theo tag<input id="filter-tag" placeholder="Không bắt buộc"></label><label>Ngưỡng similarity <span id="threshold-value">0.24</span><input id="threshold" type="range" min="0" max="0.60" step="0.01" value="0.24"></label><button id="search" type="submit">Tìm ảnh <span>→</span></button></div>
+      </form>
+      <div id="search-status" class="status"></div><div id="results" class="results"></div>
+    </section>
+    <footer>Ảnh được lưu local trong store/visual-media. Điểm similarity là thứ hạng tương đối, không phải xác suất.</footer>
+  </main>
+</body></html>

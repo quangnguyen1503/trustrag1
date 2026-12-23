@@ -183,6 +183,19 @@ header strong {
   color: #60756d;
 }
 
+.visual-link {
+  color: #176b49;
+  border: 1px solid #b8d8c4;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.visual-link:hover { background: #edf7f0; }
+
 #health:before {
   content: "";
   width: 7px;

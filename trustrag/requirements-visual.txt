@@ -1,0 +1,5 @@
+# Cài bổ sung vào môi trường TrustRAG khi bắt đầu Visual Retrieval.
+# Giữ độc lập để không làm thay đổi dependencies của Order Agent.
+sentence-transformers
+Pillow
+qdrant-client

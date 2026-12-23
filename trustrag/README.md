@@ -412,3 +412,10 @@ $trustragPython = '.\.venv\Scripts\python.exe'
 ```
 
 Trong lần đo trên bộ mẫu 42 câu, `--match-amount` đạt Recall@1 **18/19 (94,74%)**, so với **17/19 (89,47%)** của CrossEncoder. Hạng bằng chứng `q25` lên 1. Hai mốc đúng 20 triệu và đúng 100 triệu vẫn thuộc khoảng từ 20 đến 100 triệu. Cơ chế này xử lý mẫu câu có một số tiền cụ thể tính theo triệu trong quy trình mua sắm mẫu và chỉ xếp lại các đoạn đã truy xuất.
+## Buổi 19 – Observability
+
+TrustRAG ghi trace ID, thời gian HTTP request và lần gọi MCP vào SQLite cục bộ. Xem số request/lỗi tại `/observability/summary`, rồi mở `/observability/traces/{trace_id}` để đọc timeline. Hướng dẫn học và test nằm tại [`document/buoi-19-observability.md`](../document/buoi-19-observability.md). Chỉ chạy API trên loopback vì endpoint theo dõi hiện chưa có xác thực.
+
+## Visual Retrieval MVP
+
+Module riêng cho tìm ảnh bằng query văn bản. Xem [hướng dẫn học, manifest, API, evaluation và hướng nâng cấp](../document/visual-retrieval-mvp.md). Cài bổ sung `requirements-visual.txt`, index ảnh bằng `python -m trustrag.visual_cli index`, sau đó chạy app riêng `python -m uvicorn trustrag.visual_api:app --port 8020`.
