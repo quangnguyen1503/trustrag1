@@ -6,7 +6,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 
 class VisualFilters(BaseModel):
-    """Chỉ nhận filter metadata công khai; tenant/ACL phải do server thêm."""
+    """Các điều kiện lọc metadata mà API công khai chấp nhận.
+
+    Pydantic từ chối field lạ để client không vô tình gửi filter chưa hỗ trợ.
+    Camera/media type là danh sách lựa chọn; mỗi tag được yêu cầu bắt buộc.
+    """
     model_config = ConfigDict(extra="forbid")
     media_types: list[str] = Field(default_factory=list, max_length=5)
     camera_ids: list[str] = Field(default_factory=list, max_length=50)
@@ -24,13 +28,18 @@ class VisualFilters(BaseModel):
 
     @model_validator(mode="after")
     def ordered_range(self):
+        """Đảm bảo khoảng thời gian không bị đảo ngược sau khi parse request."""
         if self.captured_after and self.captured_before and self.captured_after > self.captured_before:
             raise ValueError("captured_after phải trước captured_before.")
         return self
 
 
 class VisualSearchRequest(BaseModel):
-    """Yêu cầu tìm ảnh. Tối đa 50 kết quả trong MVP."""
+    """Dữ liệu đầu vào của endpoint tìm kiếm.
+
+    `query` là mô tả tiếng Việt; `top_k` giới hạn số ảnh tối đa; threshold
+    loại các cosine score thấp; `filters` giới hạn tập point trước khi xếp hạng.
+    """
     model_config = ConfigDict(extra="forbid")
     query: Annotated[str, Field(min_length=1, max_length=500)]
     top_k: Annotated[int, Field(ge=1, le=50)] = 10
@@ -41,6 +50,7 @@ class VisualSearchRequest(BaseModel):
     @field_validator("query")
     @classmethod
     def non_blank_query(cls, value):
+        """Loại khoảng trắng thừa và từ chối câu rỗng trước khi gọi model."""
         value = value.strip()
         if not value:
             raise ValueError("query không được chỉ chứa khoảng trắng.")
@@ -60,6 +70,7 @@ class VisualHit(BaseModel):
 
 
 class VisualSearchResponse(BaseModel):
+    """Response API có request ID để truy vết và model ID để tái lập kết quả."""
     request_id: str
     model_id: str
     results: list[VisualHit]

@@ -58,7 +58,22 @@ $('#search-form').addEventListener('submit', async event => {
       const title=document.createElement('b');title.textContent=hit.asset_id
       const score=document.createElement('span');score.textContent=Number(hit.score).toFixed(3)
       const meta=document.createElement('small');meta.textContent=[hit.metadata.camera_id,...(hit.metadata.tags||[]),hit.captured_at].filter(Boolean).join(' · ')
-      info.append(title,score,meta);card.append(img,info);results.append(card)
+      info.append(title,score,meta)
+      if (hit.metadata.attribution || hit.metadata.license) {
+        const provenance=document.createElement('small')
+        provenance.textContent=[hit.metadata.attribution,hit.metadata.license].filter(Boolean).join(' · ')
+        info.append(provenance)
+      }
+      if (hit.metadata.source_url) {
+        try {
+          const sourceUrl = new URL(hit.metadata.source_url)
+          if (sourceUrl.protocol === 'http:' || sourceUrl.protocol === 'https:') {
+            const source=document.createElement('a');source.href=sourceUrl.href;source.target='_blank';source.rel='noopener noreferrer'
+            source.textContent='Mở nguồn ảnh ↗';info.append(source)
+          }
+        } catch (_) { /* URL nguồn không hợp lệ thì chỉ bỏ link, vẫn hiển thị ảnh. */ }
+      }
+      card.append(img,info);results.append(card)
     }
   } catch(error) { status.textContent=error.message } finally { button.disabled=false }
 })

@@ -14,6 +14,11 @@ router = APIRouter(prefix="/visual", tags=["Visual Retrieval"])
 
 
 def get_service(request: Request) -> VisualSearchService:
+    """Lấy service đã được tạo trong FastAPI lifespan.
+
+    Nếu app chưa startup hoặc initialization lỗi, trả 503 thay vì lỗi thuộc tính
+    khó hiểu. Dependency này được endpoint inject vào tham số `service`.
+    """
     service = getattr(request.app.state, "visual_service", None)
     if service is None:
         raise HTTPException(503, "Visual Retrieval chưa sẵn sàng.")
@@ -25,7 +30,11 @@ VisualService = Annotated[VisualSearchService, Depends(get_service)]
 
 @router.post("/search", response_model=VisualSearchResponse)
 async def search(body: VisualSearchRequest, service: VisualService):
-    """Trả top-k ảnh tương tự và metadata đã được filter ở Qdrant."""
+    """Nhận query đã validate và gọi service tìm kiếm.
+
+    Pydantic parse request trước khi hàm chạy; service làm embedding và Qdrant
+    search. Lỗi kết nối tạm thời được đổi thành HTTP 503 có thông báo rõ.
+    """
     try:
         return await service.search(body)
     except (ConnectionError, TimeoutError) as exc:
@@ -40,7 +49,13 @@ async def upload_image(
     tags: str = Query(default="", max_length=500),
     captured_at: str | None = Query(default=None, max_length=40),
 ):
-    """Nhận bytes ảnh, decode/chuẩn hóa bằng Pillow rồi encode và index ngay."""
+    """Upload một ảnh, chuẩn hóa thành JPEG rồi index ngay vào Qdrant.
+
+    Trình tự: đọc bytes -> giới hạn kích thước -> decode ảnh -> chuyển RGB và
+    lưu file -> chuẩn hóa metadata -> encode/upsert. Nếu index lỗi thì xóa file
+    vừa tạo để không để lại ảnh không có vector.
+    """
+    # Không tin Content-Type do client gửi; Pillow sẽ thật sự thử decode bytes.
     raw = await request.body()
     if not raw or len(raw) > 12 * 1024 * 1024:
         raise HTTPException(413, "Ảnh phải có dữ liệu và nhỏ hơn 12 MB.")
@@ -48,6 +63,7 @@ async def upload_image(
     media_root = request.app.state.visual_media_path
     image_path = media_root / f"{asset_id}.jpg"
     try:
+        # `load()` đọc hết dữ liệu để phát hiện ảnh hỏng trước khi lưu.
         with Image.open(BytesIO(raw)) as image:
             image.load()
             image.convert("RGB").save(image_path, format="JPEG", quality=92, optimize=True)
@@ -59,6 +75,7 @@ async def upload_image(
     if captured_at:
         metadata["captured_at"] = captured_at
     try:
+        # Inference là blocking; chuyển sang thread để không khóa event loop.
         point_id = await __import__("asyncio").to_thread(service.upload_image, asset_id, image_path, metadata)
     except Exception as exc:
         image_path.unlink(missing_ok=True)
@@ -68,7 +85,11 @@ async def upload_image(
 
 @router.get("/assets/{asset_id}", include_in_schema=False)
 def get_asset(asset_id: str, service: VisualService):
-    """Phục vụ file đã index theo asset ID, không nhận path tùy ý từ client."""
+    """Phục vụ ảnh theo ID đã index để UI hiển thị thumbnail.
+
+    Repository tra path trong payload của Qdrant. API không nhận đường dẫn file
+    do client gửi lên; ID không tồn tại thì trả 404.
+    """
     path = service.asset_path(asset_id)
     if not path:
         raise HTTPException(404, "Không tìm thấy ảnh.")

@@ -16,7 +16,12 @@ class VisualSettings:
 
     @classmethod
     def from_env(cls):
-        """Đọc collection/path và dimension, mặc định theo CLIP multilingual demo."""
+        """Tạo cấu hình từ biến môi trường.
+
+        `TRUSTRAG_VISUAL_DIMENSION` phải trùng với hai CLIP encoder. Các biến
+        còn lại chọn collection Qdrant, nơi lưu database và ảnh đã upload.
+        Nếu không khai báo, dùng cấu hình demo local mặc định.
+        """
         dimension = int(os.getenv("TRUSTRAG_VISUAL_DIMENSION", "512"))
         if dimension != 512:
             raise ValueError("Encoder demo hiện dùng vector 512 chiều. Đổi model cần thay cả hai encoder.")

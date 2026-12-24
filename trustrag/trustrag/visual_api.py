@@ -15,18 +15,28 @@ from .visual.service import VisualSearchService
 
 
 def create_app(settings=None, encoder=None, qdrant_client=None):
-    """Có thể tiêm fake encoder/client khi test, production lấy cấu hình từ env."""
+    """Dựng FastAPI app độc lập cho module Visual Retrieval.
+
+    Dependency injection cho settings, encoder và Qdrant client giúp tạo app
+    với thành phần giả khi kiểm thử; lúc chạy thật, lifespan tự đọc env và tạo
+    các dependency. Không khởi tạo Order Agent, MCP hoặc Retail database.
+    """
     @asynccontextmanager
     async def lifespan(app):
+        """Tạo tài nguyên lúc startup và đóng Qdrant lúc shutdown."""
         config = settings or VisualSettings.from_env()
+        # Thư mục chứa file ảnh upload cần tồn tại trước khi endpoint nhận ảnh.
         app.state.visual_media_path = Path(config.media_path)
         app.state.visual_media_path.mkdir(parents=True, exist_ok=True)
+        # Dùng client do caller truyền vào trong test; nếu không thì tạo local Qdrant.
         client = qdrant_client or QdrantClient(path=config.qdrant_path, timeout=config.timeout_seconds)
+        # Collection rỗng vẫn được tạo để người dùng có thể bắt đầu index ảnh.
         if not client.collection_exists(config.collection):
             client.create_collection(config.collection, vectors_config=models.VectorParams(
                 size=config.dimension, distance=models.Distance.COSINE))
         query_encoder = encoder or ClipEncoder()
         repository = QdrantVisualRepository(client, config.collection, config.dimension, config.vector_name)
+        # Kiểm tra model/collection tương thích trước khi server báo ready.
         repository.check_dimension()
         app.state.visual_service = VisualSearchService(
             query_encoder, repository,
@@ -35,6 +45,7 @@ def create_app(settings=None, encoder=None, qdrant_client=None):
         try:
             yield
         finally:
+            # Test sở hữu client truyền vào; app chỉ đóng client tự tạo.
             if qdrant_client is None:
                 client.close()
 
@@ -45,10 +56,12 @@ def create_app(settings=None, encoder=None, qdrant_client=None):
 
     @app.get("/", include_in_schema=False)
     async def visual_home():
+        """Trả trang UI tĩnh của Visual Retrieval."""
         return FileResponse(ui_dir / "index.html")
 
     @app.get("/health", tags=["Health"])
     async def health():
+        """Báo trạng thái startup đơn giản cho health check."""
         service = getattr(app.state, "visual_service", None)
         return {"status": "ok" if service else "starting", "module": "visual-retrieval"}
 

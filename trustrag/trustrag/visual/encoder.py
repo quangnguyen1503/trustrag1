@@ -12,6 +12,11 @@ class ClipEncoder:
     DIMENSION = 512
 
     def __init__(self):
+        """Nạp hai model tương thích để text và image vector cùng không gian.
+
+        Model text hỗ trợ câu tiếng Việt; model image nhận ảnh. Lần đầu gọi
+        có thể phải tải weights về cache của Sentence Transformers.
+        """
         self.text_model = SentenceTransformer(self.TEXT_MODEL)
         self.image_model = SentenceTransformer(self.IMAGE_MODEL)
 
@@ -29,6 +34,11 @@ class ClipEncoder:
 
     @classmethod
     def _check(cls, vector):
+        """Ép vector về dạng list float 1D mà Qdrant nhận được.
+
+        Kiểm tra số chiều và NaN/Inf giúp lỗi model hoặc preprocessing dừng
+        ngay tại encoder, thay vì tạo một point sai trong vector database.
+        """
         vector = np.asarray(vector, dtype=np.float32).reshape(-1)
         if vector.shape != (cls.DIMENSION,) or not np.isfinite(vector).all():
             raise ValueError(f"CLIP vector cần dimension {cls.DIMENSION} và giá trị hữu hạn.")

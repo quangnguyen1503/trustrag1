@@ -127,32 +127,17 @@ Giao diện Order Agent ở cổng 8017 có nút **Tìm ảnh** mở trang Visua
 - media_uri là route /visual/assets/{asset_id}; API đọc asset ID từ Qdrant rồi phục vụ file. Upload UI chỉ cho chạy local trong MVP, chưa có authentication/ACL production.
 - metadata phản ánh một số field payload đã cho phép trả về.
 
-## 7. Evaluation — đo retrieval thay vì chỉ nhìn một ví dụ
+## 7. Evaluation — bộ đánh giá MVP
 
-Tạo tập query JSONL với một query mỗi dòng:
+Thiết kế corpus 100 ảnh, prompt development/evaluation/no-relevant, Ground Truth ba trạng thái và cách tính Mean Recall@5 được ghi ở [visual-retrieval-evaluation.md](visual-retrieval-evaluation.md). Tài liệu này thay ví dụ eval nhỏ ở phiên bản ban đầu; không dùng metric nhị phân “có ít nhất một kết quả đúng” làm Recall@K.
 
-```json
-{"query":"người mặc áo đỏ đang đi bộ trên đường","relevant_asset_ids":["street-red-001"],"filters":{"media_types":["image"]}}
-{"query":"một chú chó trong công viên","relevant_asset_ids":["dog-park-001"],"filters":{"tags":["park"]}}
-```
-
-Đánh giá tối thiểu các mục sau:
-
-1. **Recall@K**: query có ít nhất một ảnh đúng trong top K hay không.
-2. **Precision@K**: trong K ảnh trả về có bao nhiêu ảnh được gán relevant.
-3. **MRR**: ảnh đúng đầu tiên đứng hạng cao đến đâu.
-4. **Filter correctness**: mọi kết quả đều thỏa filter.
-5. **Latency**: đo thời gian encoder và Qdrant riêng, rồi tổng request.
-
-Bộ mẫu nên có câu tiếng Việt có/không có màu sắc, vật thể, hành động, bối cảnh, paraphrase và câu không ảnh nào phù hợp. Hai query ở trên chỉ là ví dụ format, không phải evaluation đủ lớn.
-
-Lưu JSONL vào data/visual/eval.jsonl, giữ API đang chạy rồi chạy:
+Evaluator gọi API đang chạy. Ví dụ chạy riêng development set:
 
 ```powershell
-& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval.jsonl -k 5
+& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split dev --corpus-manifest data/visual/eval/corpus.jsonl -k 5 --score-threshold 0.24
 ```
 
-Lệnh này đo Recall@K, Precision@K, MRR, filter pass rate, latency trung bình và p95 qua đúng API mà người dùng gọi.
+Chỉ chạy `--split evaluation` sau khi đã khóa prompt/model/threshold; chạy `--split no_relevant` để đọc riêng tỷ lệ hệ thống trả danh sách rỗng. Chưa có corpus và Ground Truth thật thì không báo cáo điểm hiệu quả.
 
 ## 8. Giải thích theo code
 

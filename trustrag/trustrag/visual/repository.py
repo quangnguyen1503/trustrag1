@@ -3,7 +3,12 @@ from datetime import datetime
 
 
 def build_filter(filters):
-    """Chuyển schema đã validate thành điều kiện Qdrant."""
+    """Chuyển filter Pydantic thành Qdrant filter.
+
+    Các điều kiện trong `must` được kết hợp bằng AND. Nhiều camera ID nằm
+    trong cùng MatchAny nghĩa là camera khớp một trong các ID. Mỗi tag lại
+    tạo một điều kiện riêng, nên ảnh phải có đủ tất cả tags được hỏi.
+    """
     from qdrant_client import models
 
     must = []
@@ -14,6 +19,7 @@ def build_filter(filters):
     for tag in filters.tags:
         must.append(models.FieldCondition(key="tags", match=models.MatchValue(value=tag)))
     if filters.captured_after or filters.captured_before:
+        # Chỉ tạo các biên thời gian mà request đã cung cấp.
         bounds = {}
         if filters.captured_after:
             bounds["gte"] = filters.captured_after
@@ -27,11 +33,20 @@ class QdrantVisualRepository:
     """Tìm điểm ảnh trong collection đã được pipeline indexing tạo sẵn."""
 
     def __init__(self, client, collection, dimension, vector_name=None):
+        """Giữ client và contract vector của một Qdrant collection.
+
+        `vector_name` chỉ dùng khi collection có named vectors; collection
+        thường chỉ có một vector thì để None.
+        """
         self.client, self.collection, self.dimension = client, collection, dimension
         self.vector_name = vector_name
 
     def check_dimension(self):
-        """Kiểm tra collection đã tồn tại và vector đang dùng đúng số chiều."""
+        """Đọc cấu hình collection và xác nhận model pair khớp dimension.
+
+        Nếu Qdrant dùng named vector, kiểm tra đúng tên vector được cấu hình.
+        Sai dimension sẽ làm cosine search không hợp lệ nên báo lỗi lúc startup.
+        """
         info = self.client.get_collection(self.collection)
         vectors = info.config.params.vectors
         if isinstance(vectors, dict):
@@ -46,7 +61,11 @@ class QdrantVisualRepository:
             raise RuntimeError(f"Qdrant dimension={actual}, encoder dimension={self.dimension}.")
 
     def search(self, vector, filters, limit, score_threshold):
-        """Query vector kèm metadata filter, rồi trả các point đã match."""
+        """Tìm ảnh gần vector câu hỏi nhất trong Qdrant.
+
+        Qdrant áp dụng metadata filter, lấy tối đa `limit` point đủ threshold,
+        rồi trả payload để service chuyển thành response. Vector gốc không tải về.
+        """
         if len(vector) != self.dimension:
             raise ValueError("Query vector không khớp dimension của collection.")
         result = self.client.query_points(
@@ -62,12 +81,20 @@ class QdrantVisualRepository:
         return result.points
 
     def upsert_image(self, point_id, vector, payload):
-        """Ghi một ảnh được tải từ Visual UI vào cùng collection đang search."""
+        """Ghi hoặc cập nhật một ảnh vào collection đang được tìm kiếm.
+
+        Upsert cho phép chạy lại cùng point ID để cập nhật vector/metadata,
+        không tạo point trùng cho cùng một asset.
+        """
         from qdrant_client import models
         self.client.upsert(self.collection, [models.PointStruct(id=point_id, vector=vector, payload=payload)], wait=True)
 
     def asset_path(self, asset_id):
-        """Tìm đường dẫn ảnh theo ID đã được lưu trong payload, không nhận path từ URL."""
+        """Tìm file ảnh từ `asset_id` đã index để endpoint phục vụ ảnh.
+
+        Client chỉ truyền ID; server tự đọc path trong Qdrant, tránh cho client
+        yêu cầu server mở một đường dẫn filesystem tùy ý.
+        """
         from qdrant_client import models
         points, _ = self.client.scroll(self.collection, scroll_filter=models.Filter(must=[
             models.FieldCondition(key="asset_id", match=models.MatchValue(value=asset_id))]),
