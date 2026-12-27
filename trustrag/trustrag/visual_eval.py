@@ -6,13 +6,13 @@ dùng bộ kiểm tra cuối cùng cho việc tinh chỉnh.
 """
 import argparse
 import asyncio
+import hashlib
 import json
+from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
-
-import httpx
-
 
 VALID_SPLITS = {"dev", "dev_no_relevant", "evaluation", "no_relevant"}
 
@@ -41,6 +41,8 @@ def load_queries(path, expected_asset_ids=None):
             raise ValueError(f"Dòng {line_number} thiếu trường: {', '.join(sorted(missing))}")
         if row["split"] not in VALID_SPLITS:
             raise ValueError(f"Dòng {line_number}: split phải là một trong {sorted(VALID_SPLITS)}")
+        if row.get("granularity", "image") not in {"image", "person"}:
+            raise ValueError(f"Dòng {line_number}: granularity phải là image hoặc person")
         if row["query_id"] in query_ids:
             raise ValueError(f"Dòng {line_number}: query_id bị trùng: {row['query_id']}")
         query_ids.add(row["query_id"])
@@ -129,7 +131,17 @@ def _mean_or_none(values):
     return round(mean(values), 4) if values else None
 
 
-async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpus_manifest=None):
+def _sha256(path):
+    """Hash file theo block để báo cáo có thể nhận diện đúng dataset/version."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for block in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpus_manifest=None,
+                   granularity_override=None):
     """Gửi query đến Visual API và gom metric cho một split.
 
     Split `dev` gồm cả dev positive và dev no-relevant để so threshold. Split
@@ -149,8 +161,12 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
     recall_values, precision_values, reciprocal_ranks = [], [], []
     latencies, filter_checks, no_relevant_correct = [], [], []
     subgroup_recall = {"single_person": [], "multi_person": []}
+    query_group_recall = defaultdict(list)
     model_ids = set()
     per_query = []
+
+    # Chỉ evaluator gọi HTTP; data validation từ visual_cli không cần httpx.
+    import httpx
 
     # Gọi đúng API thật để điểm evaluation bao gồm encoder và Qdrant như UI.
     async with httpx.AsyncClient(timeout=120) as client:
@@ -159,6 +175,7 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
                 "query": row["query"],
                 "top_k": k,
                 "score_threshold": score_threshold,
+                "granularity": granularity_override or row.get("granularity", "image"),
                 "filters": row.get("filters", {}),
             }
             started = perf_counter()
@@ -178,6 +195,7 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
                 no_relevant_correct.append(not hits)
                 per_query.append({
                     "query_id": row["query_id"], "split": row["split"], "query": row["query"],
+                    "granularity": granularity_override or row.get("granularity", "image"),
                     "returned_count": len(hits), "no_relevant_correct": not hits,
                     "top_results": [
                         {"asset_id": str(hit["asset_id"]), "score": hit.get("score")}
@@ -188,12 +206,16 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
 
             # Recall@K là tỷ lệ positive đã tìm được, không phải chỉ báo có/không.
             recall_values.append(len(found) / len(relevant))
+            if row.get("query_group"):
+                query_group_recall[row["query_group"]].append(len(found) / len(relevant))
             precision_values.append(len(found) / k)
             # Hạng bắt đầu từ 1; MRR lấy nghịch đảo hạng của positive đầu tiên.
             ranks = [retrieved_ids.index(asset_id) + 1 for asset_id in found]
             reciprocal_ranks.append(1 / min(ranks) if ranks else 0.0)
             per_query.append({
                 "query_id": row["query_id"], "split": row["split"], "query": row["query"],
+                "granularity": granularity_override or row.get("granularity", "image"),
+                "query_group": row.get("query_group"),
                 "relevant_count": len(relevant), "relevant_found_at_k": len(found),
                 "recall_at_k": len(found) / len(relevant),
                 "precision_at_k": len(found) / k,
@@ -233,6 +255,7 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
         "no_relevant_queries": no_relevant_queries,
         "k": k,
         "score_threshold": score_threshold,
+        "granularity": granularity_override or "per-query",
         "model_ids": sorted(model_ids),
         "mean_recall_at_k": _mean_or_none(recall_values),
         "mean_precision_at_k": _mean_or_none(precision_values),
@@ -248,6 +271,10 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
         report["mean_recall_at_k_by_relevant_image_group"] = {
             group: _mean_or_none(values) for group, values in subgroup_recall.items()
         }
+    if query_group_recall:
+        report["mean_recall_at_k_by_query_group"] = {
+            group: _mean_or_none(values) for group, values in query_group_recall.items()
+        }
     return report
 
 
@@ -259,7 +286,9 @@ def main(argv=None):
     parser.add_argument("--split", choices=["dev", "dev_no_relevant", "evaluation", "no_relevant", "all"], default="evaluation")
     parser.add_argument("--corpus-manifest", help="JSONL có asset_id và person_count để chia nhóm")
     parser.add_argument("--score-threshold", type=float, default=0.24)
+    parser.add_argument("--granularity", choices=["image", "person"], help="ghi đè để so baseline với person-crop")
     parser.add_argument("--threshold-grid", help="Thử nhiều ngưỡng trên development set, ví dụ 0.18,0.22,0.26")
+    parser.add_argument("--output", help="Lưu JSON report để so sánh các lần chạy")
     parser.add_argument("-k", type=int, default=5)
     args = parser.parse_args(argv)
     if args.k < 1:
@@ -276,14 +305,26 @@ def main(argv=None):
         if not thresholds or any(not -1 <= value <= 1 for value in thresholds):
             parser.error("mọi threshold phải nằm trong [-1, 1]")
         reports = [asyncio.run(evaluate(
-            args.dataset, args.endpoint, args.k, threshold, "dev", args.corpus_manifest
+            args.dataset, args.endpoint, args.k, threshold, "dev", args.corpus_manifest,
+            args.granularity,
         )) for threshold in thresholds]
         report = {"threshold_sweep": reports}
     else:
         report = asyncio.run(evaluate(
-            args.dataset, args.endpoint, args.k, args.score_threshold, args.split, args.corpus_manifest
+            args.dataset, args.endpoint, args.k, args.score_threshold, args.split,
+            args.corpus_manifest, args.granularity,
         ))
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    # Lưu dấu dataset và thời điểm chạy để report không bị tách khỏi dữ liệu đã đo.
+    report["dataset_sha256"] = _sha256(args.dataset)
+    if args.corpus_manifest:
+        report["corpus_manifest_sha256"] = _sha256(args.corpus_manifest)
+    report["created_at_utc"] = datetime.now(timezone.utc).isoformat()
+    output_text = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.output:
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(output_text + "\n", encoding="utf-8")
+    print(output_text)
     return 0
 
 

@@ -46,7 +46,7 @@ $('#search-form').addEventListener('submit', async event => {
   if (camera) filters.camera_ids = [camera]
   if (tag) filters.tags = [tag]
   try {
-    const response = await fetch('/visual/search', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('#query').value,top_k:Number($('#top-k').value),score_threshold:Number($('#threshold').value),filters})})
+    const response = await fetch('/visual/search', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('#query').value,top_k:Number($('#top-k').value),score_threshold:Number($('#threshold').value),granularity:$('#granularity').value,filters})})
     const data = await response.json()
     if (!response.ok) throw new Error(data.detail || 'Search thất bại.')
     status.textContent = `${data.results.length} kết quả · ${data.model_id}`
@@ -72,6 +72,15 @@ $('#search-form').addEventListener('submit', async event => {
             source.textContent='Mở nguồn ảnh ↗';info.append(source)
           }
         } catch (_) { /* URL nguồn không hợp lệ thì chỉ bỏ link, vẫn hiển thị ảnh. */ }
+      }
+      if (hit.object_id && hit.bbox) {
+        const crop=document.createElement('small')
+        crop.textContent=`Person crop: ${hit.object_id} · bbox ${hit.bbox.map(value => Number(value).toFixed(2)).join(', ')}`
+        info.append(crop)
+      } else if ($('#granularity').value === 'hybrid') {
+        const source=document.createElement('small')
+        source.textContent='Nguồn vector: toàn ảnh (fallback, ảnh không có crop người phù hợp)'
+        info.append(source)
       }
       card.append(img,info);results.append(card)
     }

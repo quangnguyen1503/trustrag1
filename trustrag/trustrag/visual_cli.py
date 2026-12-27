@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from .visual.indexing import index_manifest
+from .visual.indexing import index_manifest, index_person_crops
 
 
 def main(argv=None):
@@ -17,6 +17,13 @@ def main(argv=None):
     index.add_argument("--manifest", required=True)
     index.add_argument("--qdrant-path", default="store/visual-qdrant")
     index.add_argument("--collection", default="visual_images_v1")
+    crop = sub.add_parser("index-person-crops", help="index person crops thử nghiệm từ Open Images boxes")
+    crop.add_argument("--manifest", required=True, help="corpus manifest có source_image_id và path")
+    crop.add_argument("--box-annotations", required=True, help="CSV bbox có cùng split với corpus ảnh")
+    crop.add_argument("--qdrant-path", default="store/visual-qdrant")
+    crop.add_argument("--collection", default="visual_persons_v1")
+    crop.add_argument("--person-class-id", default="/m/01g317")
+    crop.add_argument("--margin", type=float, default=0.08)
     validate = sub.add_parser("validate-eval", help="kiểm tra corpus và Ground Truth trước khi chạy API")
     validate.add_argument("--corpus-manifest", required=True)
     validate.add_argument("--dataset", required=True)
@@ -27,6 +34,16 @@ def main(argv=None):
     if args.command == "index":
         count = index_manifest(args.manifest, args.qdrant_path, args.collection)
         print(f"Đã lập chỉ mục {count} ảnh vào {args.collection}.")
+        return 0
+
+    if args.command == "index-person-crops":
+        if not 0 <= args.margin <= 0.5:
+            parser.error("margin cần nằm trong [0, 0.5]")
+        result = index_person_crops(
+            args.manifest, args.box_annotations, args.qdrant_path,
+            args.collection, args.person_class_id, args.margin,
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
     # Import hàm kiểm tra tại nhánh này; lệnh index không dùng evaluator.

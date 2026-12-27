@@ -26,6 +26,14 @@ dist/
 
 # TrustRAG indexes, databases and evaluation reports
 /store/
+/trustrag/store/visual-reports/
 /answers-*.json
 *.sqlite3
 *.sqlite3-*
+
+# Local Open Images source CSVs and downloaded image pixels (large, keep out of Git)
+/trustrag/data/visual/open-images/metadata/
+/trustrag/data/visual/images/
+/trustrag/data/visual/eval/download-failures.csv
+/trustrag/data/visual/eval/approved-original-download-failures.csv
+/trustrag/data/visual/eval/review-sheets/

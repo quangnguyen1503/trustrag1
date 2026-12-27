@@ -27,6 +27,40 @@ Open Images chỉ dùng để tìm ảnh ứng viên; nhãn sẵn có không tha
 
 Chỉ thêm ảnh sau khi đã kiểm tra truy cập và license ở cấp ảnh. Lưu nguồn và attribution cùng ảnh. Indexer giữ `source_url`, `license`, `attribution` và `person_count` trong payload Qdrant; kết quả UI có thể hiển thị credit và link về nguồn. Không commit ảnh corpus vào Git nếu license hoặc kích thước không phù hợp; commit manifest/annotation theo chính sách dự án, hoặc dùng hướng dẫn để người học tải về máy.
 
+### Tạo shortlist có thể kiểm tra lại
+
+Tải các CSV chính thức `train-images-boxable.csv`, `train-annotations-bbox.csv` và `class-descriptions-boxable.csv` vào thư mục local `data/visual/open-images/`. Từ thư mục `trustrag`, tạo 300 ứng viên; bộ lọc ưu tiên ảnh có box Person + Clothing rồi chia lượt lấy mẫu giữa ảnh có nhiều person boxes và ảnh có bag boxes:
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -X utf8 -m trustrag.visual_dataset shortlist `
+  --image-info data/visual/open-images/train-images-boxable.csv `
+  --box-annotations data/visual/open-images/train-annotations-bbox.csv `
+  --class-descriptions data/visual/open-images/class-descriptions-boxable.csv `
+  --output data/visual/eval/open-images-candidates.csv `
+  --limit 300 --seed 42
+```
+
+Mở CSV bằng spreadsheet và duyệt từng candidate. Xác minh landing page/license; đặt `license_verified=yes` và `review_status=approved` cho ảnh được chọn. Điền `person_count` sau khi nhìn ảnh thật. `suggested_person_box_count` chỉ là tín hiệu lấy mẫu từ annotation, không phải số người đúng.
+
+Chỉ sau khi duyệt, xuất danh sách ID cho downloader chính thức:
+
+```powershell
+& $py -X utf8 -m trustrag.visual_dataset download-list `
+  --reviewed-csv data/visual/eval/open-images-candidates.csv
+```
+
+Mỗi dòng trong file ID có dạng `train/ImageID`, đúng format downloader của Open Images. Dùng `downloader.py` lấy từ repo chính thức; đặt ảnh tải về vào các path đã ghi trong CSV (hoặc sửa cột `path` cho đúng file local). Sau đó tạo manifest chỉ từ ảnh approved:
+
+```powershell
+& $py -X utf8 -m trustrag.visual_dataset manifest `
+  --reviewed-csv data/visual/eval/open-images-candidates.csv `
+  --output data/visual/eval/corpus.jsonl `
+  --root .
+```
+
+Manifest chỉ được tạo nếu file ảnh tồn tại, license đã được xác minh và người dùng đã nhập `person_count` thủ công.
+
 ### Corpus manifest (`data/visual/eval/corpus.jsonl`)
 
 Mỗi dòng mô tả một ảnh. `asset_id` phải giống ID được gửi vào Qdrant.
@@ -93,7 +127,7 @@ Mỗi query được đối chiếu với toàn bộ corpus 100 ảnh. `judged_a
 Ví dụ query file (`data/visual/eval/queries.jsonl`):
 
 ```json
-{"query_id":"eval_001","split":"evaluation","query":"Người mặc áo khoác đỏ và đeo ba lô đen","judged_asset_ids":["oi_abc123","oi_xyz789","oi_mno456"],"relevant_asset_ids":["oi_abc123","oi_xyz789"],"unknown_asset_ids":["oi_mno456"]}
+{"query_id":"eval_001","split":"evaluation","query_group":"color_and_bag","query":"Người mặc áo khoác đỏ và đeo ba lô đen","judged_asset_ids":["oi_abc123","oi_xyz789","oi_mno456"],"relevant_asset_ids":["oi_abc123","oi_xyz789"],"unknown_asset_ids":["oi_mno456"]}
 {"query_id":"dev_001","split":"dev","query":"Người mặc áo màu cam, đội mũ lưỡi trai","judged_asset_ids":["oi_abc123","oi_xyz789","oi_mno456"],"relevant_asset_ids":["oi_abc123"],"unknown_asset_ids":[]}
 {"query_id":"dev_none_001","split":"dev_no_relevant","query":"Người mặc áo khoác xanh neon và đội mũ cao bồi trắng","judged_asset_ids":["oi_abc123","oi_xyz789","oi_mno456"],"relevant_asset_ids":[],"unknown_asset_ids":[]}
 {"query_id":"none_001","split":"no_relevant","query":"Người mặc áo khoác màu xanh neon và đội mũ cao bồi trắng","judged_asset_ids":["oi_abc123","oi_xyz789","oi_mno456"],"relevant_asset_ids":[],"unknown_asset_ids":[]}
@@ -128,6 +162,8 @@ Vì vector search luôn có thể tìm nearest neighbor, no-relevant queries c�
 
 Phân tích ảnh một người/nhiều người dùng `person_count` trong corpus manifest. Đây là bảng phân tích nhóm; Mean Recall@5 chung vẫn là chỉ số chính. `person_count=0` không thuộc hai nhóm này.
 
+Để phân tích lỗi theo loại query, có thể thêm `query_group` như `color`, `clothing_type`, `bag`, `combination`. Evaluator báo Mean Recall@K riêng theo nhóm, song vẫn giữ cùng metric chính.
+
 Similarity score là độ tương đồng CLIP/Cosine, không phải xác suất ảnh đúng.
 
 ## 6. Chạy evaluator
@@ -159,6 +195,12 @@ Khi đã chốt cấu hình và muốn đo test cố định:
 & $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl -k 5 --score-threshold 0.24
 ```
 
+Có thể lưu report thành file JSON kèm hash dataset/corpus và thời điểm chạy:
+
+```powershell
+& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl -k 5 --score-threshold 0.24 --output store/visual-reports/evaluation-baseline.json
+```
+
 Chạy 3 truy vấn no-relevant cuối sau khi đã chọn threshold:
 
 ```powershell
@@ -167,7 +209,32 @@ Chạy 3 truy vấn no-relevant cuối sau khi đã chọn threshold:
 
 Output có `mean_recall_at_k`, `mean_precision_at_k`, `mrr`, `no_relevant_correct_rate`, `unknown_asset_labels`, model ID, threshold, latency và từng kết quả query. Khi chạy split no-relevant, Mean Recall không áp dụng và sẽ là `null`.
 
-## 7. Giới hạn cần ghi trong báo cáo
+## 7. So sánh whole-image với person-crop
+
+Whole-image vẫn là baseline mặc định. Person-crop là nhánh thử nghiệm dùng bounding boxes `Person` có sẵn trong Open Images, không thêm detector dependency. Crop được index vào collection riêng, giữ parent `asset_id`, object ID và bbox normalized; khi search, nhiều crop của cùng ảnh được gộp về một kết quả ảnh với score cao nhất.
+
+Sau khi tạo `corpus.jsonl` và tải `train-annotations-bbox.csv`, index các person crops:
+
+```powershell
+& $py -X utf8 -m trustrag.visual_cli index-person-crops `
+  --manifest data/visual/eval/corpus.jsonl `
+  --box-annotations data/visual/open-images/train-annotations-bbox.csv `
+  --qdrant-path store/visual-qdrant `
+  --collection visual_persons_v1
+```
+
+Index ảnh và crop trên local Qdrant embedded cần chạy lần lượt, không mở API cùng lúc để tránh hai process giữ chung file database.
+
+Trong UI, chọn **Từng người (thử nghiệm)**. Để so công bằng, chạy cùng Evaluation Queries, K và threshold cho hai chế độ:
+
+```powershell
+& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl --granularity image -k 5 --score-threshold 0.24 --output store/visual-reports/whole-image.json
+& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl --granularity person -k 5 --score-threshold 0.24 --output store/visual-reports/person-crop.json
+```
+
+Lệnh trên dùng cùng threshold để có một lượt so sánh trực tiếp. Sau đó dùng threshold grid riêng trên dev cho `image` và `person`, rồi chạy lại evaluation với mỗi ngưỡng đã khóa. So thêm latency và subgroup one/multi-person. Person crops chỉ có boxes do Open Images cung cấp; ảnh upload mới chưa có detector để tự tạo crop. Annotation boxes cũng có thể thiếu người, nên không kết luận crop tốt hơn chỉ từ một metric hoặc một vài ví dụ.
+
+## 8. Giới hạn cần ghi trong báo cáo
 
 - 100 ảnh và 20 evaluation queries chỉ là baseline nhỏ; điểm số có độ bất định và không đại diện cho mọi camera.
 - Open Images là ảnh web, có thể khác camera surveillance về độ phân giải, góc nhìn, ánh sáng và che khuất.

@@ -1,6 +1,6 @@
 """Data contract của endpoint tìm kiếm hình ảnh."""
 from datetime import datetime, timezone
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -45,6 +45,8 @@ class VisualSearchRequest(BaseModel):
     top_k: Annotated[int, Field(ge=1, le=50)] = 10
     # Giá trị đầu để UI loại các kết quả rất xa, cần tune bằng dữ liệu đã gán nhãn.
     score_threshold: Annotated[float, Field(ge=-1, le=1)] = 0.24
+    # image là baseline; person là crop thuần; hybrid thêm fallback toàn ảnh.
+    granularity: Literal["image", "person", "hybrid"] = "image"
     filters: VisualFilters = Field(default_factory=VisualFilters)
 
     @field_validator("query")
@@ -66,6 +68,9 @@ class VisualHit(BaseModel):
     media_uri: str | None = None
     thumbnail_uri: str | None = None
     captured_at: datetime | None = None
+    granularity: Literal["image", "person"] = "image"
+    object_id: str | None = None
+    bbox: list[float] | None = None
     metadata: dict = Field(default_factory=dict)
 
 

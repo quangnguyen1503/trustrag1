@@ -34,13 +34,23 @@ def create_app(settings=None, encoder=None, qdrant_client=None):
         if not client.collection_exists(config.collection):
             client.create_collection(config.collection, vectors_config=models.VectorParams(
                 size=config.dimension, distance=models.Distance.COSINE))
+        # Collection person-crop riêng giúp thử object-level mà không trộn vector
+        # crop với embedding toàn ảnh trong baseline.
+        if not client.collection_exists(config.person_collection):
+            client.create_collection(config.person_collection, vectors_config=models.VectorParams(
+                size=config.dimension, distance=models.Distance.COSINE))
         query_encoder = encoder or ClipEncoder()
         repository = QdrantVisualRepository(client, config.collection, config.dimension, config.vector_name)
+        person_repository = QdrantVisualRepository(
+            client, config.person_collection, config.dimension, config.vector_name
+        )
         # Kiểm tra model/collection tương thích trước khi server báo ready.
         repository.check_dimension()
+        person_repository.check_dimension()
         app.state.visual_service = VisualSearchService(
             query_encoder, repository,
             f"text={ClipEncoder.TEXT_MODEL};image={ClipEncoder.IMAGE_MODEL}",
+            person_repository=person_repository,
         )
         try:
             yield

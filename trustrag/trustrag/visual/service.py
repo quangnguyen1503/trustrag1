@@ -6,14 +6,16 @@ from .schemas import VisualHit, VisualSearchResponse
 
 
 class VisualSearchService:
-    def __init__(self, encoder, repository, model_id):
+    def __init__(self, encoder, repository, model_id, person_repository=None):
         """Nhận các dependency để service không tự tạo model/database.
 
         `encoder` tạo text/image vector, `repository` nói chuyện với Qdrant,
         `model_id` được trả về để lưu dấu model đã dùng trong response.
-        Lock tuần tự hóa inference và truy cập embedded Qdrant trong process.
+        `person_repository` trỏ sang collection crop thử nghiệm. Lock tuần tự
+        hóa inference và truy cập embedded Qdrant trong process.
         """
         self.encoder, self.repository, self.model_id = encoder, repository, model_id
+        self.person_repository = person_repository
         self.lock = Lock()
 
     async def search(self, request):
@@ -24,23 +26,36 @@ class VisualSearchService:
         cần ID ổn định để tải ảnh.
         """
         import asyncio
-        vector, points = await asyncio.to_thread(self._retrieve, request)
+        vector, ranked_points = await asyncio.to_thread(self._retrieve, request)
         hits = []
-        for point in points:
+        seen_assets = set()
+        for point, result_granularity in ranked_points:
             payload = point.payload or {}
             asset_id = payload.get("asset_id")
             if not asset_id:
                 continue
+            asset_id = str(asset_id)
+            # Person collection có thể có nhiều crop của một ảnh. Qdrant trả
+            # score giảm dần; giữ crop đầu tiên (score cao nhất) cho mỗi ảnh gốc.
+            if result_granularity in {"person", "hybrid"} and asset_id in seen_assets:
+                continue
+            seen_assets.add(asset_id)
             hits.append(VisualHit(
-                asset_id=str(asset_id), point_id=str(point.id),
+                asset_id=asset_id, point_id=str(point.id),
                 media_type=payload.get("media_type", "image"), score=float(point.score),
                 media_uri=f"/visual/assets/{asset_id}", thumbnail_uri=f"/visual/assets/{asset_id}",
                 captured_at=_parse_datetime(payload.get("captured_at")),
+                # Hybrid trả nguồn thực tế của hit: crop người hay fallback ảnh gốc.
+                granularity=("person" if payload.get("object_id") else "image")
+                if request.granularity == "hybrid" else result_granularity,
+                object_id=payload.get("object_id"), bbox=payload.get("bbox"),
                 metadata={key: payload[key] for key in (
                     "camera_id", "tags", "width", "height", "source_url", "license",
                     "attribution", "person_count",
                 ) if key in payload},
             ))
+            if len(hits) >= request.top_k:
+                break
         return VisualSearchResponse(request_id=uuid4().hex, model_id=self.model_id, results=hits)
 
     def _retrieve(self, request):
@@ -52,7 +67,38 @@ class VisualSearchService:
         # Model inference và local Qdrant được tuần tự hóa cho an toàn khi có nhiều request.
         with self.lock:
             vector = self.encoder.encode_text(request.query)
-            return vector, self.repository.search(vector, request.filters, request.top_k, request.score_threshold)
+            if request.granularity in {"person", "hybrid"}:
+                if self.person_repository is None:
+                    raise RuntimeError("Chưa cấu hình person-crop collection.")
+                # Lấy dư crop vì nhiều crop có thể cùng thuộc một ảnh gốc.
+                crop_limit = min(1000, request.top_k * 20)
+                crop_points = self.person_repository.search(
+                    vector, request.filters, crop_limit, request.score_threshold
+                )
+                if request.granularity == "person":
+                    return vector, [(point, "person") for point in crop_points]
+
+                # Hybrid tìm thêm toàn ảnh để ảnh thiếu person bbox vẫn có cơ hội
+                # xuất hiện. Với mỗi asset, giữ vector có score cao nhất.
+                image_points = self.repository.search(
+                    vector, request.filters, min(1000, request.top_k * 20), request.score_threshold
+                )
+                best_by_asset = {}
+                merged_points = [(point, "person") for point in crop_points]
+                merged_points.extend((point, "image") for point in image_points)
+                for point, source in merged_points:
+                    payload = point.payload or {}
+                    asset_id = payload.get("asset_id")
+                    if not asset_id:
+                        continue
+                    previous = best_by_asset.get(str(asset_id))
+                    if previous is None or float(point.score) > float(previous[0].score):
+                        best_by_asset[str(asset_id)] = (point, source)
+                ranked = sorted(best_by_asset.values(), key=lambda item: float(item[0].score), reverse=True)
+                return vector, ranked[:request.top_k]
+
+            points = self.repository.search(vector, request.filters, request.top_k, request.score_threshold)
+            return vector, [(point, "image") for point in points]
 
     def upload_image(self, asset_id, image_path, metadata):
         """Encode một ảnh mới và ghi point cùng metadata vào Qdrant.

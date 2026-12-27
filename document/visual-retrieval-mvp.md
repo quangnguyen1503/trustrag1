@@ -2,9 +2,11 @@
 
 ## Mục tiêu của mini-project
 
-Luồng độc lập này nhận câu tự nhiên, mã hóa câu và ảnh vào một không gian CLIP chung, lưu image vectors trong Qdrant local và tìm top-k theo cosine similarity. Nó chạy cạnh TrustRAG, không gọi Order Agent, Retail SQLite hoặc MCP.
+Luồng độc lập này nhận câu tự nhiên, mã hóa câu và ảnh vào một không gian CLIP chung, lưu vectors trong Qdrant local và tìm top-k theo cosine similarity. Nó chạy cạnh TrustRAG, không gọi Order Agent, Retail SQLite hoặc MCP.
 
-MVP xử lý ảnh tĩnh. Video, object crops và temporal search được ghi ở phần nâng cấp.
+MVP xử lý ảnh tĩnh. Toàn ảnh là baseline; person crop và hybrid fallback là nhánh thử nghiệm đã được thêm để so sánh.
+
+Luồng code chi tiết từ manifest → encoder → Qdrant → API → UI, gồm cả ba chế độ search, được giải thích trong [visual-retrieval-technical-flow.md](visual-retrieval-technical-flow.md).
 
 ## 1. Kiến thức cần nắm
 
@@ -41,6 +43,7 @@ Order Agent hiện khởi động database Retail và MCP client trong lifecycle
 - trustrag/visual/api.py khai báo POST /visual/search.
 - trustrag/visual_api.py tạo FastAPI app độc lập.
 - trustrag/visual_cli.py cung cấp lệnh index.
+- trustrag/visual_ground_truth.py sinh trang local để gán nhãn development queries và xuất Ground Truth JSONL.
 - tests/visual/ (sẽ bổ sung khi baseline đã có model/cache và collection fixture).
 
 ## 3. Cài dependencies Visual
@@ -118,6 +121,37 @@ Mở http://127.0.0.1:8020/. Kéo thả hoặc chọn nhiều ảnh, nhập Came
 
 Giao diện Order Agent ở cổng 8017 có nút **Tìm ảnh** mở trang Visual ở cổng 8020. Hai server cần chạy đồng thời để dùng liên kết này. Có thể mở trực tiếp cổng 8020 nếu chỉ muốn dùng Visual.
 
+## Luồng end-to-end hiện tại
+
+```mermaid
+flowchart LR
+    A[100 ảnh gốc + metadata] --> B[Manifest JSONL]
+    B --> C[CLIP image encoder]
+    C --> D[Qdrant visual_images_v1<br/>một vector / ảnh]
+    B --> E[Open Images person bbox]
+    E --> F[Crop người<br/>bỏ group bbox và depiction]
+    F --> G[CLIP image encoder]
+    G --> H[Qdrant person crop collection<br/>một vector / crop]
+    Q[Prompt tiếng Việt] --> T[CLIP text encoder]
+    T --> I{Chế độ tìm kiếm}
+    D --> I
+    H --> I
+    I --> J[Top-K ảnh gốc + score + provenance]
+```
+
+1. **Chuẩn bị dữ liệu:** ảnh và source/license/attribution được ghi vào manifest. Với corpus hiện tại, manifest là `trustrag/data/visual/manifest.jsonl`.
+2. **Index baseline:** `visual_cli index` encode toàn bộ ảnh bằng CLIP image encoder, rồi lưu một Qdrant point cho mỗi `asset_id` trong `visual_images_v1`.
+3. **Index crop thử nghiệm:** `run_visual_person_crop.ps1` đọc bbox người Open Images cùng split, cắt vùng người có lề 8%, encode bằng cùng image encoder, rồi lưu từng crop trong `visual_persons_openimages100_instances_v2`. Bbox nhóm (`IsGroupOf=1`) và depiction bị bỏ. Bản hiện tại có 224 crop thuộc 75 ảnh.
+4. **Encode query:** FastAPI nhận prompt, Top-K, threshold và filters. CLIP multilingual text encoder tạo vector 512 chiều; vector này tương thích với các image vectors.
+5. **Tìm và xếp hạng:**
+   - `Toàn ảnh (baseline)` chỉ query `visual_images_v1`.
+   - `Từng người (crop thuần)` chỉ query person crop collection, sau đó gom nhiều crop về ảnh cha theo score cao nhất.
+   - `Crop người + fallback toàn ảnh` query cả hai collection, gom theo ảnh cha và giữ vector có score cao hơn cho mỗi ảnh. Response ghi rõ hit đến từ crop hay ảnh toàn khung.
+6. **Trả kết quả:** API trả ảnh gốc, score similarity, ID và metadata nguồn. Threshold loại hit dưới ngưỡng; Top-K là số kết quả tối đa.
+7. **Đánh giá:** chỉ tính Recall@K khi Ground Truth đã gán đủ trên toàn corpus. Hiện tại đã có smoke test định tính, chưa có Ground Truth hoàn chỉnh nên chưa thể kết luận crop/hybrid tốt hơn baseline.
+
+Chi tiết thao tác crop và kết quả smoke test nằm trong [visual-person-crop-experiment.md](visual-person-crop-experiment.md). Cấu trúc ảnh, manifest và lệnh chạy nằm trong [data/visual/README.md](../trustrag/data/visual/README.md).
+
 ### Đọc response
 
 - asset_id định danh ảnh trong manifest.
@@ -177,9 +211,9 @@ CLIP toàn ảnh có thể bỏ sót thuộc tính nhỏ hoặc quan hệ phức
 
 Sau khi đo baseline, lấy top 20–50 từ Qdrant và xếp hạng lại bằng mô hình image-text scoring mạnh hơn hoặc VLM cross encoder. Đo Recall@K, nDCG và latency trước/sau. Không thêm reranker trước khi có baseline.
 
-### Object-level
+### Person crop hiện tại và object-level mở rộng
 
-Chạy detector, crop người/vật thể, lưu mỗi crop thành point riêng với asset_id, object_id, bbox và detector label. Query “áo đỏ” có thể phù hợp crop/person hơn vector toàn ảnh. Giữ frame/ảnh parent để trả context.
+Person crop thử nghiệm hiện dùng bbox Open Images và đã lưu mỗi crop thành point riêng với `asset_id`, `object_id` và `bbox`. Nhãn bbox có thể thiếu người hoặc chỉ có group box; smoke test cho thấy ảnh mục tiêu có thể không có crop cá nhân để truy xuất. Muốn cải thiện coverage, giai đoạn sau cần person detector tạo bbox cá nhân cho mọi ảnh. Sau đó có thể mở rộng cùng mẫu thiết kế sang crop vật thể, frame video và giữ parent asset để trả context.
 
 ### Video frame-level
 

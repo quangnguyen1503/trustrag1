@@ -1,0 +1,39 @@
+[
+  {
+    "query_id": "dev_red_clothing",
+    "query": "Người mặc áo đỏ.",
+    "query_group": "color"
+  },
+  {
+    "query_id": "dev_white_martial_arts",
+    "query": "Người mặc võ phục trắng đang tập võ.",
+    "query_group": "clothing_and_activity"
+  },
+  {
+    "query_id": "dev_helmet",
+    "query": "Người đội mũ bảo hiểm.",
+    "query_group": "accessory"
+  },
+  {
+    "query_id": "dev_running_sportswear",
+    "query": "Người đang chạy bộ mặc áo thể thao.",
+    "query_group": "clothing_and_activity"
+  },
+  {
+    "query_id": "dev_red_top_black_bottom",
+    "query": "Người mặc áo đỏ và quần đen.",
+    "query_group": "attribute_combination"
+  },
+  {
+    "query_id": "dev_none_neon_cowboy",
+    "query": "Người mặc áo khoác xanh neon và đội mũ cao bồi trắng.",
+    "query_group": "no_relevant_candidate",
+    "no_relevant_candidate": true
+  },
+  {
+    "query_id": "dev_none_purple_yellow_bag",
+    "query": "Người mặc áo tím và đeo ba lô vàng.",
+    "query_group": "no_relevant_candidate",
+    "no_relevant_candidate": true
+  }
+]

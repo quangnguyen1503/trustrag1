@@ -28,8 +28,16 @@ class ClipEncoder:
     def encode_image(self, path):
         """Encode ảnh bằng image tower tương thích, chuyển ảnh sang RGB."""
         with Image.open(path) as image:
-            vector = self.image_model.encode(image.convert("RGB"), normalize_embeddings=True,
-                                             convert_to_numpy=True)
+            return self.encode_pil_image(image)
+
+    def encode_pil_image(self, image):
+        """Encode ảnh Pillow đang có sẵn trong RAM, ví dụ crop người.
+
+        Hàm này dùng chung image tower và preprocessing với `encode_image`,
+        nên vector crop vẫn nằm cùng CLIP image space như ảnh gốc.
+        """
+        vector = self.image_model.encode(image.convert("RGB"), normalize_embeddings=True,
+                                         convert_to_numpy=True)
         return self._check(vector)
 
     @classmethod
