@@ -2,7 +2,7 @@
 from datetime import datetime
 
 
-def build_filter(filters):
+def build_filter(filters, asset_ids=None):
     """Chuyển filter Pydantic thành Qdrant filter.
 
     Các điều kiện trong `must` được kết hợp bằng AND. Nhiều camera ID nằm
@@ -14,6 +14,9 @@ def build_filter(filters):
     must = []
     if filters.media_types:
         must.append(models.FieldCondition(key="media_type", match=models.MatchAny(any=filters.media_types)))
+    if asset_ids:
+        # Chỉ lấy crop thuộc tập ứng viên đã được retrieval toàn ảnh chọn ra.
+        must.append(models.FieldCondition(key="asset_id", match=models.MatchAny(any=asset_ids)))
     if filters.camera_ids:
         must.append(models.FieldCondition(key="camera_id", match=models.MatchAny(any=filters.camera_ids)))
     for tag in filters.tags:
@@ -60,7 +63,7 @@ class QdrantVisualRepository:
         if actual != self.dimension:
             raise RuntimeError(f"Qdrant dimension={actual}, encoder dimension={self.dimension}.")
 
-    def search(self, vector, filters, limit, score_threshold):
+    def search(self, vector, filters, limit, score_threshold, asset_ids=None):
         """Tìm ảnh gần vector câu hỏi nhất trong Qdrant.
 
         Qdrant áp dụng metadata filter, lấy tối đa `limit` point đủ threshold,
@@ -72,7 +75,7 @@ class QdrantVisualRepository:
             collection_name=self.collection,
             query=vector,
             using=self.vector_name,
-            query_filter=build_filter(filters),
+            query_filter=build_filter(filters, asset_ids),
             limit=limit,
             score_threshold=score_threshold,
             with_payload=True,

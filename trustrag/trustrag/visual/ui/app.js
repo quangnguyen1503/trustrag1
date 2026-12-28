@@ -2,6 +2,11 @@ const $ = selector => document.querySelector(selector)
 const files = $('#files'), upload = $('#upload'), uploadStatus = $('#upload-status')
 const drop = $('#drop'), uploaded = $('#uploaded'), results = $('#results')
 $('#threshold').addEventListener('input', () => { $('#threshold-value').textContent = Number($('#threshold').value).toFixed(2) })
+$('#rerank-weight').addEventListener('input', () => { $('#rerank-weight-value').textContent = Number($('#rerank-weight').value).toFixed(2) })
+$('#rerank').addEventListener('change', () => {
+  // Reranker dùng ảnh toàn khung làm candidate source; tự chọn baseline để tránh nhầm.
+  if ($('#rerank').checked) $('#granularity').value = 'image'
+})
 
 files.addEventListener('change', () => {
   upload.disabled = files.files.length === 0
@@ -41,15 +46,16 @@ upload.addEventListener('click', async () => {
 $('#search-form').addEventListener('submit', async event => {
   event.preventDefault()
   const button = $('#search'), status = $('#search-status')
-  button.disabled = true; status.textContent = 'Đang mã hóa query và tìm trong Qdrant…'; results.replaceChildren()
+  button.disabled = true; status.textContent = $('#rerank').checked ? 'Đang tìm ứng viên rồi chấm lại bằng crop người…' : 'Đang mã hóa query và tìm trong Qdrant…'; results.replaceChildren()
   const filters = {media_types:['image']}, camera = $('#filter-camera').value.trim(), tag = $('#filter-tag').value.trim()
   if (camera) filters.camera_ids = [camera]
   if (tag) filters.tags = [tag]
   try {
-    const response = await fetch('/visual/search', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('#query').value,top_k:Number($('#top-k').value),score_threshold:Number($('#threshold').value),granularity:$('#granularity').value,filters})})
+    const response = await fetch('/visual/search', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('#query').value,top_k:Number($('#top-k').value),score_threshold:Number($('#threshold').value),granularity:$('#granularity').value,rerank:$('#rerank').checked,rerank_weight:Number($('#rerank-weight').value),filters})})
     const data = await response.json()
     if (!response.ok) throw new Error(data.detail || 'Search thất bại.')
-    status.textContent = `${data.results.length} kết quả · ${data.model_id}`
+    const rankingLabel = data.ranking_method === 'clip_crop_max' ? 'CLIP crop-max reranker' : data.ranking_method === 'clip_crop_boost' ? 'CLIP weighted crop reranker' : 'CLIP cosine baseline'
+    status.textContent = `${data.results.length} kết quả · ${rankingLabel} · ${data.model_id}`
     if (!data.results.length) { const empty=document.createElement('div');empty.className='empty';empty.textContent='Chưa tìm thấy ảnh phù hợp. Hãy thử query khác hoặc bỏ bớt filter.';results.append(empty) }
     for (const hit of data.results) {
       const card=document.createElement('article');card.className='card'
@@ -79,7 +85,7 @@ $('#search-form').addEventListener('submit', async event => {
         info.append(crop)
       } else if ($('#granularity').value === 'hybrid') {
         const source=document.createElement('small')
-        source.textContent='Nguồn vector: toàn ảnh (fallback, ảnh không có crop người phù hợp)'
+        source.textContent='Nguồn vector: toàn ảnh (giữ thứ hạng baseline)'
         info.append(source)
       }
       card.append(img,info);results.append(card)

@@ -69,6 +69,6 @@ Mở <http://127.0.0.1:8020/> để thử tìm kiếm. Lần đầu encoder có 
 & .\run_visual_person_crop.ps1
 ```
 
-Script giữ collection baseline `visual_images_v1`, index crop vào `visual_persons_openimages100_instances_v2`, sau đó bật API với cả hai collection. Indexer bỏ bbox `IsGroupOf=1` vì bbox đó bao cả nhóm, không phải crop của một người; cũng bỏ depiction. Trên UI, giữ nguyên prompt, Top-K và threshold rồi so sánh ba chế độ: `Toàn ảnh (baseline)`, `Từng người (crop thuần)`, và `Crop người + fallback toàn ảnh`. Hybrid query cả hai collection, gom theo ảnh cha và dùng score cao nhất; từng hit hiển thị nguồn crop hay fallback. Crop dùng bbox Open Images nên vẫn có thể thiếu người hoặc cắt chưa chuẩn.
+Script giữ collection baseline `visual_images_v1`, index crop vào `visual_persons_openimages100_instances_v2`, sau đó bật API với cả hai collection. Indexer bỏ bbox `IsGroupOf=1` vì bbox đó bao cả nhóm, không phải crop của một người; cũng bỏ depiction. Trên UI, giữ nguyên prompt, Top-K và threshold rồi so sánh ba chế độ: `Toàn ảnh (baseline)`, `Từng người (crop thuần)`, và `Toàn ảnh ưu tiên + crop bổ sung`. Hybrid giữ nguyên thứ tự Top-K từ baseline, rồi chỉ thêm ảnh mới tìm thấy qua crop nếu baseline trả ít hơn K. Không trộn cosine thô của crop với toàn ảnh vì score giữa hai loại vùng có thể lệch phân bố. Crop dùng bbox Open Images nên vẫn có thể thiếu người hoặc cắt chưa chuẩn.
 
 Đây là so sánh định tính. Chưa có Ground Truth đầy đủ cho 100 ảnh nên chưa kết luận Recall@5 tốt hơn.

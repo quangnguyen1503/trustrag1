@@ -29,7 +29,11 @@ class VisualSearchService:
         vector, ranked_points = await asyncio.to_thread(self._retrieve, request)
         hits = []
         seen_assets = set()
-        for point, result_granularity in ranked_points:
+        for result in ranked_points:
+            point, result_granularity = result[:2]
+            # Khi rerank bật, score_override là cosine cao nhất giữa query với
+            # ảnh toàn khung hoặc crop người của ảnh đó.
+            score = result[2] if len(result) > 2 else point.score
             payload = point.payload or {}
             asset_id = payload.get("asset_id")
             if not asset_id:
@@ -42,7 +46,7 @@ class VisualSearchService:
             seen_assets.add(asset_id)
             hits.append(VisualHit(
                 asset_id=asset_id, point_id=str(point.id),
-                media_type=payload.get("media_type", "image"), score=float(point.score),
+                media_type=payload.get("media_type", "image"), score=float(score),
                 media_uri=f"/visual/assets/{asset_id}", thumbnail_uri=f"/visual/assets/{asset_id}",
                 captured_at=_parse_datetime(payload.get("captured_at")),
                 # Hybrid trả nguồn thực tế của hit: crop người hay fallback ảnh gốc.
@@ -56,7 +60,16 @@ class VisualSearchService:
             ))
             if len(hits) >= request.top_k:
                 break
-        return VisualSearchResponse(request_id=uuid4().hex, model_id=self.model_id, results=hits)
+        return VisualSearchResponse(
+            request_id=uuid4().hex,
+            model_id=self.model_id,
+            ranking_method=(
+                "clip_crop_max" if request.rerank and request.rerank_weight == 1
+                else "clip_crop_boost" if request.rerank and request.rerank_weight > 0
+                else "cosine"
+            ),
+            results=hits,
+        )
 
     def _retrieve(self, request):
         """Phần blocking: text embedding trước, Qdrant search sau.
@@ -67,6 +80,56 @@ class VisualSearchService:
         # Model inference và local Qdrant được tuần tự hóa cho an toàn khi có nhiều request.
         with self.lock:
             vector = self.encoder.encode_text(request.query)
+            if request.rerank:
+                if self.person_repository is None:
+                    raise RuntimeError("Muốn rerank cần collection crop người đã được index.")
+
+                # Bước 1: CLIP toàn ảnh tìm rộng một danh sách ứng viên.
+                # UI top_k=5 sẽ lấy tối đa 50 ứng viên để bước sau có chỗ đổi hạng.
+                candidate_limit = min(50, max(request.top_k, request.top_k * 10))
+                image_candidates = self.repository.search(
+                    vector, request.filters, candidate_limit, request.score_threshold
+                )
+                candidate_asset_ids = list(dict.fromkeys(
+                    str((point.payload or {}).get("asset_id"))
+                    for point in image_candidates
+                    if (point.payload or {}).get("asset_id")
+                ))
+                if not candidate_asset_ids:
+                    return vector, []
+
+                # Bước 2: chấm crop người nhưng chỉ trong các ảnh ứng viên này.
+                # Dùng cùng CLIP text/image space; không tải thêm model weights.
+                crop_points = self.person_repository.search(
+                    vector,
+                    request.filters,
+                    limit=5000,
+                    score_threshold=-1.0,
+                    asset_ids=candidate_asset_ids,
+                )
+                best_crop_score = {}
+                for crop in crop_points:
+                    asset_id = str((crop.payload or {}).get("asset_id", ""))
+                    if asset_id:
+                        best_crop_score[asset_id] = max(
+                            best_crop_score.get(asset_id, -1.0), float(crop.score)
+                        )
+
+                # Bước 3: chỉ tăng điểm khi crop khớp hơn ảnh toàn khung.
+                # Weight 0 giữ baseline; weight 1 bằng max(image, crop) cũ.
+                # Cách này giữ nguyên thứ hạng baseline khi weight=0 và cho phép
+                # đánh giá mức crop boost trung gian thay vì chỉ bật/tắt cực đoan.
+                rescored = []
+                for point in image_candidates:
+                    asset_id = str((point.payload or {}).get("asset_id", ""))
+                    image_score = float(point.score)
+                    crop_score = best_crop_score.get(asset_id, image_score)
+                    crop_boost = max(0.0, crop_score - image_score)
+                    score = image_score + request.rerank_weight * crop_boost
+                    rescored.append((point, "image", score))
+                rescored.sort(key=lambda item: item[2], reverse=True)
+                return vector, rescored[:request.top_k]
+
             if request.granularity in {"person", "hybrid"}:
                 if self.person_repository is None:
                     raise RuntimeError("Chưa cấu hình person-crop collection.")
@@ -78,24 +141,31 @@ class VisualSearchService:
                 if request.granularity == "person":
                     return vector, [(point, "person") for point in crop_points]
 
-                # Hybrid tìm thêm toàn ảnh để ảnh thiếu person bbox vẫn có cơ hội
-                # xuất hiện. Với mỗi asset, giữ vector có score cao nhất.
+                # Hybrid lấy Top-K toàn ảnh làm thứ tự nền ổn định. Điểm cosine
+                # giữa crop và ảnh toàn cảnh có phân bố khác nhau, vì vậy không
+                # so trực tiếp hai score để đảo thứ hạng.
                 image_points = self.repository.search(
-                    vector, request.filters, min(1000, request.top_k * 20), request.score_threshold
+                    vector, request.filters, request.top_k, request.score_threshold
                 )
-                best_by_asset = {}
-                merged_points = [(point, "person") for point in crop_points]
-                merged_points.extend((point, "image") for point in image_points)
-                for point, source in merged_points:
+                # Chỉ dùng crop để bổ sung ảnh mới nếu baseline trả ít hơn K.
+                # Nhờ vậy hybrid không thể làm rơi/hạ hạng kết quả baseline.
+                image_asset_ids = {
+                    str((point.payload or {}).get("asset_id"))
+                    for point in image_points
+                    if (point.payload or {}).get("asset_id")
+                }
+                extra_crop_points = []
+                crop_asset_ids = set()
+                for point in crop_points:
                     payload = point.payload or {}
                     asset_id = payload.get("asset_id")
-                    if not asset_id:
+                    if not asset_id or str(asset_id) in image_asset_ids or str(asset_id) in crop_asset_ids:
                         continue
-                    previous = best_by_asset.get(str(asset_id))
-                    if previous is None or float(point.score) > float(previous[0].score):
-                        best_by_asset[str(asset_id)] = (point, source)
-                ranked = sorted(best_by_asset.values(), key=lambda item: float(item[0].score), reverse=True)
-                return vector, ranked[:request.top_k]
+                    crop_asset_ids.add(str(asset_id))
+                    extra_crop_points.append((point, "hybrid"))
+                    if len(image_points) + len(extra_crop_points) >= request.top_k:
+                        break
+                return vector, ([(point, "hybrid") for point in image_points] + extra_crop_points)
 
             points = self.repository.search(vector, request.filters, request.top_k, request.score_threshold)
             return vector, [(point, "image") for point in points]

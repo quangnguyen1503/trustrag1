@@ -1,0 +1,2177 @@
+{
+  "dev_red_clothing": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "non_relevant"
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người mặc áo/áo khoác đỏ; hãy xác nhận người và màu."
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_white_martial_arts": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "non_relevant"
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy võ phục trắng trong lúc tập võ."
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "non_relevant"
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy võ phục trắng trong lúc tập võ."
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "non_relevant"
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "non_relevant"
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "non_relevant"
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "non_relevant"
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy võ phục trắng trong lúc tập võ."
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "non_relevant"
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "non_relevant"
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "non_relevant"
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "non_relevant"
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "non_relevant"
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_helmet": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "non_relevant"
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "non_relevant"
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người đang đội mũ bảo hiểm."
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "non_relevant"
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "non_relevant"
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "non_relevant"
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "non_relevant"
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "non_relevant"
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "non_relevant"
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "non_relevant"
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_running_sportswear": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "non_relevant"
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "non_relevant"
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "non_relevant"
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "non_relevant"
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "non_relevant"
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "non_relevant"
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: thấy người chạy bộ trong đồ thể thao."
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "non_relevant"
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_red_top_black_bottom": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "non_relevant"
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "relevant",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "unknown",
+      "note": "AI gợi ý relevant: cùng người có vẻ mặc áo đỏ và quần đen; hãy xác nhận."
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "non_relevant"
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_none_neon_cowboy": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "non_relevant"
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "non_relevant"
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "non_relevant"
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "non_relevant"
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "non_relevant"
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo khoác xanh neon + mũ cao bồi trắng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  },
+  "dev_none_purple_yellow_bag": {
+    "oi_96845d2c94b8a965": {
+      "judgement": "non_relevant"
+    },
+    "oi_489b8628e0f419a5": {
+      "judgement": "non_relevant"
+    },
+    "oi_236e8449dcd6c7a9": {
+      "judgement": "non_relevant"
+    },
+    "oi_66b1a16de2eddedd": {
+      "judgement": "non_relevant"
+    },
+    "oi_17550d839339b820": {
+      "judgement": "non_relevant"
+    },
+    "oi_75a924ca342ac5c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_703519e277d2d2ef": {
+      "judgement": "non_relevant"
+    },
+    "oi_1300e4395f3c84da": {
+      "judgement": "non_relevant"
+    },
+    "oi_21494d2aaaf0d2c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_078fd57f81047cf3": {
+      "judgement": "non_relevant"
+    },
+    "oi_a0ac21a5de7d003d": {
+      "judgement": "non_relevant"
+    },
+    "oi_51e78d8251e33655": {
+      "judgement": "non_relevant"
+    },
+    "oi_208fcde7b90bcbf8": {
+      "judgement": "non_relevant"
+    },
+    "oi_82a0e7c2d6f35770": {
+      "judgement": "non_relevant"
+    },
+    "oi_31b2fbf65d04dc2a": {
+      "judgement": "non_relevant"
+    },
+    "oi_83a05876fb4e69a4": {
+      "judgement": "non_relevant"
+    },
+    "oi_601d3550ee2bcd83": {
+      "judgement": "non_relevant"
+    },
+    "oi_16aaa6421eaf9905": {
+      "judgement": "non_relevant"
+    },
+    "oi_1bc62cd65a4b7bf7": {
+      "judgement": "non_relevant"
+    },
+    "oi_6a83d6ddcf811554": {
+      "judgement": "non_relevant"
+    },
+    "oi_55047052d7c4b4d4": {
+      "judgement": "non_relevant"
+    },
+    "oi_453f8464c9d91659": {
+      "judgement": "non_relevant"
+    },
+    "oi_486be6f4be1dbde7": {
+      "judgement": "non_relevant"
+    },
+    "oi_22dd7ff588494a95": {
+      "judgement": "non_relevant"
+    },
+    "oi_69880145390e240c": {
+      "judgement": "non_relevant"
+    },
+    "oi_479c894da7cb8439": {
+      "judgement": "non_relevant"
+    },
+    "oi_c608300749520833": {
+      "judgement": "non_relevant"
+    },
+    "oi_72fa84a7bbae74c5": {
+      "judgement": "non_relevant"
+    },
+    "oi_454a2e427283ae9c": {
+      "judgement": "non_relevant"
+    },
+    "oi_32f8b86702777556": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_92c4c71c141773b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_2f2de2cc0898f31b": {
+      "judgement": "non_relevant"
+    },
+    "oi_363120fc9606aa3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_03f1ef1359dbf0c1": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ba4e129511b237b": {
+      "judgement": "non_relevant"
+    },
+    "oi_27dfb3bb30436eca": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e04eec3c1d6e545": {
+      "judgement": "non_relevant"
+    },
+    "oi_31ce868de373d467": {
+      "judgement": "non_relevant"
+    },
+    "oi_64c9f3614d5e8168": {
+      "judgement": "non_relevant"
+    },
+    "oi_7a0443f82b7074d1": {
+      "judgement": "non_relevant"
+    },
+    "oi_6ca9a584eb606f29": {
+      "judgement": "non_relevant"
+    },
+    "oi_2c209664cc9be9e6": {
+      "judgement": "non_relevant"
+    },
+    "oi_3956c6659dd2ee95": {
+      "judgement": "non_relevant"
+    },
+    "oi_84a99c4ff017c3c8": {
+      "judgement": "non_relevant"
+    },
+    "oi_36f08c7bb481ba25": {
+      "judgement": "non_relevant"
+    },
+    "oi_79a8e9cae9182c30": {
+      "judgement": "non_relevant"
+    },
+    "oi_5f050d7981eafb6a": {
+      "judgement": "non_relevant"
+    },
+    "oi_54e46417e46e7064": {
+      "judgement": "non_relevant"
+    },
+    "oi_9a9ad8e599f1e1a7": {
+      "judgement": "non_relevant"
+    },
+    "oi_453e31dffb6a9cb0": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_5df386da132b567b": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f7fc5e63852fb3e": {
+      "judgement": "non_relevant"
+    },
+    "oi_76d199cddd489f6e": {
+      "judgement": "non_relevant"
+    },
+    "oi_9f8d82747fe396bb": {
+      "judgement": "non_relevant"
+    },
+    "oi_2baa6353a158c6cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_00c9616a917be867": {
+      "judgement": "non_relevant"
+    },
+    "oi_2dd05a7ffa09c95d": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b20a92677cfa018": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ff0009b328ba277": {
+      "judgement": "non_relevant"
+    },
+    "oi_86fa28d162ee13dc": {
+      "judgement": "non_relevant"
+    },
+    "oi_5fbbeb853194778b": {
+      "judgement": "non_relevant"
+    },
+    "oi_395939397d472c3b": {
+      "judgement": "non_relevant"
+    },
+    "oi_5b2e422c926f1e57": {
+      "judgement": "non_relevant"
+    },
+    "oi_1060141492b0be20": {
+      "judgement": "non_relevant"
+    },
+    "oi_4f7930bdc1214e9e": {
+      "judgement": "non_relevant"
+    },
+    "oi_69d8c29cf3bdd88f": {
+      "judgement": "non_relevant"
+    },
+    "oi_62a0847a4d8e504a": {
+      "judgement": "non_relevant"
+    },
+    "oi_2ae47fa15fea397b": {
+      "judgement": "non_relevant"
+    },
+    "oi_698182dd474aa21e": {
+      "judgement": "non_relevant"
+    },
+    "oi_712535513e40dd99": {
+      "judgement": "non_relevant"
+    },
+    "oi_131bda93f0c34679": {
+      "judgement": "non_relevant"
+    },
+    "oi_fb548bd4e87c660b": {
+      "judgement": "non_relevant"
+    },
+    "oi_1175875723f994b1": {
+      "judgement": "non_relevant"
+    },
+    "oi_1477902b097bdc53": {
+      "judgement": "non_relevant"
+    },
+    "oi_aa6c7c9bf1188b05": {
+      "judgement": "non_relevant"
+    },
+    "oi_46e0e81a1a3f18f5": {
+      "judgement": "non_relevant"
+    },
+    "oi_27ba6189609ff436": {
+      "judgement": "non_relevant"
+    },
+    "oi_d66a82191cee28e4": {
+      "judgement": "non_relevant"
+    },
+    "oi_30f8977b8120e1cd": {
+      "judgement": "non_relevant"
+    },
+    "oi_91e377ce5737895e": {
+      "judgement": "non_relevant"
+    },
+    "oi_86197e0528183b4f": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_45f1791c2638d0df": {
+      "judgement": "non_relevant"
+    },
+    "oi_67c0db3d215174d5": {
+      "judgement": "non_relevant"
+    },
+    "oi_75f04ab8f4fd7ea3": {
+      "judgement": "non_relevant"
+    },
+    "oi_0b8b9d6b70643ef1": {
+      "judgement": "non_relevant"
+    },
+    "oi_333fc945c316344f": {
+      "judgement": "non_relevant"
+    },
+    "oi_0ab9f82f68bcb544": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_81a1d67948b23b14": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_626602418d76f821": {
+      "judgement": "non_relevant"
+    },
+    "oi_6e52ead258801a75": {
+      "judgement": "non_relevant"
+    },
+    "oi_5149ad60cbacc1f8": {
+      "judgement": "non_relevant"
+    },
+    "oi_39ac902464cb01bc": {
+      "judgement": "non_relevant"
+    },
+    "oi_05035aff6e43506a": {
+      "judgement": "non_relevant"
+    },
+    "oi_b27d8e0422c57a62": {
+      "judgement": "non_relevant"
+    },
+    "oi_01ada3c0d980be5e": {
+      "judgement": "non_relevant"
+    },
+    "oi_7f2c236dd1355144": {
+      "judgement": "non_relevant"
+    },
+    "oi_39cdc07f9616fe67": {
+      "judgement": "non_relevant"
+    },
+    "oi_b37aef35ec0ad8ce": {
+      "judgement": "unknown",
+      "note": "AI chưa thấy tổ hợp áo tím + ba lô vàng; ảnh nhóm/nhỏ cần bạn rà."
+    },
+    "oi_39f7fee3d5351468": {
+      "judgement": "non_relevant"
+    },
+    "oi_527e0e8124507141": {
+      "judgement": "non_relevant"
+    }
+  }
+}

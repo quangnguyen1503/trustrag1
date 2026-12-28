@@ -187,6 +187,8 @@ Có thể so sánh một số threshold chỉ trên development set. Cần có c
 & $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split dev --corpus-manifest data/visual/eval/corpus.jsonl -k 5 --threshold-grid 0.18,0.22,0.26,0.30
 ```
 
+Evaluator lấy dư candidate (tối đa 50) rồi chỉ giữ `asset_id` nằm trong `judged_asset_ids` của query trước khi cắt Top-K và tính metric. Nhờ vậy ảnh upload ngoài corpus trong collection API không chen vào benchmark; số ảnh gán nhãn vẫn phải khớp corpus mục tiêu.
+
 Chọn ngưỡng theo development results, ghi lại quyết định, rồi giữ nguyên threshold khi chạy Evaluation/No-relevant cuối. Không đưa Evaluation Queries hoặc ba câu no-relevant cuối vào threshold grid.
 
 Khi đã chốt cấu hình và muốn đo test cố định:
@@ -225,11 +227,12 @@ Sau khi tạo `corpus.jsonl` và tải `train-annotations-bbox.csv`, index các 
 
 Index ảnh và crop trên local Qdrant embedded cần chạy lần lượt, không mở API cùng lúc để tránh hai process giữ chung file database.
 
-Trong UI, chọn **Từng người (thử nghiệm)**. Để so công bằng, chạy cùng Evaluation Queries, K và threshold cho hai chế độ:
+Để so công bằng, dùng cùng Evaluation Queries, K và threshold cho cả ba chế độ:
 
 ```powershell
 & $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl --granularity image -k 5 --score-threshold 0.24 --output store/visual-reports/whole-image.json
 & $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl --granularity person -k 5 --score-threshold 0.24 --output store/visual-reports/person-crop.json
+& $py -X utf8 -m trustrag.visual_eval --dataset data/visual/eval/queries.jsonl --split evaluation --corpus-manifest data/visual/eval/corpus.jsonl --granularity hybrid -k 5 --score-threshold 0.24 --output store/visual-reports/hybrid.json
 ```
 
 Lệnh trên dùng cùng threshold để có một lượt so sánh trực tiếp. Sau đó dùng threshold grid riêng trên dev cho `image` và `person`, rồi chạy lại evaluation với mỗi ngưỡng đã khóa. So thêm latency và subgroup one/multi-person. Person crops chỉ có boxes do Open Images cung cấp; ảnh upload mới chưa có detector để tự tạo crop. Annotation boxes cũng có thể thiếu người, nên không kết luận crop tốt hơn chỉ từ một metric hoặc một vài ví dụ.

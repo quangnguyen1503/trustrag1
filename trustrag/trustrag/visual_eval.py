@@ -41,8 +41,8 @@ def load_queries(path, expected_asset_ids=None):
             raise ValueError(f"Dòng {line_number} thiếu trường: {', '.join(sorted(missing))}")
         if row["split"] not in VALID_SPLITS:
             raise ValueError(f"Dòng {line_number}: split phải là một trong {sorted(VALID_SPLITS)}")
-        if row.get("granularity", "image") not in {"image", "person"}:
-            raise ValueError(f"Dòng {line_number}: granularity phải là image hoặc person")
+        if row.get("granularity", "image") not in {"image", "person", "hybrid"}:
+            raise ValueError(f"Dòng {line_number}: granularity phải là image, person hoặc hybrid")
         if row["query_id"] in query_ids:
             raise ValueError(f"Dòng {line_number}: query_id bị trùng: {row['query_id']}")
         query_ids.add(row["query_id"])
@@ -141,7 +141,7 @@ def _sha256(path):
 
 
 async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpus_manifest=None,
-                   granularity_override=None):
+                   granularity_override=None, rerank=False, rerank_weight=0.75):
     """Gửi query đến Visual API và gom metric cho một split.
 
     Split `dev` gồm cả dev positive và dev no-relevant để so threshold. Split
@@ -171,11 +171,17 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
     # Gọi đúng API thật để điểm evaluation bao gồm encoder và Qdrant như UI.
     async with httpx.AsyncClient(timeout=120) as client:
         for row in rows:
+            # API product search có thể thấy thêm ảnh upload ngoài corpus đánh
+            # giá. Lấy dư candidate rồi chỉ giữ asset đã được người gán nhãn,
+            # để ảnh ngoài manifest không chen vào Top-K của benchmark.
+            judged_ids = set(map(str, row["judged_asset_ids"]))
             request = {
                 "query": row["query"],
-                "top_k": k,
+                "top_k": min(50, max(k, len(judged_ids))),
                 "score_threshold": score_threshold,
                 "granularity": granularity_override or row.get("granularity", "image"),
+                "rerank": rerank,
+                "rerank_weight": rerank_weight,
                 "filters": row.get("filters", {}),
             }
             started = perf_counter()
@@ -184,7 +190,10 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
             latencies.append((perf_counter() - started) * 1000)
             body = response.json()
             model_ids.add(body.get("model_id", "unknown"))
-            hits = body.get("results", [])
+            # Ground Truth định nghĩa corpus được phép chấm. Bỏ hit ngoài
+            # corpus trước khi cắt Top-K và tính Recall/Precision/no-relevant.
+            hits = [hit for hit in body.get("results", [])
+                    if str(hit.get("asset_id", "")) in judged_ids][:k]
             retrieved_ids = [str(hit["asset_id"]) for hit in hits]
             relevant = set(map(str, row["relevant_asset_ids"]))
             found = relevant.intersection(retrieved_ids)
@@ -256,6 +265,13 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
         "k": k,
         "score_threshold": score_threshold,
         "granularity": granularity_override or "per-query",
+        "rerank": rerank,
+        "rerank_weight": rerank_weight,
+        "ranking_method": (
+            "clip_crop_max" if rerank and rerank_weight == 1
+            else "clip_crop_boost" if rerank and rerank_weight > 0
+            else "cosine"
+        ),
         "model_ids": sorted(model_ids),
         "mean_recall_at_k": _mean_or_none(recall_values),
         "mean_precision_at_k": _mean_or_none(precision_values),
@@ -286,7 +302,12 @@ def main(argv=None):
     parser.add_argument("--split", choices=["dev", "dev_no_relevant", "evaluation", "no_relevant", "all"], default="evaluation")
     parser.add_argument("--corpus-manifest", help="JSONL có asset_id và person_count để chia nhóm")
     parser.add_argument("--score-threshold", type=float, default=0.24)
-    parser.add_argument("--granularity", choices=["image", "person"], help="ghi đè để so baseline với person-crop")
+    parser.add_argument(
+        "--granularity", choices=["image", "person", "hybrid"],
+        help="ghi đè chế độ search để so sánh toàn ảnh, crop người hoặc hybrid",
+    )
+    parser.add_argument("--rerank", action="store_true", help="rerank Top-50 ứng viên toàn ảnh bằng điểm crop người")
+    parser.add_argument("--rerank-weight", type=float, default=0.75, help="mức tăng từ crop: 0=baseline, 1=max crop")
     parser.add_argument("--threshold-grid", help="Thử nhiều ngưỡng trên development set, ví dụ 0.18,0.22,0.26")
     parser.add_argument("--output", help="Lưu JSON report để so sánh các lần chạy")
     parser.add_argument("-k", type=int, default=5)
@@ -295,6 +316,8 @@ def main(argv=None):
         parser.error("k cần lớn hơn 0")
     if not -1 <= args.score_threshold <= 1:
         parser.error("score-threshold phải nằm trong [-1, 1]")
+    if not 0 <= args.rerank_weight <= 1:
+        parser.error("rerank-weight phải nằm trong [0, 1]")
     if args.threshold_grid:
         if args.split != "dev":
             parser.error("threshold-grid chỉ được dùng với --split dev để giữ test set độc lập")
@@ -306,13 +329,13 @@ def main(argv=None):
             parser.error("mọi threshold phải nằm trong [-1, 1]")
         reports = [asyncio.run(evaluate(
             args.dataset, args.endpoint, args.k, threshold, "dev", args.corpus_manifest,
-            args.granularity,
+            args.granularity, args.rerank, args.rerank_weight,
         )) for threshold in thresholds]
         report = {"threshold_sweep": reports}
     else:
         report = asyncio.run(evaluate(
             args.dataset, args.endpoint, args.k, args.score_threshold, args.split,
-            args.corpus_manifest, args.granularity,
+            args.corpus_manifest, args.granularity, args.rerank, args.rerank_weight,
         ))
     # Lưu dấu dataset và thời điểm chạy để report không bị tách khỏi dữ liệu đã đo.
     report["dataset_sha256"] = _sha256(args.dataset)

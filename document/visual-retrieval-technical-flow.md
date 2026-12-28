@@ -174,15 +174,15 @@ Query đúng `visual_images_v1`, limit bằng Top-K. Mỗi kết quả là một
 
 Query đúng person collection với limit nội bộ `min(1000, top_k * 20)` vì nhiều crop có thể thuộc cùng một ảnh. Service giữ crop có score cao nhất cho mỗi `asset_id`, rồi lấy Top-K ảnh cha. Nếu ảnh không có crop được index, ảnh đó không thể xuất hiện trong mode này.
 
-### C. Crop + fallback (`hybrid`)
+### C. Toàn ảnh ưu tiên + crop bổ sung (`hybrid`)
 
-1. Query person collection và image collection, mỗi nhánh lấy tối đa `min(1000, top_k * 20)` điểm đủ threshold.
-2. Gộp hai danh sách theo `asset_id`.
-3. Nếu một ảnh có cả crop và image vector, giữ điểm cao hơn. Nếu chỉ có một nguồn, dùng nguồn đó.
-4. Sort giảm dần và cắt Top-K.
-5. Response đánh dấu `granularity=person` khi hit đến từ crop (`object_id` có giá trị); còn lại là `image` fallback. UI hiển thị bbox cho crop và dòng nguồn fallback cho image.
+1. Query collection toàn ảnh lấy `top_k` để tạo thứ tự nền giống hệt baseline.
+2. Query crop collection (lấy dư vì nhiều crop có thể cùng một ảnh).
+3. Giữ nguyên danh sách và thứ tự baseline; bỏ crop thuộc ảnh đã có trong baseline.
+4. Nếu baseline trả ít hơn `top_k`, thêm các ảnh mới từ crop theo thứ tự crop search đến khi đủ K.
+5. Response đánh dấu `granularity=person` khi hit đến từ crop (`object_id` có giá trị); hit baseline vẫn là `image`. UI hiển thị bbox cho crop và ghi rõ ảnh toàn khung giữ thứ hạng baseline.
 
-Hybrid là một phép gộp score trực tiếp, chưa được calibration theo phân phối score của từng collection. Cần Ground Truth để xem nó có tăng Recall@K hay không.
+Không so sánh trực tiếp cosine thô của crop và toàn ảnh để sắp xếp chung: hai collection có thể có phân bố score khác nhau. Hybrid hiện ưu tiên tính chất không làm giảm thứ hạng baseline; khi có Ground Truth đầy đủ, ta có thể thử một fusion/reranker đã hiệu chỉnh riêng.
 
 ## 8. Từ Qdrant result tới UI
 
@@ -200,9 +200,10 @@ Với prompt `Người đội mũ bảo hiểm, mặc áo đỏ, đang cầm xe 
 |---|---|---|
 | Toàn ảnh | Hạng 2, score 0.263 | Image vector |
 | Crop thuần | Không xuất hiện | Không có individual bbox/crop |
-| Hybrid | Hạng 9, score 0.263 | Fallback image vector |
+| Hybrid cũ | Hạng 9, score 0.263 | Raw cosine bị trộn với crop |
+| Hybrid mới | Hạng 2, score 0.263 | Giữ nguyên thứ hạng baseline |
 
-Đây là smoke test cho một prompt, không phải Recall@5. Xem toàn bộ phân tích tại [visual-person-crop-experiment.md](visual-person-crop-experiment.md).
+Đây là smoke test cho một prompt, không phải Recall@5. Hybrid mới không hạ kết quả baseline; crop chỉ bổ sung ảnh khi baseline trả ít hơn K. Xem toàn bộ phân tích tại [visual-person-crop-experiment.md](visual-person-crop-experiment.md).
 
 ## 10. File nào chịu trách nhiệm phần nào
 

@@ -146,9 +146,9 @@ flowchart LR
 5. **Tìm và xếp hạng:**
    - `Toàn ảnh (baseline)` chỉ query `visual_images_v1`.
    - `Từng người (crop thuần)` chỉ query person crop collection, sau đó gom nhiều crop về ảnh cha theo score cao nhất.
-   - `Crop người + fallback toàn ảnh` query cả hai collection, gom theo ảnh cha và giữ vector có score cao hơn cho mỗi ảnh. Response ghi rõ hit đến từ crop hay ảnh toàn khung.
+   - `Toàn ảnh ưu tiên + crop bổ sung` giữ Top-K baseline; crop chỉ thêm ảnh mới nếu baseline trả ít hơn K. Không dùng cosine giữa crop và toàn ảnh để đảo thứ hạng.
 6. **Trả kết quả:** API trả ảnh gốc, score similarity, ID và metadata nguồn. Threshold loại hit dưới ngưỡng; Top-K là số kết quả tối đa.
-7. **Đánh giá:** chỉ tính Recall@K khi Ground Truth đã gán đủ trên toàn corpus. Hiện tại đã có smoke test định tính, chưa có Ground Truth hoàn chỉnh nên chưa thể kết luận crop/hybrid tốt hơn baseline.
+7. **Đánh giá:** chỉ tính Recall@K khi Ground Truth đã gán đủ trên toàn corpus. Smoke test cho thấy hybrid cũ hạ ảnh mục tiêu từ hạng 2 xuống hạng 9 do trộn cosine thô. Sau khi giữ baseline làm thứ tự chính, ảnh đó trở lại hạng 2. Đây là kiểm tra một truy vấn, chưa phải kết luận hiệu quả chung.
 
 Chi tiết thao tác crop và kết quả smoke test nằm trong [visual-person-crop-experiment.md](visual-person-crop-experiment.md). Cấu trúc ảnh, manifest và lệnh chạy nằm trong [data/visual/README.md](../trustrag/data/visual/README.md).
 

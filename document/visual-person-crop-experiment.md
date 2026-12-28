@@ -26,7 +26,7 @@ Tham số: `top_k=5`, `score_threshold=0.24`, filter `media_types=image`.
 | Toàn ảnh | 4, score 0.267 | Có trong Top-5. |
 | Crop từng người | Không có trong Top-5 | Ảnh mục tiêu không có bbox cá nhân sau khi loại group box. |
 
-## Chế độ hybrid có fallback
+## Hybrid phiên bản đầu và nguyên nhân thứ hạng giảm
 
 Để không làm mất ảnh chưa có crop cá nhân, UI/API có thêm `hybrid`: tìm trong crop và toàn ảnh, gom theo `asset_id`, giữ score cao nhất cho mỗi ảnh. UI ghi rõ hit đến từ `person crop` hay `toàn ảnh fallback`.
 
@@ -36,7 +36,17 @@ Với prompt “Người đội mũ bảo hiểm, mặc áo đỏ, đang cầm x
 - Crop thuần: ảnh mục tiêu không có trong kết quả vì không có crop cá nhân được index.
 - Hybrid: ảnh mục tiêu xuất hiện hạng 9, score 0.263, nguồn `image` (fallback toàn ảnh).
 
-Hybrid giúp giữ lại ảnh thiếu bbox cá nhân nhưng không chứng minh crop đã cải thiện truy xuất cho ảnh này. Cần person detector tạo bbox cá nhân, rồi đánh giá trên Ground Truth để biết crop có tăng Recall@K hay không.
+Hybrid phiên bản đầu gộp cosine thô giữa crop và toàn ảnh. Dù cùng CLIP, hai collection có vùng nhìn và phân phối điểm khác nhau; một crop khác đạt 0.273 có thể đứng trên ảnh toàn khung mục tiêu 0.263. Vì vậy ảnh mục tiêu bị tụt từ hạng 2 xuống hạng 9.
+
+## Hybrid baseline-first sau khi sửa
+
+Hybrid mới giữ nguyên Top-K và thứ tự từ collection toàn ảnh; chỉ khi baseline trả ít hơn K, hệ thống mới thêm các ảnh mới tìm qua crop. Với cùng prompt và `top_k=20`, threshold `0.24`:
+
+- Baseline toàn ảnh: mục tiêu hạng 2, score 0.262582.
+- Crop thuần: mục tiêu không xuất hiện; không có bbox cá nhân được index.
+- Hybrid baseline-first: mục tiêu hạng 2, score 0.262582; các crop chỉ bổ sung phía sau baseline.
+
+Đây là bảo đảm không làm xấu thứ hạng baseline và là smoke test một query, không phải bằng chứng tăng Recall@5. Để đo tăng Recall, cần Ground Truth đủ corpus và detector tạo bbox cho ảnh đang thiếu.
 
 Trước khi loại `IsGroupOf`, ảnh mục tiêu nằm hạng 6 (score 0.268), nhưng bbox `[0, 0.036, 1, 0.744]` bao gần toàn bộ nhóm người. Nó không phải crop riêng một người và không nên được tính là person-crop đúng nghĩa.
 

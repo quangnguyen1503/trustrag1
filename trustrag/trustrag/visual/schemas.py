@@ -47,6 +47,10 @@ class VisualSearchRequest(BaseModel):
     score_threshold: Annotated[float, Field(ge=-1, le=1)] = 0.24
     # image là baseline; person là crop thuần; hybrid thêm fallback toàn ảnh.
     granularity: Literal["image", "person", "hybrid"] = "image"
+    # Rerank lấy ứng viên toàn ảnh trước, rồi dùng điểm crop người tốt nhất để xếp lại.
+    rerank: bool = False
+    # 0 giữ nguyên điểm baseline; 1 tương đương crop-max reranker hiện tại.
+    rerank_weight: Annotated[float, Field(ge=0, le=1)] = 0.75
     filters: VisualFilters = Field(default_factory=VisualFilters)
 
     @field_validator("query")
@@ -57,6 +61,13 @@ class VisualSearchRequest(BaseModel):
         if not value:
             raise ValueError("query không được chỉ chứa khoảng trắng.")
         return value
+
+    @model_validator(mode="after")
+    def rerank_uses_image_candidates(self):
+        """Crop-aware rerank hiện chỉ sắp lại ứng viên lấy từ collection toàn ảnh."""
+        if self.rerank and self.granularity != "image":
+            raise ValueError("Rerank hiện cần granularity='image' để có baseline ứng viên.")
+        return self
 
 
 class VisualHit(BaseModel):
@@ -78,4 +89,5 @@ class VisualSearchResponse(BaseModel):
     """Response API có request ID để truy vết và model ID để tái lập kết quả."""
     request_id: str
     model_id: str
+    ranking_method: Literal["cosine", "clip_crop_boost", "clip_crop_max"] = "cosine"
     results: list[VisualHit]
