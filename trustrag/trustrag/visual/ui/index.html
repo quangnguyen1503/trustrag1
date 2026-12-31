@@ -21,12 +21,31 @@
       <div id="uploaded" class="uploaded"></div>
     </section>
     <section class="panel search-panel">
-      <div class="section-title"><div><h2>Tìm kiếm</h2><p>Rerank là thử nghiệm riêng: lấy ứng viên từ toàn ảnh rồi dùng crop người để xếp lại tối đa 50 ảnh đó.</p></div></div>
+      <div class="section-title"><div><h2>Tìm kiếm</h2><p>CLIP tìm ảnh theo mô tả. Bạn có thể dùng thêm vùng người hoặc để Qwen xem lại từng ảnh.</p></div></div>
       <form id="search-form"><label class="query-label">Bạn muốn tìm hình ảnh nào?<textarea id="query" rows="2" required placeholder="Ví dụ: người mặc áo đỏ đang đi bộ trên đường"></textarea></label>
-        <div class="search-options"><label>Cấp tìm kiếm<select id="granularity"><option value="image">Toàn ảnh (baseline)</option><option value="person">Từng người (crop thuần)</option><option value="hybrid">Toàn ảnh ưu tiên + crop bổ sung</option></select></label><label>Số kết quả<select id="top-k"><option>5</option><option>10</option><option>20</option></select></label><label>Lọc theo Camera ID<input id="filter-camera" placeholder="Không bắt buộc"></label><label>Lọc theo tag<input id="filter-tag" placeholder="Không bắt buộc"></label><label>Ngưỡng similarity <span id="threshold-value">0.24</span><input id="threshold" type="range" min="0" max="0.60" step="0.01" value="0.24"></label><label class="rerank-option"><input id="rerank" type="checkbox"><span>Bật crop-aware reranker<small>Dùng crop để nâng điểm</small></span></label><label class="rerank-weight-option">Trọng số crop <span id="rerank-weight-value">0.75</span><input id="rerank-weight" type="range" min="0" max="1" step="0.25" value="0.75"></label><button id="search" type="submit">Tìm ảnh <span>→</span></button></div>
+        <div class="search-options">
+          <label>Cấp tìm kiếm<select id="granularity"><option value="image">Toàn ảnh</option><option value="person">Từng người</option><option value="hybrid">Toàn ảnh ưu tiên + crop bổ sung</option></select></label>
+          <label>Số kết quả<select id="top-k"><option>5</option><option>10</option><option>20</option></select></label>
+          <label>Ngưỡng similarity <span id="threshold-value">0.24</span><input id="threshold" type="range" min="0" max="0.60" step="0.01" value="0.24"></label>
+          <label>Lọc theo Camera ID<input id="filter-camera" placeholder="Không bắt buộc"></label>
+          <label>Lọc theo tag<input id="filter-tag" placeholder="Không bắt buộc"></label>
+          <label class="rerank-option"><input id="rerank" type="checkbox"><span>Bật crop-aware reranker<small>Dùng vùng người để xếp lại kết quả</small></span></label>
+          <label class="rerank-weight-option">Trọng số crop <span id="rerank-weight-value">0.75</span><input id="rerank-weight" type="range" min="0" max="1" step="0.25" value="0.75" disabled></label>
+          <label class="rerank-option"><input id="verify-shirt" type="checkbox" disabled><span>Kiểm tra màu áo (thử nghiệm)<small>Bật reranker để dùng. Có thể bỏ sót người ở xa.</small></span></label>
+          <label class="rerank-option"><input id="vlm" type="checkbox"><span>VLM Reranker · Qwen local<small>Chấm từng ảnh trên CPU, có thể mất vài chục giây.</small></span></label>
+          <label class="rerank-option"><input id="adaptive" type="checkbox" disabled><span>Tự động chọn khi nào gọi Qwen<small>Khi điểm sát nhau, chấm Top-K hoặc mở rộng. Đặt ngưỡng VLM sẽ bắt buộc chấm.</small></span></label>
+          <label class="rerank-option"><input id="learned-router" type="checkbox"><span>Learning to Route · thử nghiệm<small>Tự đặt Top-5, crop 0,75, màu, cosine 0,22 và Qwen 131.072 pixel. Đổi thông số sẽ tắt router học.</small></span></label>
+          <label>Số ảnh Qwen xem tối đa<select id="vlm-limit" disabled><option>5</option><option selected>10</option><option>20</option></select></label>
+          <label>Giới hạn pixel mỗi ảnh<select id="vlm-pixels" disabled><option value="65536">65.536 · mặc định</option><option value="131072">131.072 · thêm chi tiết</option></select></label>
+          <label>Trọng số Qwen<select id="vlm-weight" disabled><option value="1">100% · chỉ Qwen</option><option value="0.75">75% Qwen + 25% CLIP</option><option value="0.5">50% Qwen + 50% CLIP</option><option value="0.25">25% Qwen + 75% CLIP</option><option value="0">0% · giữ hạng CLIP, Qwen chỉ lọc</option></select></label>
+          <label>Điểm VLM tối thiểu (0–1)<input id="vlm-min" type="number" min="0" max="1" step="any" placeholder="Để trống nếu chỉ xếp hạng" disabled></label>
+          <button id="search" type="submit">Tìm ảnh <span>→</span></button>
+        </div>
       </form>
-      <div id="search-status" class="status"></div><div id="results" class="results"></div>
+      <div id="search-status" class="status" role="status"></div>
+      <div id="routing" class="status" hidden></div>
+      <div id="results" class="results"></div>
     </section>
-    <footer>Ảnh được lưu local trong store/visual-media. Điểm similarity là thứ hạng tương đối, không phải xác suất.</footer>
+    <footer>Ngưỡng similarity áp dụng trước khi Qwen xem ảnh. Điểm VLM và điểm CLIP có thang đo khác nhau.</footer>
   </main>
 </body></html>

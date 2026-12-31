@@ -141,13 +141,20 @@ def _sha256(path):
 
 
 async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpus_manifest=None,
-                   granularity_override=None, rerank=False, rerank_weight=0.75):
+                   granularity_override=None, rerank=False, rerank_weight=0.75, verify_shirt_color=False,
+                   vlm_rerank=False, vlm_candidates=10, vlm_min_score=None,
+                   vlm_max_pixels=65536, vlm_weight=1.0, adaptive=False, learned_router=False):
     """Gửi query đến Visual API và gom metric cho một split.
 
     Split `dev` gồm cả dev positive và dev no-relevant để so threshold. Split
     `evaluation` chỉ tính Recall trên query có positives; `no_relevant` chỉ đo
     khả năng API trả danh sách rỗng. `all` chạy tất cả nhưng vẫn báo riêng.
     """
+    # Đồng nhất lệnh CLI và người gọi trực tiếp hàm evaluate trong Python.
+    adaptive = adaptive or learned_router
+    policy = "logistic_v1" if learned_router else "margin_v1"
+    vlm_rerank = vlm_rerank or adaptive
+    router_hashes = set()
     person_counts = load_person_counts(corpus_manifest)
     expected_asset_ids = set(person_counts) if person_counts is not None else None
     rows = load_queries(path, expected_asset_ids)
@@ -163,26 +170,38 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
     subgroup_recall = {"single_person": [], "multi_person": []}
     query_group_recall = defaultdict(list)
     model_ids = set()
+    collections = set()
+    methods = set()
+    vlm_models = set()
     per_query = []
 
     # Chỉ evaluator gọi HTTP; data validation từ visual_cli không cần httpx.
     import httpx
 
     # Gọi đúng API thật để điểm evaluation bao gồm encoder và Qdrant như UI.
-    async with httpx.AsyncClient(timeout=120) as client:
+    async with httpx.AsyncClient(timeout=600 if vlm_rerank else 120) as client:
         for row in rows:
-            # API product search có thể thấy thêm ảnh upload ngoài corpus đánh
-            # giá. Lấy dư candidate rồi chỉ giữ asset đã được người gán nhãn,
-            # để ảnh ngoài manifest không chen vào Top-K của benchmark.
+            # Giới hạn corpus ngay tại Qdrant. Chỉ gửi danh sách toàn bộ ảnh
+            # đã xem, không gửi nhãn đúng/sai cho bộ xếp hạng.
             judged_ids = set(map(str, row["judged_asset_ids"]))
+            filters = dict(row.get("filters", {}))
+            filters["asset_ids"] = sorted(judged_ids.intersection(filters.get("asset_ids", judged_ids)))
             request = {
                 "query": row["query"],
-                "top_k": min(50, max(k, len(judged_ids))),
+                "top_k": k,
                 "score_threshold": score_threshold,
                 "granularity": granularity_override or row.get("granularity", "image"),
                 "rerank": rerank,
                 "rerank_weight": rerank_weight,
-                "filters": row.get("filters", {}),
+                "verify_shirt_color": verify_shirt_color,
+                "vlm_rerank": vlm_rerank,
+                "adaptive": adaptive,
+                **({"learned_router": True} if learned_router else {}),
+                "vlm_candidates": vlm_candidates,
+                "vlm_min_score": vlm_min_score,
+                "vlm_max_pixels": vlm_max_pixels,
+                "vlm_weight": vlm_weight,
+                "filters": filters,
             }
             started = perf_counter()
             response = await client.post(endpoint, json=request)
@@ -190,10 +209,45 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
             latencies.append((perf_counter() - started) * 1000)
             body = response.json()
             model_ids.add(body.get("model_id", "unknown"))
-            # Ground Truth định nghĩa corpus được phép chấm. Bỏ hit ngoài
-            # corpus trước khi cắt Top-K và tính Recall/Precision/no-relevant.
-            hits = [hit for hit in body.get("results", [])
-                    if str(hit.get("asset_id", "")) in judged_ids][:k]
+            methods.add(body["ranking_method"])
+            routing = body.get("routing")
+            if bool(routing) != adaptive or (adaptive and (
+                    routing["policy"] != policy or routing["budget"] != body["vlm_scored"])):
+                raise ValueError("API chưa áp dụng đúng chính sách tự động.")
+            if learned_router:
+                router_hashes.add(routing["model_hash"])
+                if len(router_hashes) != 1 or None in router_hashes:
+                    raise ValueError("Hệ số router thay đổi giữa lượt đo.")
+            if vlm_rerank:
+                expected = "vlm_fusion" if vlm_weight < 1 else "qwen3_vl"
+                if adaptive and not body["vlm_scored"]:
+                    expected = ("clip_crop_max" if rerank and rerank_weight == 1
+                                else "clip_crop_boost" if rerank and rerank_weight > 0 else "cosine")
+                if (body["ranking_method"] != expected or not body.get("vlm_model")
+                        or body.get("vlm_max_pixels") != vlm_max_pixels
+                        or body.get("vlm_weight") != vlm_weight
+                        or body.get("vlm_min_score") != vlm_min_score):
+                    raise ValueError("API chưa trả thông tin VLM, không dùng kết quả này để so sánh.")
+                vlm_models.add(body["vlm_model"])
+            if rerank:
+                if body.get("rerank_weight") != rerank_weight or not body.get("person_collection"):
+                    raise ValueError("API chưa nạp đúng cấu hình rerank. Hãy khởi động lại Visual API.")
+                collections.add(body["person_collection"])
+            hits = body["results"][:k]
+            if any(str(hit["asset_id"]) not in judged_ids for hit in hits):
+                raise ValueError("API trả ảnh ngoài corpus. Kiểm tra bộ lọc asset_ids.")
+            details = {
+                "latency_ms": round(latencies[-1], 2),
+                "vlm_scored": body.get("vlm_scored", 0),
+                "ranking_method": body["ranking_method"],
+                "routing": routing,
+                "shirt_color": body.get("shirt_color"),
+                "top_results": [
+                    {key: hit[key] for key in ("asset_id", "score", "image_score", "crop_score", "color_source",
+                                               "retrieval_rank", "retrieval_score", "vlm_score")
+                     if hit.get(key) is not None} for hit in hits
+                ],
+            }
             retrieved_ids = [str(hit["asset_id"]) for hit in hits]
             relevant = set(map(str, row["relevant_asset_ids"]))
             found = relevant.intersection(retrieved_ids)
@@ -206,10 +260,7 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
                     "query_id": row["query_id"], "split": row["split"], "query": row["query"],
                     "granularity": granularity_override or row.get("granularity", "image"),
                     "returned_count": len(hits), "no_relevant_correct": not hits,
-                    "top_results": [
-                        {"asset_id": str(hit["asset_id"]), "score": hit.get("score")}
-                        for hit in hits
-                    ],
+                    **details,
                 })
                 continue
 
@@ -231,10 +282,7 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
                 "reciprocal_rank": 1 / min(ranks) if ranks else 0.0,
                 "relevant_ids_found": sorted(found),
                 "unknown_ids_retrieved": sorted(set(map(str, row.get("unknown_asset_ids", []))) & set(retrieved_ids)),
-                "top_results": [
-                    {"asset_id": str(hit["asset_id"]), "score": hit.get("score")}
-                    for hit in hits
-                ],
+                **details,
             })
 
             # Phân tích nhóm dùng positive IDs trong corpus; không đổi metric chính.
@@ -257,9 +305,12 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
     p95 = ordered[max(0, int(0.95 * len(ordered) + 0.999) - 1)]
     evaluation_queries = sum(row["split"] == "evaluation" for row in rows)
     no_relevant_queries = sum(row["split"] in {"dev_no_relevant", "no_relevant"} for row in rows)
+    if (not adaptive and len(methods) != 1) or len(collections) > 1 or len(vlm_models) > 1:
+        raise ValueError("Cấu hình API thay đổi trong quá trình đo.")
     report = {
         "split": split,
         "queries": len(rows),
+        "positive_queries": len(recall_values),
         "evaluation_queries": evaluation_queries,
         "no_relevant_queries": no_relevant_queries,
         "k": k,
@@ -267,11 +318,18 @@ async def evaluate(path, endpoint, k, score_threshold, split="evaluation", corpu
         "granularity": granularity_override or "per-query",
         "rerank": rerank,
         "rerank_weight": rerank_weight,
-        "ranking_method": (
-            "clip_crop_max" if rerank and rerank_weight == 1
-            else "clip_crop_boost" if rerank and rerank_weight > 0
-            else "cosine"
-        ),
+        "ranking_method": "adaptive" if adaptive else methods.pop(),
+        "routing_policy": policy if adaptive else None,
+        "router_hash": next(iter(router_hashes), None),
+        "vlm_calls": sum(item["vlm_scored"] > 0 for item in per_query),
+        "person_collection": next(iter(collections), None),
+        "verify_shirt_color": verify_shirt_color,
+        "vlm_model": next(iter(vlm_models), None),
+        "vlm_candidates": vlm_candidates if vlm_rerank else None,
+        "vlm_min_score": vlm_min_score,
+        "vlm_max_pixels": vlm_max_pixels if vlm_rerank else None,
+        "vlm_weight": vlm_weight if vlm_rerank else None,
+        "vlm_scored": sum(item["vlm_scored"] for item in per_query),
         "model_ids": sorted(model_ids),
         "mean_recall_at_k": _mean_or_none(recall_values),
         "mean_precision_at_k": _mean_or_none(precision_values),
@@ -307,13 +365,39 @@ def main(argv=None):
         help="ghi đè chế độ search để so sánh toàn ảnh, crop người hoặc hybrid",
     )
     parser.add_argument("--rerank", action="store_true", help="rerank Top-50 ứng viên toàn ảnh bằng điểm crop người")
+    parser.add_argument("--verify-shirt-color", action="store_true", help="lọc màu áo khi bật --rerank")
+    parser.add_argument("--vlm-rerank", action="store_true", help="chấm lại ảnh gốc bằng Qwen3-VL local")
+    parser.add_argument("--adaptive", action="store_true", help="tự quyết định khi nào gọi Qwen và số ảnh cần chấm")
+    parser.add_argument("--learned-router", action="store_true", help="dùng Logistic Regression thay quy tắc margin")
+    parser.add_argument("--vlm-candidates", type=int, default=10, help="số ảnh tối đa đưa vào VLM")
+    parser.add_argument("--vlm-max-pixels", type=int, choices=(65536, 131072), default=65536)
+    parser.add_argument("--vlm-weight", type=float, default=1.0, help="trọng số Qwen trong [0,1]")
+    parser.add_argument("--vlm-min-score", type=float, help="loại điểm VLM thấp, độc lập với cosine")
     parser.add_argument("--rerank-weight", type=float, default=0.75, help="mức tăng từ crop: 0=baseline, 1=max crop")
     parser.add_argument("--threshold-grid", help="Thử nhiều ngưỡng trên development set, ví dụ 0.18,0.22,0.26")
     parser.add_argument("--output", help="Lưu JSON report để so sánh các lần chạy")
     parser.add_argument("-k", type=int, default=5)
     args = parser.parse_args(argv)
-    if args.k < 1:
-        parser.error("k cần lớn hơn 0")
+    if args.learned_router:
+        args.adaptive = True
+    if args.adaptive:
+        args.vlm_rerank = True
+    if not 1 <= args.k <= 50:
+        parser.error("k phải nằm trong [1, 50]")
+    if args.vlm_rerank and (not args.k <= args.vlm_candidates <= 50 or args.granularity not in (None, "image")):
+        parser.error("VLM cần toàn ảnh và k <= vlm-candidates <= 50")
+    if args.vlm_min_score is not None and (not args.vlm_rerank or not 0 <= args.vlm_min_score <= 1):
+        parser.error("--vlm-min-score cần --vlm-rerank và giá trị trong [0,1]")
+    if not 0 <= args.vlm_weight <= 1:
+        parser.error("--vlm-weight cần giá trị trong [0,1]")
+    vlm_options = dict(vlm_rerank=args.vlm_rerank, vlm_candidates=args.vlm_candidates, adaptive=args.adaptive,
+                       learned_router=args.learned_router,
+                       vlm_max_pixels=args.vlm_max_pixels, vlm_weight=args.vlm_weight,
+                       vlm_min_score=args.vlm_min_score)
+    if args.verify_shirt_color and not args.rerank:
+        parser.error("--verify-shirt-color cần --rerank")
+    if args.rerank and args.granularity not in (None, "image"):
+        parser.error("--rerank chỉ hỗ trợ --granularity image")
     if not -1 <= args.score_threshold <= 1:
         parser.error("score-threshold phải nằm trong [-1, 1]")
     if not 0 <= args.rerank_weight <= 1:
@@ -329,13 +413,13 @@ def main(argv=None):
             parser.error("mọi threshold phải nằm trong [-1, 1]")
         reports = [asyncio.run(evaluate(
             args.dataset, args.endpoint, args.k, threshold, "dev", args.corpus_manifest,
-            args.granularity, args.rerank, args.rerank_weight,
+            args.granularity, args.rerank, args.rerank_weight, args.verify_shirt_color, **vlm_options,
         )) for threshold in thresholds]
         report = {"threshold_sweep": reports}
     else:
         report = asyncio.run(evaluate(
             args.dataset, args.endpoint, args.k, args.score_threshold, args.split,
-            args.corpus_manifest, args.granularity, args.rerank, args.rerank_weight,
+            args.corpus_manifest, args.granularity, args.rerank, args.rerank_weight, args.verify_shirt_color, **vlm_options,
         ))
     # Lưu dấu dataset và thời điểm chạy để report không bị tách khỏi dữ liệu đã đo.
     report["dataset_sha256"] = _sha256(args.dataset)

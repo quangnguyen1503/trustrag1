@@ -1,0 +1,8 @@
+# Bổ sung khi bật Qwen3-VL. Giữ riêng môi trường Visual Retrieval.
+-r requirements-visual.txt
+transformers>=5.27,<6
+huggingface-hub
+torch
+safetensors
+jinja2
+httpx

@@ -1,105 +1,86 @@
-# Crop-aware reranker cho Visual Retrieval
+# TrustRAG Visual Retrieval · Xếp hạng theo vùng người và kiểm tra màu áo
 
-## Mục tiêu
+Xem thêm [thí nghiệm dùng Qwen3-VL local sau bước xếp hạng này](visual-vlm-reranker.md).
 
-Baseline hiện tại mã hóa câu query và ảnh toàn khung riêng rẽ, sau đó Qdrant xếp ảnh theo cosine similarity. Cách này nhanh nhưng đôi khi một tín hiệu nổi bật trong ảnh (ví dụ nền đỏ) lấn át thuộc tính cần tìm ở người.
+## Kết quả nên đọc trước
 
-Reranker mới dùng hai bước:
+Thử trên 100 ảnh, 5 truy vấn có ảnh đúng và 2 truy vấn không có ảnh phù hợp trong [bộ Development](../data/visual/eval/queries-dev.jsonl). Cùng Top-5 và ngưỡng cosine toàn ảnh `0.22`, cấu hình có lọc màu tìm được **15 ảnh đúng trên 25 vị trí**. Baseline tìm được 14. Một vị trí trong cả hai lượt mang nhãn `unknown`. Evaluator tính Precision@5 bằng số kết quả chắc chắn đúng chia cho 5, không đổi mẫu số khi gặp `unknown`.
 
-1. **Candidate retrieval:** CLIP toàn ảnh lấy tối đa 50 ảnh ứng viên theo query và metadata filter.
-2. **Reranking:** tìm các crop người đã index thuộc đúng 50 ảnh đó, rồi lấy cosine tốt nhất giữa query với crop người.
-3. **Xếp hạng cuối:** với mỗi ảnh, lấy `max(score_toàn_ảnh, score_crop_tốt_nhất)`, sau đó sắp xếp lại và trả Top-K.
+| Cấu hình | Mean Recall@5 | Mean Precision@5 | MRR@5 | Trả rỗng đúng | Trung bình mỗi yêu cầu |
+|---|---:|---:|---:|---:|---:|
+| Toàn ảnh | 38,43% | 56% | 0,6667 | 0/2 | 18,28 ms |
+| Crop-max, trọng số 1 | 43,28% | 56% | 0,6667 | 0/2 | 26,27 ms |
+| Trọng số 0,75 | 43,28% | 56% | 0,7667 | 0/2 | 27,23 ms |
+| Trọng số 0,75 và kiểm tra màu áo | **44,08%** | **60%** | **0,9000** | **2/2** | 34,28 ms |
 
-Đây là **late-interaction/crop-aware reranker** dùng các vector CLIP hiện có. Nó không phải cross-encoder hoặc VLM mới, không tải thêm trọng số. Chỉ tính lại cosine trên cùng vector ảnh sẽ không đổi thứ hạng; thứ hạng có thể đổi ở đây vì reranker so sánh query với một biểu diễn khác: crop người thay cho toàn bộ khung hình.
+Trọng số 0,75 cải thiện thứ hạng ảnh đúng đầu tiên so với crop-max. Phần lọc màu tăng thêm 0,80 điểm phần trăm Mean Recall@5 so với chỉ dùng trọng số 0,75. So với toàn ảnh, tổng mức tăng là 5,65 điểm phần trăm. Đây là số đo trên bộ dùng để lựa chọn cấu hình. Cần bộ truy vấn độc lập để đánh giá khả năng tổng quát hóa.
 
-## Luồng kỹ thuật
+## Đọc kết quả theo truy vấn
+
+Mỗi ô bên dưới ghi số ảnh đúng trong Top-5 chia cho tổng số ảnh đúng đã gán nhãn. Cột cuối ghi thứ hạng ảnh đúng đầu tiên trước và sau khi bật cả hai bước.
+
+| Truy vấn | Toàn ảnh | Trọng số 0,75 | Thêm lọc màu | Hạng đầu tiên |
+|---|---:|---:|---:|---:|
+| Áo đỏ | 4/25 | 4/25 | 5/25 | 2 → 1 |
+| Võ phục trắng, tập võ | 2/3 | 3/3 | 3/3 | 1 → 1 |
+| Mũ bảo hiểm | 3/11 | 2/11 | 2/11 | 3 → 1 |
+| Chạy bộ, áo thể thao | 3/5 | 3/5 | 3/5 | 1 → 1 |
+| Áo đỏ và quần đen | 2/9 | 2/9 | 2/9 | 2 → 2 |
+
+Ví dụ với áo đỏ, có 25 ảnh đúng trong kho. Top-5 đã đúng cả 5 nên Precision@5 đạt 100%, còn Recall@5 chỉ có thể đạt tối đa 5/25 = 20%. Mean Recall@5 là trung bình của 5 tỷ lệ trên. MRR@5 lấy trung bình nghịch đảo của hạng đúng đầu tiên, cho 0 khi không có ảnh đúng trong Top-5. Riêng mũ bảo hiểm, hạng đầu tốt hơn nhưng số ảnh đúng giảm.
+
+## Luồng xử lý
+
+1. [Evaluator](../trustrag/visual_eval.py) gửi câu tiếng Việt và phạm vi 100 `asset_id` đã xem. [Repository](../trustrag/visual/repository.py) lọc ngay tại Qdrant để ảnh tải lên ngoài corpus không chiếm chỗ. Danh sách ảnh đúng chỉ dùng để chấm sau khi API trả về.
+2. [Service](../trustrag/visual/service.py) mã hóa câu bằng CLIP đa ngôn ngữ. Khi bật rerank, hệ thống lấy tối đa 50 ảnh vượt ngưỡng rồi lấy các vùng người đã lập chỉ mục thuộc những ảnh đó. Ảnh dưới ngưỡng không thể quay lại ở bước sau.
+3. Nếu bật kiểm tra màu, [shirt_color.py](../trustrag/visual/shirt_color.py) tìm cụm màu đi cùng từ “áo”. Ví dụ “áo khoác xanh neon” được nhận ra, còn “võ phục trắng” và “mũ bảo hiểm” sẽ bỏ qua bước này. Quy tắc nhận một số cụm thông dụng với đỏ, cam, vàng, tím, xanh neon, xanh lá, xanh dương, đen, trắng. Câu phủ định, nhiều áo hoặc cách diễn đạt khác có thể không được hỗ trợ.
+4. Với mỗi khung người, code kiểm tra 70% chiều ngang ở giữa và đoạn từ 20% đến 55% chiều cao, gần đúng vùng thân. Ảnh được giữ nếu ít nhất một vùng thân có từ 10% điểm ảnh thuộc dải màu HSV đã chọn. Chỉ vùng đạt yêu cầu mới được cộng điểm. Thiếu khung đủ lớn thì dùng kiểm tra yếu hơn, cần ít nhất 0,5% diện tích toàn ảnh có màu đó. UI ghi rõ nguồn kiểm tra. Các ngưỡng này là quy tắc thử nghiệm.
+5. Hệ thống tính điểm xếp hạng theo công thức dưới đây và trả Top-K. Không có crop hoặc crop kém hơn toàn ảnh thì giữ nguyên điểm toàn ảnh.
 
 ```text
-Query tiếng Việt
-      │
-      ▼
-CLIP text encoder ──► query vector 512 chiều
-      │
-      ├── Qdrant ảnh toàn khung: lấy tối đa 50 candidate
-      │
-      └── Qdrant crop người: chỉ lấy crop thuộc candidate IDs
-                            │
-                            ▼
-             điểm cuối ảnh = max(điểm ảnh, điểm crop cao nhất)
-                            │
-                            ▼
-                    sắp hạng lại → Top-K
+điểm cuối = cosine ảnh + trọng số × max(0, cosine crop tốt nhất − cosine ảnh)
 ```
 
-Threshold được áp dụng ở bước lấy candidate toàn ảnh. Vì vậy ảnh dưới threshold không vào được danh sách và reranker không thể khôi phục ảnh đó. Khi so sánh, phải dùng cùng query, K và threshold cho baseline lẫn rerank.
+Ví dụ thật với `oi_5b20a92677cfa018` ở truy vấn áo đỏ, điểm toàn ảnh là 0,24346 và điểm crop là 0,24512. Điểm cuối xấp xỉ 0,24471. Khi có trọng số, đây là điểm tổng hợp. Trọng số 0 giữ điểm gốc, trọng số 1 chọn điểm cao hơn. Bộ lọc màu vẫn có thể loại ảnh ở trọng số 0 nếu bạn bật nó.
 
-## Cách thử trên UI
+## Kiểm tra giới hạn của bộ lọc
 
-1. Khởi động Visual API và mở giao diện như trước.
-2. Chọn **Toàn ảnh (baseline)**.
-3. Dùng query đã có trong `queries-dev.jsonl`, ví dụ `Người mặc áo đỏ.`.
-4. Đặt Top-K là 5 và threshold giống nhau giữa hai lượt (có thể bắt đầu ở `0.18` theo phép đo candidate coverage trước đó).
-5. Chạy một lượt khi bỏ chọn **Bật crop-aware reranker**.
-6. Chạy lại query đó với checkbox được bật.
-7. So sánh thứ hạng, asset ID và score. Trạng thái response sẽ ghi `CLIP cosine baseline` hoặc `CLIP crop-aware reranker`.
+Khi bỏ ngưỡng cosine và chia corpus thành hai lượt 50 ảnh để xét hết 100 ảnh, bộ lọc giữ 17/25 ảnh đúng cho áo đỏ và 6/9 cho áo đỏ kèm quần đen. Danh sách bị loại nằm trong [báo cáo kiểm tra đủ 100 ảnh](../store/visual-reports/dev-v2-filter-audit.json). Ở ngưỡng 0,22, tập ứng viên ban đầu của hai câu trên chỉ chứa lần lượt 5 và 2 ảnh đúng, cả hai nhóm đều được giữ.
 
-Threshold `0.18` chỉ là cấu hình thí nghiệm để giữ candidate rộng; chưa phải threshold đã được chốt cho sản phẩm. UI sẽ tự chuyển cấp tìm kiếm về toàn ảnh khi bật reranker, vì candidate source hiện là collection ảnh toàn khung.
+Ánh sáng, người ở xa, khung người bị cắt và màu nền có thể gây sai. Kiểm tra màu áo chưa xác nhận quần, mũ hay ba lô thuộc cùng người. Ba trong năm kết quả áo đỏ dùng màu toàn ảnh do thiếu khung người. Khi cần rà soát để tránh bỏ sót, hãy so thêm một lượt tắt lọc.
 
-## Đo bằng bộ Development
+| Ngưỡng | Recall@5 sau cả hai bước | Precision@5 | Trả rỗng đúng |
+|---:|---:|---:|---:|
+| 0,18 | 44,08% | 60% | 1/2 |
+| 0,20 | 44,08% | 60% | 1/2 |
+| 0,22 | 44,08% | 60% | 2/2 |
+| 0,24 | 31,38% | 36% | 2/2 |
+| 0,26 | 18,67% | 16% | 2/2 |
+| 0,28 | 4% | 4% | 2/2 |
 
-Chạy trong thư mục `trustrag` ở PowerShell, khi API đã chạy:
+Ở 0,20, câu “Người mặc áo tím và đeo ba lô vàng” vẫn trả 2 ảnh sai. Ở 0,28, cả baseline và bản có lọc trả rỗng đúng 2/2 nhưng Recall@5 chỉ còn 4%. Thời gian phụ thuộc cache ảnh và thời điểm chạy. Lượt lọc đầu tiên ở 0,18 trung bình 100,20 ms, các lượt sau dùng lại ảnh thu nhỏ trong RAM.
+
+## Thử lại trên máy
+
+Mở [Visual Retrieval](http://127.0.0.1:8020/) rồi nhấn Ctrl+F5. Nhập “Người mặc áo đỏ.”, chọn toàn ảnh, Top-5, ngưỡng 0,22. Tìm lần đầu với cả hai ô tắt. Bật reranker, đặt trọng số 0,75, tìm lại. Cuối cùng bật kiểm tra màu áo. UI có thể tìm cả ảnh ngoài 100 ảnh đã gán nhãn.
+
+Nếu API chưa chạy, mở PowerShell từ thư mục `trustrag` và dùng collection crop đã lập chỉ mục. Chỉ một tiến trình có thể mở cùng thư mục Qdrant local.
+
+```powershell
+$env:TRUSTRAG_VISUAL_PERSON_COLLECTION = 'visual_persons_openimages100_instances_v2'
+& .\.venv\Scripts\python.exe -X utf8 -m uvicorn trustrag.visual_api:app --host 127.0.0.1 --port 8020 --workers 1
+```
+
+Chạy các lệnh sau trong PowerShell thứ hai từ cùng thư mục. Để đo riêng ngưỡng 0,22, thay cặp tham số `--threshold-grid` và chuỗi theo sau bằng `--score-threshold 0.22`.
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
-
-# Baseline: cùng candidate pool tối đa 50, chấm Top-5.
-& $py -X utf8 -m trustrag.visual_eval `
-  --dataset data/visual/eval/queries-dev.jsonl `
-  --split dev --granularity image -k 5 --score-threshold 0.18 `
-  --output store/visual-reports/queries-dev-image-k5-t018.json
-
-# Rerank: cùng query, K và threshold để so sánh công bằng.
-& $py -X utf8 -m trustrag.visual_eval `
-  --dataset data/visual/eval/queries-dev.jsonl `
-  --split dev --granularity image --rerank -k 5 --score-threshold 0.18 `
-  --output store/visual-reports/queries-dev-rerank-k5-t018.json
+$common = @('-X','utf8','-m','trustrag.visual_eval','--dataset','data/visual/eval/queries-dev.jsonl',
+            '--split','dev','--granularity','image','-k','5','--threshold-grid','0.18,0.20,0.22,0.24,0.26,0.28')
+& $py @common --output store/visual-reports/dev-v2-baseline.json
+& $py @common --rerank --rerank-weight 1 --output store/visual-reports/dev-v2-max.json
+& $py @common --rerank --rerank-weight 0.75 --output store/visual-reports/dev-v2-weighted.json
+& $py @common --rerank --rerank-weight 0.75 --verify-shirt-color --output store/visual-reports/dev-v2-color.json
 ```
 
-Đọc các trường:
-
-- `mean_recall_at_k`: tỷ lệ ảnh relevant được đưa vào Top-5, trung bình trên 5 query positive.
-- `mrr`: mức độ ảnh relevant đầu tiên được đẩy lên gần đầu danh sách.
-- `mean_precision_at_k`: tỷ lệ kết quả Top-5 thực sự relevant.
-- `no_relevant_correct_rate`: tỷ lệ 2 query không có ảnh liên quan được trả danh sách rỗng.
-- `per_query`: xem query nào tăng/giảm và asset ID nào đổi thứ hạng.
-- `latency_mean_ms` và `latency_p95_ms`: chi phí thời gian thêm của rerank.
-
-Không chỉ nhìn Recall@5: reranker có thể tăng recall nhưng làm no-relevant query trả nhiều kết quả sai hơn. Bộ này chỉ có 7 Development query nên dùng để phát triển, chưa dùng làm tuyên bố chất lượng cuối cùng.
-
-## Giới hạn hiện tại
-
-- Crop người chỉ tồn tại nếu pipeline indexing đã phát hiện và index người đó. Nếu detector bỏ sót, reranker không có crop để chấm.
-- Ảnh ngoài Top-50 candidate không thể được đưa lên bởi reranker.
-- Dùng `max` là baseline reranking dễ giải thích, chưa được học/tune trên tập dữ liệu lớn.
-- Cosine của crop và ảnh toàn khung có thể có phân bố khác nhau. Cần kiểm tra per-query và no-relevant trước khi chọn threshold.
-- Bước kế tiếp nếu crop-aware rerank giúp ích: đánh giá detector/crop coverage, rồi mới cân nhắc VLM hoặc multimodal cross-encoder để chấm trực tiếp cặp query–ảnh.
-
-## Kết quả thử nghiệm trên Development set
-
-Đã quét threshold `0.10, 0.14, 0.18, 0.20, 0.22, 0.24, 0.26, 0.28, 0.30` cho baseline và crop-aware reranker. Mỗi lượt dùng cùng 7 query, cùng Top-5 và cùng model/index.
-
-| Cấu hình | Mean Recall@5 | Mean Precision@5 | MRR | No-relevant trả rỗng | Latency trung bình |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Baseline, threshold 0.22 | 38.43% | 56% | 66.67% | 0/2 | 18.94 ms |
-| Crop-aware rerank, threshold 0.22 | 43.28% | 56% | 66.67% | 0/2 | 23.29 ms |
-
-Ở threshold 0.22, reranker tăng Recall@5 khoảng **4.85 điểm phần trăm**, giữ nguyên Precision@5, MRR và mức xử lý hai no-relevant query. Nó đưa query võ thuật áo trắng từ 2/3 ảnh liên quan lên 3/3, nhưng làm query mũ bảo hiểm giảm từ 3/11 xuống 2/11. Ba query còn lại giữ nguyên số ảnh relevant trong Top-5. Vì vậy đây là cải thiện nhỏ và không đồng đều, kèm khoảng 4.35 ms latency tăng thêm.
-
-Quét threshold cũng cho thấy tăng threshold không giải quyết tốt việc từ chối: tại 0.28, hệ thống chỉ trả rỗng đúng 1/2 no-relevant query nhưng Recall@5 giảm còn 4%; tại 0.30, trả rỗng đúng cả 2 nhưng Recall@5 về 0%. Không nên chọn threshold cao làm giải pháp chính.
-
-Report đầy đủ được lưu tại:
-
-- `trustrag/store/visual-reports/queries-dev-image-threshold-grid.json`
-- `trustrag/store/visual-reports/queries-dev-rerank-threshold-grid.json`
-
-Kết luận tạm thời: rerank ở 0.22 là ứng viên tốt hơn baseline trên Development set này, nhưng chưa đủ cơ sở để bật mặc định. Cần thêm query về màu, phụ kiện và tổ hợp thuộc tính; sau đó kiểm tra riêng các lỗi crop bị detector bỏ sót. Muốn giảm kết quả sai cho query không có ảnh phù hợp, cần một bước kiểm tra relevance/abstain riêng thay vì chỉ nâng cosine threshold.
+Mở các báo cáo cục bộ [toàn ảnh](../store/visual-reports/dev-v2-baseline.json), [crop-max](../store/visual-reports/dev-v2-max.json), [trọng số 0,75](../store/visual-reports/dev-v2-weighted.json) và [lọc màu](../store/visual-reports/dev-v2-color.json). Chọn phần tử `threshold_sweep` có `score_threshold = 0.22`. Trong `per_query`, đối chiếu `top_results` với `relevant_ids_found`. Các trường `image_score`, `crop_score` và `color_source` cho biết điểm gốc và vùng ảnh được kiểm tra. Các báo cáo trong `store` chỉ lưu trên máy chạy đánh giá.

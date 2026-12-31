@@ -14,9 +14,10 @@ def build_filter(filters, asset_ids=None):
     must = []
     if filters.media_types:
         must.append(models.FieldCondition(key="media_type", match=models.MatchAny(any=filters.media_types)))
-    if asset_ids:
-        # Chỉ lấy crop thuộc tập ứng viên đã được retrieval toàn ảnh chọn ra.
-        must.append(models.FieldCondition(key="asset_id", match=models.MatchAny(any=asset_ids)))
+    # Tập đã gán nhãn và tập ứng viên là hai giới hạn độc lập, kết hợp bằng AND.
+    for ids in (filters.asset_ids, asset_ids):
+        if ids is not None:
+            must.append(models.FieldCondition(key="asset_id", match=models.MatchAny(any=ids)))
     if filters.camera_ids:
         must.append(models.FieldCondition(key="camera_id", match=models.MatchAny(any=filters.camera_ids)))
     for tag in filters.tags:
@@ -62,6 +63,10 @@ class QdrantVisualRepository:
             actual = vectors.size
         if actual != self.dimension:
             raise RuntimeError(f"Qdrant dimension={actual}, encoder dimension={self.dimension}.")
+
+    def has_points(self):
+        """Phát hiện cấu hình nhầm collection rỗng trước khi đo rerank."""
+        return self.client.count(collection_name=self.collection, exact=True).count > 0
 
     def search(self, vector, filters, limit, score_threshold, asset_ids=None):
         """Tìm ảnh gần vector câu hỏi nhất trong Qdrant.

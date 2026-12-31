@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from PIL import Image, UnidentifiedImageError
 
 from .schemas import VisualSearchRequest, VisualSearchResponse
-from .service import VisualSearchService
+from .service import RerankUnavailable, VisualSearchService
 
 router = APIRouter(prefix="/visual", tags=["Visual Retrieval"])
 
@@ -37,6 +37,8 @@ async def search(body: VisualSearchRequest, service: VisualService):
     """
     try:
         return await service.search(body)
+    except RerankUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
     except (ConnectionError, TimeoutError) as exc:
         raise HTTPException(503, "Không kết nối được vector database.") from exc
 

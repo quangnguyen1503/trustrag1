@@ -1,12 +1,23 @@
 """Điều phối encode query và vector search."""
 from uuid import uuid4, uuid5, NAMESPACE_URL
 from threading import Lock
+from collections import defaultdict
+import logging
 
 from .schemas import VisualHit, VisualSearchResponse
+from .shirt_color import matching_crops, shirt_color
+from .vlm import LocalVLM, MODEL_ID, REVISION
+from .fusion import rank_vlm
+from .adaptive import route
+from .learned import learned_route
+
+
+class RerankUnavailable(RuntimeError):
+    """Thiếu dữ liệu để thực hiện rerank theo yêu cầu."""
 
 
 class VisualSearchService:
-    def __init__(self, encoder, repository, model_id, person_repository=None):
+    def __init__(self, encoder, repository, model_id, person_repository=None, vlm=None):
         """Nhận các dependency để service không tự tạo model/database.
 
         `encoder` tạo text/image vector, `repository` nói chuyện với Qdrant,
@@ -16,6 +27,7 @@ class VisualSearchService:
         """
         self.encoder, self.repository, self.model_id = encoder, repository, model_id
         self.person_repository = person_repository
+        self.vlm = vlm or LocalVLM()
         self.lock = Lock()
 
     async def search(self, request):
@@ -26,14 +38,29 @@ class VisualSearchService:
         cần ID ổn định để tải ảnh.
         """
         import asyncio
-        vector, ranked_points = await asyncio.to_thread(self._retrieve, request)
+        color = shirt_color(request.query) if request.verify_shirt_color else None
+        ranked_points = await asyncio.to_thread(self._retrieve, request, color)
+        scored = 0
+        routing = None
+        if request.vlm_rerank:
+            # Dùng chung một danh sách đã loại trùng để tính khoảng cách và chấm ảnh.
+            candidates = self._unique_candidates(ranked_points, request.vlm_candidates)
+            if request.adaptive:
+                scores = [item[2]["score"] for item in candidates]
+                if request.learned_router:
+                    try:
+                        routing = learned_route(scores, request.query, request.vlm_min_score)
+                    except (OSError, ValueError, KeyError) as exc:
+                        raise RerankUnavailable("Kiểm tra router_weights.json hoặc huấn luyện lại router.") from exc
+                else:
+                    routing = route(scores, request.top_k, request.vlm_weight, request.vlm_min_score)
+                candidates = candidates[:routing.budget]
+            if candidates:
+                # Qdrant đã nhả lock. Nhánh bỏ qua không tải trọng số Qwen.
+                ranked_points, scored = await asyncio.to_thread(self._rerank_vlm, request, candidates)
         hits = []
         seen_assets = set()
-        for result in ranked_points:
-            point, result_granularity = result[:2]
-            # Khi rerank bật, score_override là cosine cao nhất giữa query với
-            # ảnh toàn khung hoặc crop người của ảnh đó.
-            score = result[2] if len(result) > 2 else point.score
+        for point, result_granularity, details in ranked_points:
             payload = point.payload or {}
             asset_id = payload.get("asset_id")
             if not asset_id:
@@ -41,12 +68,12 @@ class VisualSearchService:
             asset_id = str(asset_id)
             # Person collection có thể có nhiều crop của một ảnh. Qdrant trả
             # score giảm dần; giữ crop đầu tiên (score cao nhất) cho mỗi ảnh gốc.
-            if result_granularity in {"person", "hybrid"} and asset_id in seen_assets:
+            if asset_id in seen_assets:
                 continue
             seen_assets.add(asset_id)
             hits.append(VisualHit(
                 asset_id=asset_id, point_id=str(point.id),
-                media_type=payload.get("media_type", "image"), score=float(score),
+                media_type=payload.get("media_type", "image"), **details,
                 media_uri=f"/visual/assets/{asset_id}", thumbnail_uri=f"/visual/assets/{asset_id}",
                 captured_at=_parse_datetime(payload.get("captured_at")),
                 # Hybrid trả nguồn thực tế của hit: crop người hay fallback ảnh gốc.
@@ -63,15 +90,58 @@ class VisualSearchService:
         return VisualSearchResponse(
             request_id=uuid4().hex,
             model_id=self.model_id,
+            vlm_model=f"{MODEL_ID}@{REVISION}" if request.vlm_rerank else None,
+            vlm_max_pixels=request.vlm_max_pixels if request.vlm_rerank else None,
+            vlm_weight=request.vlm_weight if request.vlm_rerank else None,
+            vlm_min_score=request.vlm_min_score,
+            vlm_scored=scored,
+            routing=routing,
+            shirt_color=color,
+            rerank_weight=request.rerank_weight if request.rerank else None,
+            person_collection=self.person_repository.collection if request.rerank else None,
             ranking_method=(
-                "clip_crop_max" if request.rerank and request.rerank_weight == 1
+                "vlm_fusion" if request.vlm_rerank and (not routing or scored) and request.vlm_weight < 1
+                else "qwen3_vl" if request.vlm_rerank and (not routing or scored)
+                else "clip_crop_max" if request.rerank and request.rerank_weight == 1
                 else "clip_crop_boost" if request.rerank and request.rerank_weight > 0
                 else "cosine"
             ),
             results=hits,
         )
 
-    def _retrieve(self, request):
+    @staticmethod
+    def _unique_candidates(ranked_points, limit):
+        """Giữ bản có điểm cao nhất của từng ảnh theo thứ tự retrieval."""
+        candidates = {}
+        for point, source, details in ranked_points:
+            asset_id = (point.payload or {}).get("asset_id")
+            if asset_id:
+                candidates.setdefault(asset_id, (point, source, details))
+            if len(candidates) == limit:
+                break
+        return list(candidates.values())
+
+    def _rerank_vlm(self, request, ordered):
+        """Chấm từng ảnh gốc một lần. Giữ hạng cũ để giải thích việc đổi hạng."""
+        try:
+            paths = [point.payload["media_uri"] for point, _, _ in ordered]
+            scores = self.vlm.score_pairs(request.query, paths, max_pixels=request.vlm_max_pixels)
+        except Exception as exc:
+            logging.getLogger(__name__).exception("Không chấm được cặp query và ảnh bằng VLM")
+            raise RerankUnavailable(
+                "Không chạy được VLM local. Kiểm tra file ảnh, trọng số và log Visual API."
+            ) from exc
+        results = []
+        retrieval = [entry[2]["score"] for entry in ordered]
+        for index, score in rank_vlm(retrieval, scores, request.vlm_weight, request.vlm_min_score):
+            point, source, details = ordered[index]
+            results.append((point, source, {
+                **details, "retrieval_rank": index + 1, "retrieval_score": details["score"],
+                "score": score, "vlm_score": scores[index],
+            }))
+        return results, len(scores)
+
+    def _retrieve(self, request, color):
         """Phần blocking: text embedding trước, Qdrant search sau.
 
         Cùng một lock được dùng ở upload để tránh hai inference hoặc thao tác
@@ -81,12 +151,12 @@ class VisualSearchService:
         with self.lock:
             vector = self.encoder.encode_text(request.query)
             if request.rerank:
-                if self.person_repository is None:
-                    raise RuntimeError("Muốn rerank cần collection crop người đã được index.")
+                if self.person_repository is None or not self.person_repository.has_points():
+                    raise RerankUnavailable("Collection crop rỗng. Kiểm tra TRUSTRAG_VISUAL_PERSON_COLLECTION.")
 
                 # Bước 1: CLIP toàn ảnh tìm rộng một danh sách ứng viên.
                 # UI top_k=5 sẽ lấy tối đa 50 ứng viên để bước sau có chỗ đổi hạng.
-                candidate_limit = min(50, max(request.top_k, request.top_k * 10))
+                candidate_limit = 50
                 image_candidates = self.repository.search(
                     vector, request.filters, candidate_limit, request.score_threshold
                 )
@@ -96,7 +166,7 @@ class VisualSearchService:
                     if (point.payload or {}).get("asset_id")
                 ))
                 if not candidate_asset_ids:
-                    return vector, []
+                    return []
 
                 # Bước 2: chấm crop người nhưng chỉ trong các ảnh ứng viên này.
                 # Dùng cùng CLIP text/image space; không tải thêm model weights.
@@ -107,13 +177,11 @@ class VisualSearchService:
                     score_threshold=-1.0,
                     asset_ids=candidate_asset_ids,
                 )
-                best_crop_score = {}
+                crops_by_asset = defaultdict(list)
                 for crop in crop_points:
                     asset_id = str((crop.payload or {}).get("asset_id", ""))
                     if asset_id:
-                        best_crop_score[asset_id] = max(
-                            best_crop_score.get(asset_id, -1.0), float(crop.score)
-                        )
+                        crops_by_asset[asset_id].append(crop)
 
                 # Bước 3: chỉ tăng điểm khi crop khớp hơn ảnh toàn khung.
                 # Weight 0 giữ baseline; weight 1 bằng max(image, crop) cũ.
@@ -121,14 +189,29 @@ class VisualSearchService:
                 # đánh giá mức crop boost trung gian thay vì chỉ bật/tắt cực đoan.
                 rescored = []
                 for point in image_candidates:
-                    asset_id = str((point.payload or {}).get("asset_id", ""))
+                    payload = point.payload or {}
+                    if not payload.get("asset_id"):
+                        continue
+                    crops = crops_by_asset[str(payload["asset_id"])]
+                    source = None
+                    if color:
+                        # Chỉ crop có màu áo phù hợp mới được đóng góp điểm.
+                        try:
+                            crops = matching_crops(payload["media_uri"], crops, color)
+                        except (OSError, KeyError, TypeError) as exc:
+                            raise RerankUnavailable("Không đọc được ảnh gốc để kiểm tra màu áo.") from exc
+                        if crops is None:
+                            continue
+                        source = "torso" if crops else "image"
                     image_score = float(point.score)
-                    crop_score = best_crop_score.get(asset_id, image_score)
-                    crop_boost = max(0.0, crop_score - image_score)
+                    crop_score = max((float(crop.score) for crop in crops), default=None)
+                    crop_boost = max(0.0, crop_score - image_score) if crop_score is not None else 0.0
                     score = image_score + request.rerank_weight * crop_boost
-                    rescored.append((point, "image", score))
-                rescored.sort(key=lambda item: item[2], reverse=True)
-                return vector, rescored[:request.top_k]
+                    rescored.append((point, "image", dict(
+                        score=score, image_score=image_score, crop_score=crop_score, color_source=source,
+                    )))
+                rescored.sort(key=lambda item: item[2]["score"], reverse=True)
+                return rescored
 
             if request.granularity in {"person", "hybrid"}:
                 if self.person_repository is None:
@@ -139,7 +222,7 @@ class VisualSearchService:
                     vector, request.filters, crop_limit, request.score_threshold
                 )
                 if request.granularity == "person":
-                    return vector, [(point, "person") for point in crop_points]
+                    return [(point, "person", {"score": point.score}) for point in crop_points]
 
                 # Hybrid lấy Top-K toàn ảnh làm thứ tự nền ổn định. Điểm cosine
                 # giữa crop và ảnh toàn cảnh có phân bố khác nhau, vì vậy không
@@ -162,13 +245,14 @@ class VisualSearchService:
                     if not asset_id or str(asset_id) in image_asset_ids or str(asset_id) in crop_asset_ids:
                         continue
                     crop_asset_ids.add(str(asset_id))
-                    extra_crop_points.append((point, "hybrid"))
+                    extra_crop_points.append((point, "hybrid", {"score": point.score}))
                     if len(image_points) + len(extra_crop_points) >= request.top_k:
                         break
-                return vector, ([(point, "hybrid") for point in image_points] + extra_crop_points)
+                return [(point, "hybrid", {"score": point.score}) for point in image_points] + extra_crop_points
 
-            points = self.repository.search(vector, request.filters, request.top_k, request.score_threshold)
-            return vector, [(point, "image") for point in points]
+            limit = request.vlm_candidates if request.vlm_rerank else request.top_k
+            points = self.repository.search(vector, request.filters, limit, request.score_threshold)
+            return [(point, "image", {"score": point.score}) for point in points]
 
     def upload_image(self, asset_id, image_path, metadata):
         """Encode một ảnh mới và ghi point cùng metadata vào Qdrant.

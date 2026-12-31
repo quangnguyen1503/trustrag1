@@ -50,7 +50,7 @@ const SELECT = document.querySelector('#query-select')
 const CARDS = document.querySelector('#cards')
 const STATUS = document.querySelector('#status')
 const PROGRESS = document.querySelector('#progress')
-const state = {}
+const state = DATA.initial || {}
 const storageKey = 'trustrag-visual-gt-v1:' + DATA.corpus_sha256
 try { Object.assign(state, JSON.parse(localStorage.getItem(storageKey) || '{}')) } catch (_) {}
 
@@ -136,9 +136,9 @@ document.querySelector('#export-jsonl').addEventListener('click', () => {
     })
     const positives = rows.filter(row => row.split === 'dev').length
     const negatives = rows.filter(row => row.split === 'dev_no_relevant').length
-    if (positives < 3 || negatives < 2) throw new Error(`Development set cần ít nhất 3 query có relevant và 2 no-relevant; hiện có ${positives} và ${negatives}.`)
+    if (!DATA.initial && (positives < 3 || negatives < 2)) throw new Error(`Development set cần ít nhất 3 query có relevant và 2 no-relevant; hiện có ${positives} và ${negatives}.`)
     const content = rows.map(row => JSON.stringify(row)).join('\n') + '\n'
-    const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content], {type:'application/x-ndjson'})); link.download = 'queries-dev.jsonl'; link.click(); URL.revokeObjectURL(link.href)
+    const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content], {type:'application/x-ndjson'})); link.download = DATA.initial ? 'route-train-reviewed.jsonl' : 'queries-dev.jsonl'; link.click(); URL.revokeObjectURL(link.href)
     STATUS.textContent = `Đã xuất ${rows.length} queries: ${positives} có relevant, ${negatives} no-relevant.`
   } catch (error) { STATUS.textContent = error.message }
 })
@@ -174,7 +174,12 @@ def build_annotation_page(manifest_path, queries_path, output_path):
             "suggested_person_box_count": row.get("suggested_person_box_count", "chưa có"),
         })
 
-    queries = json.loads(Path(queries_path).read_text(encoding="utf-8-sig"))
+    draft = Path(queries_path).suffix == ".jsonl"
+    if draft:
+        from .visual_eval import load_queries
+        queries = load_queries(queries_path, asset_ids)
+    else:
+        queries = json.loads(Path(queries_path).read_text(encoding="utf-8-sig"))
     if not isinstance(queries, list) or not queries:
         raise ValueError("Queries config phải là JSON list có ít nhất một prompt.")
     seen_queries = set()
@@ -187,6 +192,17 @@ def build_annotation_page(manifest_path, queries_path, output_path):
 
     corpus_hash = __import__("hashlib").sha256(manifest_path.read_bytes()).hexdigest()
     data = {"assets": assets, "queries": queries, "corpus_sha256": corpus_hash}
+    if draft:
+        # Tách dữ liệu duyệt router khỏi tiến độ gán nhãn Dev trong trình duyệt.
+        data["corpus_sha256"] += ":" + __import__("hashlib").sha256(Path(queries_path).read_bytes()).hexdigest()
+        data["initial"] = {
+            q["query_id"]: {
+                key: {"judgement": "relevant" if key in q["relevant_asset_ids"]
+                      else "unknown" if key in q.get("unknown_asset_ids", []) else "non_relevant"}
+                for key in asset_ids
+            } for q in queries
+        }
+        data["queries"] = [dict(q, query_group="Nhãn nháp AI · cần duyệt trước khi dùng chính thức") for q in queries]
     serialized = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(PAGE_TEMPLATE.replace("__DATA__", serialized), encoding="utf-8")
